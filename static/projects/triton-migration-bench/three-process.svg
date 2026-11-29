@@ -10,15 +10,15 @@
   <g id="host">
     <rect x="13" y="13" width="454" height="75" fill="#eee6d7"/>
     <rect x="13" y="13" width="5" height="75" fill="#8d6a35"/>
-    <text x="29" y="40" font-size="21" font-weight="700">Trusted runner</text>
-    <text x="29" y="68" font-size="17">Owns the oracle, golden outputs and scoring policy.</text>
+    <text x="29" y="40" font-size="18.5" font-weight="700">Trusted runner</text>
+    <text x="29" y="68" font-size="16.5">Owns the oracle, golden outputs and scoring policy.</text>
   </g>
   <path d="M36 88v309" stroke="#b5a994" fill="none" stroke-width="2"/>
   <g id="correctness">
     <rect x="164" y="110" width="303" height="96" fill="#fffefa" stroke="#b8ab96"/>
-    <text x="180" y="138" font-size="20" font-weight="700">1 · Correctness process</text>
-    <text x="180" y="167" font-size="17">Run the submitted kernel.</text>
-    <text x="180" y="191" font-size="17">Return output tensors.</text>
+    <text x="180" y="138" font-size="18" font-weight="700">1 · Correctness process</text>
+    <text x="180" y="167" font-size="16.5">Run the submitted kernel.</text>
+    <text x="180" y="191" font-size="16.5">Return output tensors.</text>
     <path d="M36 139h122" stroke="#61574c" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
     <text x="47" y="130" font-size="16">Trial inputs</text>
     <path d="M163 199H42" stroke="#994429" fill="none" stroke-width="2" marker-end="url(#return)"/>
@@ -31,10 +31,10 @@
   </g>
   <g id="timing">
     <rect x="164" y="269" width="303" height="109" fill="#f5e7db" stroke="#ab7656"/>
-    <text x="180" y="297" font-size="20" font-weight="700">2 · Timing process</text>
-    <text x="180" y="324" font-size="17">Warm up, then time each call.</text>
-    <text x="180" y="351" font-size="17">Cross-check the host clock</text>
-    <text x="180" y="371" font-size="17">against device events.</text>
+    <text x="180" y="297" font-size="18" font-weight="700">2 · Timing process</text>
+    <text x="180" y="324" font-size="16.5">Warm up, then time each call.</text>
+    <text x="180" y="351" font-size="16.5">Cross-check the host clock</text>
+    <text x="180" y="371" font-size="16.5">against device events.</text>
     <path d="M36 297h122" stroke="#61574c" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
     <text x="47" y="287" font-size="16">Trial inputs</text>
     <path d="M163 364H42" stroke="#994429" fill="none" stroke-width="2" marker-end="url(#return)"/>
@@ -43,7 +43,7 @@
   <g id="verdict">
     <rect x="13" y="398" width="454" height="59" fill="#eee6d7"/>
     <rect x="13" y="398" width="5" height="59" fill="#8d6a35"/>
-    <text x="29" y="422" font-size="19" font-weight="700">Runner verdict</text>
+    <text x="29" y="422" font-size="17.5" font-weight="700">Runner verdict</text>
     <text x="29" y="446" font-size="16">Compare samples and record valid shape timings.</text>
   </g>
 </g>

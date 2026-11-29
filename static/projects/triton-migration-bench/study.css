@@ -7,6 +7,8 @@
 .migration-study figure { margin: 1.35rem 0; }
 .migration-study figure a { display: block; }
 .migration-study figure img { display: block; width: 100%; height: auto; }
+.migration-study .architecture-figure > a { max-width: 31.25rem; margin-inline: auto; }
+.migration-study .coverage-figure > a { max-width: 34.5rem; margin-inline: auto; }
 .migration-study figcaption { margin-top: .5rem; color: #584e43; font-size: .96em; }
 .migration-study figcaption p { margin: 0; }
 .migration-study th, .migration-study td { border-color: #dbd2c5; text-align: right; padding: .45em .5em; }
