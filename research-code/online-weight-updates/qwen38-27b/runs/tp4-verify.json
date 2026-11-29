@@ -1,0 +1,164 @@
+{
+  "settings": {
+    "base": "Qwen3.8-27B",
+    "instruct": "qwen38-27b-rowshift",
+    "oracle": "weight-update-q38-oracle",
+    "reference": null,
+    "compare_reference": false,
+    "verify": true,
+    "mode": "rank-segments",
+    "reload": "direct",
+    "slots": 2,
+    "tp": 4,
+    "bucket_mib": 128,
+    "kv_mib": 4096,
+    "kv_blocks": null,
+    "graph": false,
+    "graph_capture_sizes": [
+      1,
+      2,
+      4
+    ],
+    "context": 2048,
+    "layers": false,
+    "profile": null,
+    "wrong_row": false,
+    "budget_mib": null,
+    "attribute": true,
+    "threshold_mib": 0,
+    "rollout_cycles": 0,
+    "extra_rollout_output_tokens": 0,
+    "rollout_output_tokens": 128,
+    "rollout_cadences": [
+      1,
+      4,
+      0
+    ],
+    "dual_trace": false,
+    "wire_reference": false,
+    "direct_min_mib": 4,
+    "samples": 2,
+    "warmups": 0,
+    "output": "tp4-verify.json"
+  },
+  "cards": "8,9,10,11,12",
+  "phase": "verification",
+  "status": "failed",
+  "rounds": [],
+  "blocks": 292,
+  "block_size": 896,
+  "kv_tokens": 99669,
+  "cold_prompt_outputs": [
+    {
+      "token_ids": [
+        1089,
+        1268,
+        525,
+        498,
+        30,
+        1089,
+        1268,
+        525,
+        498,
+        30,
+        1089,
+        1268,
+        525,
+        498,
+        30,
+        1089
+      ],
+      "logprobs": [
+        -2.110623359680176,
+        -2.67624568939209,
+        -0.3743906021118164,
+        -0.9190702438354492,
+        -1.2789430618286133,
+        -0.41853809356689453,
+        -0.6628398895263672,
+        -0.010906219482421875,
+        -0.10397148132324219,
+        -0.20313644409179688,
+        -0.10566139221191406,
+        -0.20298004150390625,
+        -0.0071239471435546875,
+        -0.0543060302734375,
+        -0.07596015930175781,
+        -0.07364082336425781
+      ]
+    },
+    {
+      "token_ids": [
+        1450,
+        398,
+        1403,
+        82,
+        293,
+        1450,
+        19774,
+        67,
+        1403,
+        75,
+        1450,
+        82,
+        148938,
+        398,
+        1450,
+        82
+      ],
+      "logprobs": [
+        -3.690108299255371,
+        -2.702796459197998,
+        -2.051034927368164,
+        -2.288372039794922,
+        -2.1860227584838867,
+        -0.2671966552734375,
+        -2.7013702392578125,
+        -3.183286666870117,
+        -1.2474517822265625,
+        -0.41059207916259766,
+        -0.1927642822265625,
+        -0.6450233459472656,
+        -0.114227294921875,
+        -0.24093246459960938,
+        -0.012332916259765625,
+        -0.2807960510253906
+      ]
+    }
+  ],
+  "verification_probe": [
+    [
+      "language_model.model.embed_tokens.weight",
+      "language_model.model.layers.0.linear_attn.in_proj_qkvz.weight",
+      "language_model.model.layers.0.mlp.down_proj.weight",
+      "language_model.model.layers.0.mlp.gate_up_proj.weight",
+      "language_model.model.layers.3.self_attn.qkv_proj.weight",
+      "visual.blocks.0.attn.qkv.weight"
+    ],
+    [
+      "language_model.model.embed_tokens.weight",
+      "language_model.model.layers.0.linear_attn.in_proj_qkvz.weight",
+      "language_model.model.layers.0.mlp.down_proj.weight",
+      "language_model.model.layers.0.mlp.gate_up_proj.weight",
+      "language_model.model.layers.3.self_attn.qkv_proj.weight",
+      "visual.blocks.0.attn.qkv.weight"
+    ],
+    [
+      "language_model.model.embed_tokens.weight",
+      "language_model.model.layers.0.linear_attn.in_proj_qkvz.weight",
+      "language_model.model.layers.0.mlp.down_proj.weight",
+      "language_model.model.layers.0.mlp.gate_up_proj.weight",
+      "language_model.model.layers.3.self_attn.qkv_proj.weight",
+      "visual.blocks.0.attn.qkv.weight"
+    ],
+    [
+      "language_model.model.embed_tokens.weight",
+      "language_model.model.layers.0.linear_attn.in_proj_qkvz.weight",
+      "language_model.model.layers.0.mlp.down_proj.weight",
+      "language_model.model.layers.0.mlp.gate_up_proj.weight",
+      "language_model.model.layers.3.self_attn.qkv_proj.weight",
+      "visual.blocks.0.attn.qkv.weight"
+    ]
+  ],
+  "error": "instruct cold inference/address mismatch"
+}

@@ -8,13 +8,13 @@ PROMPTS = tuple(
 )
 
 
-async def batch(engine, tag):
+async def batch(engine, tag, output_tokens=128):
     from vllm import SamplingParams
     from vllm.sampling_params import RequestOutputKind
 
     params = SamplingParams(
         temperature=0,
-        max_tokens=128,
+        max_tokens=output_tokens,
         ignore_eos=True,
         detokenize=False,
         output_kind=RequestOutputKind.DELTA,
@@ -30,7 +30,7 @@ async def batch(engine, tag):
             if new and first is None:
                 first = perf_counter()
             tokens.extend(new)
-        if len(tokens) != 128:
+        if len(tokens) != output_tokens:
             raise ValueError(f"Incomplete rollout for {tag}-{i}")
         return first, tokens
 
@@ -38,18 +38,31 @@ async def batch(engine, tag):
     return min(t for t, _ in answers), [tokens for _, tokens in answers]
 
 
-async def run_suite(engine, pool, trainer, sources, cycles, record, path, reference):
+async def run_suite(
+    engine,
+    pool,
+    trainer,
+    sources,
+    cycles,
+    record,
+    path,
+    reference,
+    cadences=(1, 4, 0),
+    output_tokens=128,
+    suffix="",
+):
     import json
 
     from experiment import generate, save
 
     loop = asyncio.get_running_loop()
-    rows = record["rollouts"] = []
-    versions = record["rollout_outputs"] = {}
-    await batch(engine, "batch-warmup")
+    rows = record[f"rollouts{suffix}"] = []
+    versions = record[f"rollout_outputs{suffix}"] = {}
+    await batch(engine, "batch-warmup", output_tokens)
     for cycle in range(cycles):
         version = "instruct" if cycle % 2 == 0 else "base"
-        for every in (1, 4, 0) if cycle % 2 == 0 else (4, 1, 0):
+        order = (1, 4, 0) if cycle % 2 == 0 else (4, 1, 0)
+        for every in (k for k in order if k in cadences):
             trainer.source = sources[version]
             start = perf_counter()
             if every:
@@ -63,7 +76,9 @@ async def run_suite(engine, pool, trainer, sources, cycles, record, path, refere
             resumed = perf_counter()
             observations = []
             for i in range(every or 2):
-                first, actual = await batch(engine, f"r{cycle}-{every}-{i}")
+                first, actual = await batch(
+                    engine, f"r{cycle}-{every}-{i}", output_tokens
+                )
                 finished = perf_counter()
                 observations.append((first, finished, actual))
             end = observations[-1][1]

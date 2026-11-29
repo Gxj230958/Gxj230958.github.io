@@ -1,0 +1,118 @@
+{
+  "settings": {
+    "base": "Qwen3.8-27B",
+    "instruct": "qwen38-27b-rowshift",
+    "oracle": "weight-update-q38-oracle",
+    "reference": null,
+    "compare_reference": false,
+    "verify": false,
+    "mode": "unpacked",
+    "reload": "direct",
+    "slots": 2,
+    "tp": 1,
+    "bucket_mib": 128,
+    "kv_mib": 4096,
+    "kv_blocks": null,
+    "graph": false,
+    "context": 2048,
+    "layers": false,
+    "profile": null,
+    "wrong_row": false,
+    "budget_mib": null,
+    "attribute": true,
+    "threshold_mib": 0,
+    "rollout_cycles": 0,
+    "dual_trace": false,
+    "wire_reference": false,
+    "direct_min_mib": 128,
+    "samples": 2,
+    "warmups": 0,
+    "output": "kv1-native-4096.json"
+  },
+  "cards": "14,15",
+  "phase": "generation",
+  "status": "passed",
+  "rounds": [
+    {
+      "version": "instruct",
+      "warmup": false,
+      "pause_ms": 3595.459614181891,
+      "sender_peak_bytes": 0,
+      "drain_ms": 21.73517714254558,
+      "transfer_ms": 3572.931435890496,
+      "resume_ms": 0.7930011488497257,
+      "first_token_ms": 3683.475111145526,
+      "cycle_ms": 4679.819859098643,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 59100588032,
+          "peak": 59100588032,
+          "reserved": 59204698112,
+          "device_free": 5222064128,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 59100588032,
+          "peak": 61653871616,
+          "reserved": 59204698112,
+          "device_free": 5219966976,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        2553283584
+      ],
+      "update_alloc_retries": [
+        0
+      ],
+      "extra_peak": [
+        2553283584
+      ]
+    },
+    {
+      "version": "base",
+      "warmup": false,
+      "pause_ms": 3572.641132865101,
+      "sender_peak_bytes": 0,
+      "drain_ms": 21.713363006711006,
+      "transfer_ms": 3550.177526893094,
+      "resume_ms": 0.7502429652959108,
+      "first_token_ms": 3660.955836996436,
+      "cycle_ms": 4688.112169969827,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 59100588032,
+          "peak": 59100588032,
+          "reserved": 59204698112,
+          "device_free": 5219966976,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 59100588032,
+          "peak": 61653871616,
+          "reserved": 59204698112,
+          "device_free": 5219966976,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        2553283584
+      ],
+      "update_alloc_retries": [
+        0
+      ],
+      "extra_peak": [
+        2553283584
+      ]
+    }
+  ],
+  "blocks": 73,
+  "block_size": 896,
+  "kv_tokens": 24917
+}

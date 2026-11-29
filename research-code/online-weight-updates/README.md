@@ -1,6 +1,39 @@
-# Preserving KV Cache Capacity During Online Weight Updates on Ascend
+# Rank-Local Online Weight Updates on Ascend
 
-This research artifact accompanies the Qwen2.5 experiments on Ascend 910B2C. It contains the receiver, session budget selector, experiment harness, and the numerical summaries used in the English report. [Project page](https://gxj230958.github.io/research/online-weight-updates/) · [Report (PDF)](https://gxj230958.github.io/projects/online-weight-updates/report.pdf)
+Qwen3.8-27B online BF16 policy publication on Ascend 910B2C. Bounded in-place HCCL broadcast is the main transport baseline. With four inference ranks, sending the disjoint checkpoint intervals that each rank owns reduces per-receiver logical payload from 50.96 to 12.83 GiB. The median paired pause reduction is 34.7%. [Project page](https://gxj230958.github.io/research/online-weight-updates/) · [English report](https://gxj230958.github.io/projects/online-weight-updates/report.pdf) · [Qwen2.5-7B supplement](https://gxj230958.github.io/projects/online-weight-updates/qwen25-7b-report.pdf)
+
+## Qwen3.8-27B evidence and figures
+
+`qwen38-27b/runs/` contains the per-session JSON observations, paired timings, logical HCCL routes, cache successes and OOMs, and compact cold-reference outputs. Device IDs are physical. `qwen38-27b/capacity-sentinels.json` records the repeat-endpoint comparisons. Rebuild the summary, figures and English report from this directory with Python 3.11+, Matplotlib and the Typst CLI (or its Python binding).
+
+```bash
+python qwen38-27b/summary.py
+python qwen38-27b/plot_publication.py --output qwen38-27b/figures
+typst compile qwen38-27b/report_en.typ
+```
+
+## Repeating an update on a device host
+
+Use the vLLM and Ascend revisions, build instructions and three Ascend patches below. Configure the two source trees and this study directory on `PYTHONPATH`. Use an idle set of 910B2C devices. Set `BASE` to the local Qwen3.8-27B checkpoint, `VARIANT` to a writable checkpoint directory and `ORACLE` to storage for independent per-rank cold loads. Leave sufficient device memory for resident weights and KV cache. The final visible device of a timing run is the sender. `benchmark.py` includes the visual weights while speculative MTP stays disabled. The generated alternate checkpoint changes only the vocabulary rows of the output head.
+
+```bash
+export PYTHONPATH="$PWD:$PYTHONPATH"
+python qwen38-27b/prepare_variant.py "$BASE" "$VARIANT"
+common=(--base "$BASE" --instruct "$VARIANT" --tp 2 --context 2048 --kv-mib 4096 --reload direct --oracle "$ORACLE")
+for version in base instruct; do
+  ASCEND_RT_VISIBLE_DEVICES=0,1 python qwen38-27b/benchmark.py "${common[@]}" \
+    --reference "$version" --output "./cold-$version.json"
+done
+ASCEND_RT_VISIBLE_DEVICES=0,1,2 python qwen38-27b/benchmark.py "${common[@]}" \
+  --mode rank-segments --direct-min-mib 4 --verify --samples 2 --warmups 0 --output ./verify.json
+for method in stream-all rank-segments; do
+  ASCEND_RT_VISIBLE_DEVICES=0,1,2 python qwen38-27b/benchmark.py "${common[@]}" \
+    --mode "$method" --direct-min-mib 4 --attribute --warmups 2 --samples 6 \
+    --rollout-cycles 4 --rollout-cadences 1 --extra-rollout-output-tokens 32 --output "./$method.json"
+done
+```
+
+TP4 uses four inference devices plus the sender. Set `HCCL_DETERMINISTIC=strict` and supply `--serial-sentinels --tp 4` for both cold references and measurements. For matched graph runs, enable `--graph --graph-capture-sizes 1 2 4 8 16` on both cold references and timing processes. Match the settings in each session when reproducing capacity endpoints or changing batch length. Each raw timing record gives the measured rounds and actual batch wall times. The isolated TP4 pair uses eight rollout cycles per output length.
 
 ## Implementation
 
@@ -8,7 +41,7 @@ This research artifact accompanies the Qwen2.5 experiments on Ascend 910B2C. It 
 - `selector.py` enumerates transport choices for a post-KV memory budget. `inventory.py` reads BF16 checkpoint headers.
 - `experiment.py` runs cold references, live updates, deterministic generation and allocator measurements. `probes.py` provides the optional layer and device tracing hooks.
 
-## Reproducing a receiver run
+## Qwen2.5-7B receiver run
 
 Use vLLM at `c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15` and vLLM-Ascend at `dcc78d0773a0ebd45275148c18d02a3145356aa7`. The latter contains the underlying bounded transport. [Upstream HCCL implementation](https://github.com/vllm-project/vllm-ascend/pull/21288/files)
 
@@ -43,7 +76,7 @@ ASCEND_RT_VISIBLE_DEVICES=0,1 python experiment.py \
 - `results/holdouts.csv` compares predicted and observed peaks and block counts for two unseen layouts. The TP2 maximum pass exceeds the minimum OOM because outcomes overlapped across sessions.
 - `results/fixed-capacity.csv` gives the median of three independent session statistics for each strategy at 786,432 KV tokens. Each session contains 50 measured updates after warm-up. Replay throughput includes updates and generation.
 
-## Reproducing the website figures
+## Qwen2.5-7B supplementary figures
 
 From this directory, run `python plot_project.py --output figures` with Matplotlib installed. Each figure is exported as SVG and PDF. The receiver illustration traces one hatched fragment from the trainer into live model storage, with a separate temporary matrix on the reassembly path.
 
@@ -66,7 +99,7 @@ python analyze_acceleration.py --from-tables results --output figures
 
 Experiment manifests under `configs/` give the device group, output stem and command-line flags for each session. Map the devices to the equivalent local topology and supply local checkpoint and oracle paths. Five independent sessions per configuration measure alternating Base and Instruct with a complete update every batch or every four batches. Each batch has sixteen 512-token prompts and 128 generated tokens per request. The fixed-policy control runs two batches without an update. `results/acceleration-sessions.csv` records pause, replay rate and peak allocation. `results/rollout-sessions.csv` gives output rate, first-token latency and same-version sequence variation. The separate device intervals and prepacked broadcast references characterize communication and copying.
 
-## Reproducing the project page
+## Qwen2.5-7B profiling figures
 
 ```bash
 python plot_project.py --output figures

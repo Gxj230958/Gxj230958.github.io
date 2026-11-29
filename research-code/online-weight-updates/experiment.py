@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import perf_counter
 
-from direct_transport import METHODS
+from direct_transport import LANE_METHODS, METHODS
 
 PROMPTS = ([9707, 11, 1268, 525, 498, 30], [785, 4096, 374, 279, 2038, 315])
 
@@ -104,18 +104,12 @@ class Client:
         self.wait(self.engine.finish_weight_update(weight_version))
 
 
-def trainer_init(args, engine, loop):
+def hf_sources(args):
     import torch
     from transformers import AutoModelForCausalLM
     from vllm.distributed.weight_transfer.base import ModuleSource
-    from vllm.utils.network_utils import get_open_port
-    from vllm_ascend.distributed.weight_transfer.hccl_engine import (
-        HCCLTrainerInitInfo,
-        HCCLTrainerWeightTransferEngine,
-    )
 
-    torch.npu.set_device(args.tp)
-    sources = {
+    return {
         key: ModuleSource(
             AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16).to(
                 f"npu:{args.tp}"
@@ -123,6 +117,18 @@ def trainer_init(args, engine, loop):
         )
         for key, path in (("base", args.base), ("instruct", args.instruct))
     }
+
+
+def trainer_init(args, engine, loop, load_sources):
+    import torch
+    from vllm.utils.network_utils import get_open_port
+    from vllm_ascend.distributed.weight_transfer.hccl_engine import (
+        HCCLTrainerInitInfo,
+        HCCLTrainerWeightTransferEngine,
+    )
+
+    torch.npu.set_device(args.tp)
+    sources = load_sources(args)
     torch.npu.synchronize()
     init = HCCLTrainerInitInfo(
         rank=0,
@@ -163,11 +169,14 @@ async def generate(engine, request_prefix):
             ],
         }, first
 
-    results = await asyncio.gather(*(one(i, p) for i, p in enumerate(PROMPTS)))
+    if getattr(engine, "study_serial_sentinels", False):
+        results = [await one(i, p) for i, p in enumerate(PROMPTS)]
+    else:
+        results = await asyncio.gather(*(one(i, p) for i, p in enumerate(PROMPTS)))
     return [r[0] for r in results], min(r[1] for r in results)
 
 
-async def study(args, record):
+async def study(args, record, load_sources, verify_probe=None):
     from vllm import AsyncEngineArgs
     from vllm import __file__ as vllm_file
     from vllm.v1.engine.async_llm import AsyncLLM
@@ -187,12 +196,13 @@ async def study(args, record):
             model=str(target),
             hf_config_path=str(args.base),
             tensor_parallel_size=args.tp,
-            skip_tokenizer_init=True,
+            skip_tokenizer_init="vision_config"
+            not in json.loads((target / "config.json").read_text()),
             dtype="bfloat16",
             enforce_eager=not args.graph,
             compilation_config={
                 "cudagraph_mode": "FULL_DECODE_ONLY",
-                "cudagraph_capture_sizes": [1, 2, 4],
+                "cudagraph_capture_sizes": args.graph_capture_sizes,
             }
             if args.graph
             else {},
@@ -207,6 +217,7 @@ async def study(args, record):
             seed=0,
         )
     )
+    engine.study_serial_sentinels = args.serial_sentinels
     reference = args.oracle / f"tp{args.tp}-{'graph' if args.graph else 'eager'}"
     pool = ThreadPoolExecutor(max_workers=1)
     trainer = None
@@ -220,6 +231,7 @@ async def study(args, record):
         )
         if args.reference:
             output, _ = await generate(engine, "reference")
+            record["reference_outputs"] = output
             folder = reference / args.reference
             folder.mkdir(parents=True, exist_ok=True)
             if args.compare_reference:
@@ -233,7 +245,7 @@ async def study(args, record):
                 save(folder / "inference.json", output)
             record["status"] = "reference ready"
             return
-        await generate(engine, "warmup")
+        record["cold_prompt_outputs"], _ = await generate(engine, "warmup")
         record["phase"] = "trainer_init"
         save(args.output, record)
         if args.mode == "auto":
@@ -264,7 +276,7 @@ async def study(args, record):
             }
             save(args.output, record)
         trainer, sources = await loop.run_in_executor(
-            pool, trainer_init, args, engine, loop
+            pool, trainer_init, args, engine, loop, load_sources
         )
         if args.mode in ("stream", "stream-all"):
             from streaming import install
@@ -291,6 +303,8 @@ async def study(args, record):
         for i in range(args.warmups + args.samples):
             version = "instruct" if i % 2 == 0 else "base"
             trainer.source = sources[version]
+            if args.verify and i == 0 and verify_probe is not None:
+                record["verification_probe"] = await engine.collective_rpc(verify_probe)
             before = await engine.collective_rpc(memory, args=(True,))
             record["phase"] = "update"
             save(args.output, record)
@@ -341,14 +355,19 @@ async def study(args, record):
                 current = await engine.collective_rpc(
                     parameter_state, args=(str(folder), "compare")
                 )
-                if current != initial or output != json.loads(
-                    (folder / "inference.json").read_text()
-                ):
+                expected = json.loads((folder / "inference.json").read_text())
+                if current != initial or output != expected:
+                    record["verification_mismatch"] = {
+                        "version": version, "output": output, "cold_output": expected,
+                        "changed_addresses": [[n for n in start if start[n] != after[n]]
+                                              for start, after in zip(initial, current)],
+                    }
                     raise ValueError(f"{version} cold inference/address mismatch")
             record["rounds"].append(
                 {
                     "version": version,
                     "warmup": i < args.warmups,
+                    "prompt_outputs": output,
                     "pause_ms": (resumed - start) * 1000,
                     "sender_peak_bytes": sender_peak,
                     "drain_ms": (drained - start) * 1000,
@@ -389,14 +408,30 @@ async def study(args, record):
                 record,
                 args.output,
                 reference,
+                args.rollout_cadences,
+                args.rollout_output_tokens,
             )
+            if args.extra_rollout_output_tokens:
+                await run_suite(
+                    engine,
+                    pool,
+                    trainer,
+                    sources,
+                    args.rollout_cycles,
+                    record,
+                    args.output,
+                    reference,
+                    (1,),
+                    args.extra_rollout_output_tokens,
+                    suffix=f"_{args.extra_rollout_output_tokens}",
+                )
         if args.wire_reference:
             from rollout import wire_reference
 
             record["wire"] = await wire_reference(
                 engine, pool, trainer, sources["base"], args.bucket_mib * 2**20
             )
-            if args.mode in ("rank-columns", "rank-lanes"):
+            if args.mode in LANE_METHODS:
                 from rollout import shard_wire_reference
 
                 record["sharded_wire"] = await shard_wire_reference(
@@ -422,7 +457,7 @@ async def study(args, record):
         record["status"] = "passed"
     finally:
         if trainer is not None:
-            if args.mode in ("rank-lanes", "rank-columns") and getattr(
+            if args.mode in LANE_METHODS and getattr(
                 trainer.model_update_group, "peer_lanes", None
             ):
                 from direct_transport import close_lanes, close_receiver_lanes
@@ -436,7 +471,7 @@ async def study(args, record):
         engine.shutdown()
 
 
-def main():
+def main(load_sources=hf_sources, verify_probe=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", type=Path, required=True)
     parser.add_argument("--instruct", type=Path, required=True)
@@ -448,6 +483,7 @@ def main():
         help="Compare an independent cold start with saved tensors and inference",
     )
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--serial-sentinels", action="store_true")
     parser.add_argument(
         "--mode",
         choices=[
@@ -465,13 +501,14 @@ def main():
         "--reload", choices=["direct", "layerwise"], default="layerwise"
     )
     parser.add_argument("--slots", type=int, choices=[1, 2], default=2)
-    parser.add_argument("--tp", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--tp", type=int, choices=[1, 2, 4], default=1)
     parser.add_argument("--bucket-mib", type=int, default=128)
     parser.add_argument("--kv-mib", type=int, default=2048)
     parser.add_argument(
         "--kv-blocks", type=int, help="Exact number of 128-token KV blocks per rank"
     )
     parser.add_argument("--graph", action="store_true")
+    parser.add_argument("--graph-capture-sizes", type=int, nargs="+", default=[1, 2, 4])
     parser.add_argument("--context", type=int, default=32768)
     parser.add_argument("--layers", action="store_true")
     parser.add_argument(
@@ -490,6 +527,11 @@ def main():
     parser.add_argument("--attribute", action="store_true")
     parser.add_argument("--threshold-mib", type=int, default=0)
     parser.add_argument("--rollout-cycles", type=int, default=0)
+    parser.add_argument("--extra-rollout-output-tokens", type=int, default=0)
+    parser.add_argument("--rollout-output-tokens", type=int, default=128)
+    parser.add_argument(
+        "--rollout-cadences", type=int, nargs="+", choices=[1, 4, 0], default=[1, 4, 0]
+    )
     parser.add_argument("--dual-trace", action="store_true")
     parser.add_argument("--wire-reference", action="store_true")
     parser.add_argument("--direct-min-mib", type=int, default=128)
@@ -502,8 +544,8 @@ def main():
         and args.reload != "direct"
     ):
         parser.error("Stream-to-destination requires direct reload")
-    if args.mode.startswith("rank-") and args.tp != 2:
-        parser.error("Rank-specific transports require two inference ranks")
+    if args.mode.startswith("rank-") and args.tp not in (2, 4):
+        parser.error("Rank-specific transports require TP2 or TP4")
     if args.rollout_cycles and args.rollout_cycles < 2:
         parser.error("A rollout comparison needs both policy versions")
     if args.mode == "auto" and not args.budget_mib:
@@ -525,7 +567,7 @@ def main():
     }
     save(args.output, record)
     try:
-        asyncio.run(study(args, record))
+        asyncio.run(study(args, record, load_sources, verify_probe))
         gc.collect()
     except BaseException as error:
         record.update(status="failed", error=str(error))

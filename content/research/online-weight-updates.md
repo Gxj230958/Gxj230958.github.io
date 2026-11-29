@@ -1,9 +1,9 @@
 ---
-title: "From Bounded Broadcasts to Rank-Local Policy Updates on Ascend"
-summary: "I built bounded HCCL broadcasts for vLLM-Ascend, then used the model’s load plan to send each rollout rank only its weight shards. On the same three Ascend 910B2C NPUs, Qwen2.5-7B update pauses fell 22.8% and concurrent rollout throughput rose 4.6% with an update every batch."
+title: "Rank-Local Online Weight Updates on Ascend"
+summary: "I used vLLM’s load plan to send each inference rank the rows it owns during a full policy update. On Qwen3.8-27B with four Ascend 910B2C inference ranks, traffic per receiver fell from 50.96 to 12.83 GiB and the steady-state update pause shortened by 34.7%."
 weight: -2
-cover: "/covers/online-weight-updates.svg?v=2"
-coverAlt: "Two trainer matrices split by rows and columns. Parallel HCCL links deliver blue shards to rank 0 and amber shards to rank 1, cutting the median Qwen2.5-7B update pause from 668 to 516 ms."
+cover: "/covers/online-weight-updates.svg?v=3"
+coverAlt: "Three disjoint regions of a fused projection supply four inference ranks. In Qwen3.8-27B TP4, each rank receives 12.83 GiB per policy update versus 50.96 GiB with broadcast."
 code: "https://github.com/Gxj230958/Gxj230958.github.io/tree/main/research-code/online-weight-updates"
 codeLabel: "Study code on GitHub"
 pr: "https://github.com/vllm-project/vllm-ascend/pull/21288"
@@ -12,34 +12,45 @@ artifact: "/projects/online-weight-updates/study.zip"
 layout: "online-weight-updates"
 ---
 
-**A rollout worker must install every new policy before it can generate the next batch.** With one trainer and two inference ranks, full broadcast delivers the entire 14.19 GiB checkpoint to each receiver. Routing the weights by rank delivers 7.19 GiB to each. Over five same-device sessions, the median update pause fell from **668 to 516 ms**. Updating every batch of sixteen requests increased completed output throughput by **4.6%**.
+**An online rollout stalls while its inference workers install the next policy.** With Qwen3.8-27B, a full update carries 50.96 GiB. A four-way tensor-parallel worker owns only part of most large weights, yet a broadcast sends it every byte. Routing each segment into its owner's live weight cut receiver payload to **12.83 GiB** and shortened the median paired pause by **34.7%** across three same-device comparisons.
 
-## Where the extra allocation comes from
+## From a bounded message to its final address
 
-My [vLLM-Ascend contribution](https://github.com/vllm-project/vllm-ascend/pull/21288) lets a large weight span several bounded HCCL broadcasts. A 128 MiB receive slot can carry a 1,039.5 MiB vocabulary matrix piece by piece. The loader can still demand a second copy of the whole matrix. The highlighted fragment below shows how vLLM’s load plan lets the receiver write directly to the right bytes in the live model.
+My [vLLM-Ascend contribution](https://github.com/vllm-project/vllm-ascend/pull/21288) lets a single large weight span multiple bounded HCCL messages. The receiver can still exhaust memory reassembling that weight. I used vLLM's load plan to identify its final storage and write fragments there in place. The same plan reveals which tensor-parallel rank owns each fragment. Contiguous rows travel directly, columns are packed on the sending stream, and fused projections can contribute several separate row ranges to one rank.
 
-{{< figure src="/projects/online-weight-updates/figures/receiver.svg" link="/projects/online-weight-updates/figures/receiver.pdf" alt="The hatched fragment travels from the trainer to one receive slot. Reassembly allocates a complete temporary vocabulary matrix. The direct path writes the same fragment into its final byte range in the live weight." caption="**Figure 1.** Both paths receive the same fragments in the same order. At a fixed KV allocation and two 128 MiB slots, writing fragments in place reduced the receiver’s peak extra allocation from **1,295.5 to 385.5 MiB**." >}}
+{{< rank-local-figure name="gdn-route" alt="In the first Gated DeltaNet layer, rank 1 receives three highlighted intervals from different parts of a 100 MiB QKV projection. The intervals occupy 25 MiB in its live parameter." caption="**Figure 1. Following one rank through a fused weight.** Rank 1 owns source intervals [5, 10), [25, 30) and [55, 70) MiB. The sender routes each to its matching destination. Across the full model, 0.125 GiB per receiver still uses common broadcast." >}}
 
-In the initial capacity sweep the single-slot vocabulary policy completed an update at 6,643 KV blocks. On its original pair of devices a later run reached 6,550 blocks and ran out of memory at 6,643. In the same campaign, all-eligible single-slot streaming and single-slot direct broadcast each completed two updates at 6,643 blocks. [Memory and capacity measurements](/projects/online-weight-updates/figures/measured-results.pdf)
+## How much shorter is the update?
 
-## Which rank actually needs each byte?
+Each pair below compares bounded, in-place full broadcast with rank-local transfer on the same physical cards. Both use eager execution, two 128 MiB receive slots and a fresh worker for each strategy. Pausing, transferring and resuming are all timed.
 
-The load plan gives both the destination address and the rank that owns it. On one inference rank, direct broadcast cut receiver copy activity from about 31 to 4 ms, but the copies already overlapped communication and the update pause stayed near 870 ms. With two inference ranks, each owns different rows or columns of the same weight. Sending both ranks the full tensor moves bytes each will discard.
+{{< rank-local-figure name="paired-pauses" alt="All four TP2 pairs and all three TP4 pairs have a shorter pause with rank-local transfer. The median paired reductions are 22.6 and 34.7 percent." caption="**Figure 2. Every matched session on Qwen3.8-27B.** Each marker is a median of six updates after two warm-ups. Each line joins one pair. The panels share a seconds scale. TP2 moves from about 2.24 to 1.74 s and TP4 from 1.55 to 1.01 s. First-use setup is reported separately in the PDF." >}}
 
-Each trainer–receiver pair gets its own HCCL stream and communicator. Row shards transfer directly from the trainer’s weights. For column shards, the trainer packs each rank’s columns into a reusable slot. Both routes land in the final parameter. Shared inputs still use full broadcast, and generation resumes after both ranks finish.
+## How much cache survives an update?
 
-{{< figure src="/projects/online-weight-updates/figures/parallel-handoff.svg" link="/projects/online-weight-updates/figures/parallel-handoff.pdf" alt="Five sessions per strategy give median full-update pauses of 667.7 ms for broadcast, 567.6 ms for parallel rows and 515.8 ms for parallel rows and columns. Two separate sender traces show 412.0 and 411.1 ms with overlapping HCCL calls." caption="**Figure 2.** **A.** Five paired sessions on the same three 910B2C NPUs, with 14,342 KV blocks per inference rank. The complete pause fell by **22.6–23.0%** across pairs as payload per receiver fell from **14.19 to 7.19 GiB**. **B.** Two separately profiled updates show communication calls active concurrently on the trainer. Each clock starts at its first HCCL call. White gaps indicate idle communication intervals." >}}
+On one inference card, streaming a full policy through a single 64 MiB slot reduced the extra allocation during the update from **2,435 to 67.4 MiB**. This freed 43 hybrid-cache blocks, or **14,677 additional tokens (+36.44%)**. Each successful endpoint completed both policy switches again in a new worker.
 
-## What shorter pauses buy in a rollout
+| TP1 receiver | Largest pass (tokens) | Next block (OOM) |
+|:---|---:|---:|
+| Native per-weight load | 40,277 | 40,618 |
+| In-place streaming | **54,954** | 55,296 |
 
-**Table 1. Completed output tokens per second at three update frequencies.** Each batch contains sixteen 512-token prompts with 128 generated tokens per request. The two rate columns compare full broadcast with parallel row and column shards and include both update and generation time. The gain column gives the median change within five session pairs, followed by the observed range. The fixed-policy runs measure generation with weights already resident.
+The native path ran out of memory when allocating a whole vocabulary matrix. Streaming reached its limit when creating the update communicator. Capacities are vLLM's aggregate hybrid-cache reservations. The generation tests used a 2,048-token per-request limit.
 
-| Update cadence | Broadcast | Shards | Paired gain |
-|:---|---:|---:|---:|
-| Every batch | 543.8 | 568.7 | **+4.6%** (3.2–7.3%) |
-| Every four batches | 625.6 | 636.8 | **+2.0%** (0.6–5.2%) |
-| Fixed policy | 655.6 | 663.4 | Control |
+## Where does rollout throughput improve?
 
-Updates occupied **17.7%** of the baseline cycle at one update per batch. Holding generation time fixed, shortening that pause by **22.8%** predicts **4.2%** more output tokens per second, close to the measured **4.6%**. The additional communicators used approximately 408 MiB of device memory per inference rank.
+Every batch includes a full weight update and sixteen concurrent 512-token prompts, each generating 128 tokens. With ACL Graph decode enabled on both sides, changing only the transfer increased throughput **5.71%**. Enabling graph decode and rank-local transfer together also accelerated generation.
 
-For Base → Instruct and the reverse switch, every named parameter matched an independent cold load on both ranks. Fixed prompts reproduced the reference tokens and selected-token log probabilities. The report includes the memory accounting, first-token latency and single-communicator controls.
+| TP2 comparison | Baseline (tok/s) | Rank-local (tok/s) |
+|:---|---:|---:|
+| Graph broadcast → graph rank-local | 224.80 | **237.64** |
+| Eager broadcast first → graph rank-local | 125.87 | **237.64** |
+| Graph rank-local first → eager broadcast¹ | 147.74 | **238.84** |
+
+¹ Columns identify the strategies regardless of run order. Median complete batch time fell from **12.96 to 8.62 s** and **13.25 to 8.57 s** in the two orders. One eager batch took 26.36 s. All batches contribute to the rates above. The first two rows share the same graph rank-local session.
+
+The 27B experiment alternates the local BF16 checkpoint and a second version with shifted output-head rows. Every switch transmits all **1,184 active language and vision tensors**. On TP2 and TP4 the restored parameters matched independent cold loads byte for byte at unchanged addresses. Fixed text prompts reproduced both versions' greedy tokens and selected-token log probabilities.
+
+## What the 7B experiments established
+
+On Qwen2.5-7B, bypassing receiver staging reduced measured copy activity from roughly **31 to 4 ms**, yet the single-rank pause stayed near **870 ms**. Copies already overlapped HCCL. That finding motivated routing bytes by ownership. Two-rank routing then shortened the 7B pause by **22.8%** over five paired sessions. Switching between the public 7B Base and Instruct checkpoints also verified the update on two independently released policies. [Qwen2.5-7B supplementary report (PDF)](/projects/online-weight-updates/qwen25-7b-report.pdf)

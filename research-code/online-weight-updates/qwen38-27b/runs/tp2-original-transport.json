@@ -1,0 +1,4281 @@
+{
+  "settings": {
+    "base": "Qwen3.8-27B",
+    "instruct": "qwen38-27b-rowshift",
+    "oracle": "weight-update-q38-oracle",
+    "reference": null,
+    "compare_reference": false,
+    "verify": false,
+    "mode": "rank-columns",
+    "reload": "direct",
+    "slots": 2,
+    "tp": 2,
+    "bucket_mib": 128,
+    "kv_mib": 4096,
+    "kv_blocks": null,
+    "graph": false,
+    "context": 2048,
+    "layers": false,
+    "profile": null,
+    "wrong_row": false,
+    "budget_mib": null,
+    "attribute": true,
+    "threshold_mib": 0,
+    "rollout_cycles": 0,
+    "extra_rollout_output_tokens": 0,
+    "rollout_output_tokens": 128,
+    "rollout_cadences": [
+      1,
+      4,
+      0
+    ],
+    "dual_trace": false,
+    "wire_reference": false,
+    "direct_min_mib": 16,
+    "samples": 6,
+    "warmups": 2,
+    "output": "tp2-original-transport.json"
+  },
+  "cards": "11,12,13",
+  "phase": "generation",
+  "status": "passed",
+  "rounds": [
+    {
+      "version": "instruct",
+      "warmup": true,
+      "pause_ms": 3127.3274838458747,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 22.906767902895808,
+      "transfer_ms": 3103.7893230095506,
+      "resume_ms": 0.6313929334282875,
+      "first_token_ms": 3225.811704993248,
+      "cycle_ms": 4399.66474683024,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 32144351232,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 32144482304,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716016128,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716921344,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    },
+    {
+      "version": "base",
+      "warmup": true,
+      "pause_ms": 1813.985951943323,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 21.720205899327993,
+      "transfer_ms": 1791.627274127677,
+      "resume_ms": 0.6384719163179398,
+      "first_token_ms": 1913.1560600362718,
+      "cycle_ms": 3204.4642590917647,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716016128,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716921344,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716016128,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31717154816,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    },
+    {
+      "version": "instruct",
+      "warmup": false,
+      "pause_ms": 1805.6881858501583,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 21.461394848302007,
+      "transfer_ms": 1783.6156741250306,
+      "resume_ms": 0.6111168768256903,
+      "first_token_ms": 1901.2892998289317,
+      "cycle_ms": 3048.877838999033,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716016128,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31717154816,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716016128,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716663296,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    },
+    {
+      "version": "base",
+      "warmup": false,
+      "pause_ms": 1803.8883209228516,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 21.510338876396418,
+      "transfer_ms": 1781.7555791698396,
+      "resume_ms": 0.6224028766155243,
+      "first_token_ms": 1901.0045488830656,
+      "cycle_ms": 3116.5975139010698,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716016128,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716663296,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716274176,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716147200,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    },
+    {
+      "version": "instruct",
+      "warmup": false,
+      "pause_ms": 1815.3263460844755,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 21.353081101551652,
+      "transfer_ms": 1792.747569968924,
+      "resume_ms": 1.225695013999939,
+      "first_token_ms": 1920.5168010666966,
+      "cycle_ms": 3086.033256025985,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716274176,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716147200,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716274176,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716147200,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    },
+    {
+      "version": "base",
+      "warmup": false,
+      "pause_ms": 1806.9040919654071,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 21.492050029337406,
+      "transfer_ms": 1784.8871380556375,
+      "resume_ms": 0.5249038804322481,
+      "first_token_ms": 1902.2158340085298,
+      "cycle_ms": 3065.4057189822197,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716274176,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716147200,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716532224,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716147200,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    },
+    {
+      "version": "instruct",
+      "warmup": false,
+      "pause_ms": 1803.1503269448876,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 23.79870996810496,
+      "transfer_ms": 1778.6415319424123,
+      "resume_ms": 0.7100850343704224,
+      "first_token_ms": 1902.7809540275484,
+      "cycle_ms": 2976.622495101765,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716532224,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716147200,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716765696,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716380672,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    },
+    {
+      "version": "base",
+      "warmup": false,
+      "pause_ms": 1805.696182884276,
+      "sender_peak_bytes": 268436480,
+      "drain_ms": 21.449829917401075,
+      "transfer_ms": 1783.6345368996263,
+      "resume_ms": 0.6118160672485828,
+      "first_token_ms": 1900.5441758781672,
+      "cycle_ms": 2940.842828946188,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716765696,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 31747193856,
+          "reserved": 31851544576,
+          "device_free": 31716380672,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716532224,
+          "alloc_retries": 0
+        },
+        {
+          "allocated": 31747193856,
+          "peak": 32120488448,
+          "reserved": 31851544576,
+          "device_free": 31716405248,
+          "alloc_retries": 0
+        }
+      ],
+      "update_peak": [
+        373294592,
+        373294592
+      ],
+      "update_alloc_retries": [
+        0,
+        0
+      ],
+      "extra_peak": [
+        373294592,
+        373294592
+      ]
+    }
+  ],
+  "blocks": 146,
+  "block_size": 896,
+  "kv_tokens": 49834,
+  "direct_transfer": {
+    "routes": {
+      "model.language_model.layers.0.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.0.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.0.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.0.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.0.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.1.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.1.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.1.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.1.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.1.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.2.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.2.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.2.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.2.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.2.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.3.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.3.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.3.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.3.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.3.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.visual.merger.linear_fc1.weight": [
+        [
+          0,
+          21233664
+        ],
+        [
+          21233664,
+          21233664
+        ]
+      ],
+      "model.visual.merger.linear_fc2.weight": [
+        [
+          0,
+          4608,
+          9216,
+          5120
+        ],
+        [
+          4608,
+          4608,
+          9216,
+          5120
+        ]
+      ],
+      "model.language_model.layers.4.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.4.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.4.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.4.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.4.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.5.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.5.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.5.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.5.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.5.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.6.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.6.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.6.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.6.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.6.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.7.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.7.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.7.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.7.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.7.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.embed_tokens.weight": [
+        [
+          0,
+          1271398400
+        ],
+        [
+          1271398400,
+          1271398400
+        ]
+      ],
+      "model.language_model.layers.10.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.10.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.10.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.10.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.10.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.11.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.11.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.11.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.11.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.11.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.12.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.12.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.12.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.12.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.12.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.13.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.13.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.13.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.13.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.13.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.14.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.14.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.14.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.14.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.14.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.15.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.15.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.15.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.15.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.15.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.8.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.8.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.8.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.8.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.8.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.9.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.9.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.9.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.9.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.9.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.16.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.16.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.16.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.16.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.16.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.17.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.17.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.17.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.17.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.17.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.18.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.18.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.18.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.18.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.18.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.19.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.19.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.19.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.19.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.19.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.20.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.20.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.20.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.20.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.20.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.21.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.21.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.21.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.21.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.21.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.22.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.22.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.22.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.22.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.22.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.23.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.23.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.23.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.23.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.23.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.24.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.24.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.24.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.24.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.24.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.25.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.25.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.25.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.25.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.25.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.26.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.26.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.26.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.26.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.26.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.27.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.27.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.27.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.27.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.27.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.28.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.28.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.28.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.28.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.28.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.29.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.29.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.29.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.29.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.29.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.30.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.30.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.30.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.30.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.30.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.31.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.31.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.31.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.31.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.31.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.32.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.32.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.32.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.32.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.32.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.33.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.33.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.33.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.33.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.33.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.34.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.34.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.34.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.34.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.34.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.35.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.35.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.35.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.35.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.35.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.36.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.36.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.36.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.36.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.36.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.37.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.37.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.37.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.37.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.37.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.38.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.38.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.38.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.38.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.38.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.39.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.39.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.39.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.39.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.39.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.40.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.40.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.40.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.40.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.40.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.41.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.41.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.41.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.41.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.41.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.42.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.42.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.42.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.42.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.42.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.43.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.43.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.43.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.43.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.43.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.44.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.44.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.44.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.44.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.44.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.45.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.45.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.45.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.45.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.45.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.46.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.46.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.46.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.46.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.46.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.47.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.47.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.47.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.47.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.47.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.48.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.48.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.48.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.48.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.48.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.49.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.49.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.49.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.49.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.49.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.50.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.50.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.50.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.50.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.50.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.51.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.51.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.51.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.51.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.51.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.52.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.52.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.52.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.52.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.52.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.53.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.53.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.53.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.53.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.53.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.54.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.54.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.54.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.54.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.54.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.55.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.55.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.55.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.55.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.55.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.56.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.56.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.56.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.56.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.56.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.57.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.57.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.57.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.57.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.57.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.58.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.58.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.58.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.58.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.58.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.59.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.59.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.59.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.59.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.59.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "model.language_model.layers.60.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.60.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.60.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.60.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.60.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.61.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.61.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.61.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.61.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.61.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.62.linear_attn.in_proj_z.weight": [
+        [
+          0,
+          31457280
+        ],
+        [
+          31457280,
+          31457280
+        ]
+      ],
+      "model.language_model.layers.62.linear_attn.out_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.62.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.62.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.62.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.63.mlp.down_proj.weight": [
+        [
+          0,
+          17408,
+          34816,
+          5120
+        ],
+        [
+          17408,
+          17408,
+          34816,
+          5120
+        ]
+      ],
+      "model.language_model.layers.63.mlp.gate_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.63.mlp.up_proj.weight": [
+        [
+          0,
+          89128960
+        ],
+        [
+          89128960,
+          89128960
+        ]
+      ],
+      "model.language_model.layers.63.self_attn.o_proj.weight": [
+        [
+          0,
+          6144,
+          12288,
+          5120
+        ],
+        [
+          6144,
+          6144,
+          12288,
+          5120
+        ]
+      ],
+      "model.language_model.layers.63.self_attn.q_proj.weight": [
+        [
+          0,
+          62914560
+        ],
+        [
+          62914560,
+          62914560
+        ]
+      ],
+      "lm_head.weight": [
+        [
+          0,
+          1271398400
+        ],
+        [
+          1271398400,
+          1271398400
+        ]
+      ]
+    },
+    "extra_communicator_bytes": {
+      "receivers": [
+        427819008,
+        427819008
+      ],
+      "sender": 861929472
+    },
+    "sender": {
+      "direct_bytes": 48460464128,
+      "direct_ms": 1388.3226548787206,
+      "remainder_ms": 300.0449219252914
+    },
+    "receivers": [
+      {
+        "direct_bytes": 24230232064,
+        "remainder_bytes": 6252992992,
+        "direct_ms": 1389.7295359056443,
+        "remainder_ms": 305.3978490643203
+      },
+      {
+        "direct_bytes": 24230232064,
+        "remainder_bytes": 6252992992,
+        "direct_ms": 1389.8316859267652,
+        "remainder_ms": 303.9508298970759
+      }
+    ]
+  }
+}

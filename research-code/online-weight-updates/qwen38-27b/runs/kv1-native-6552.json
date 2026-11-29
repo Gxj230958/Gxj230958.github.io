@@ -1,0 +1,125 @@
+{
+  "settings": {
+    "base": "Qwen3.8-27B",
+    "instruct": "qwen38-27b-rowshift",
+    "oracle": "weight-study-oracle",
+    "reference": null,
+    "compare_reference": false,
+    "verify": false,
+    "mode": "unpacked",
+    "reload": "direct",
+    "slots": 1,
+    "tp": 1,
+    "bucket_mib": 64,
+    "kv_mib": 6552,
+    "kv_blocks": null,
+    "graph": false,
+    "context": 2048,
+    "layers": false,
+    "profile": null,
+    "wrong_row": false,
+    "budget_mib": null,
+    "attribute": true,
+    "threshold_mib": 0,
+    "rollout_cycles": 0,
+    "extra_rollout_output_tokens": 0,
+    "rollout_output_tokens": 128,
+    "rollout_cadences": [
+      1,
+      4,
+      0
+    ],
+    "dual_trace": false,
+    "wire_reference": false,
+    "direct_min_mib": 128,
+    "samples": 2,
+    "warmups": 0,
+    "output": "kv1-native-6552.json"
+  },
+  "cards": "14,15",
+  "phase": "generation",
+  "status": "passed",
+  "rounds": [
+    {
+      "version": "instruct",
+      "warmup": false,
+      "pause_ms": 4006.1134879942983,
+      "sender_peak_bytes": 0,
+      "drain_ms": 21.57270605675876,
+      "transfer_ms": 3983.8865511119366,
+      "resume_ms": 0.6542308256030083,
+      "first_token_ms": 4095.4111360479146,
+      "cycle_ms": 5129.903814988211,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 61684279296,
+          "peak": 61684279296,
+          "reserved": 61805166592,
+          "device_free": 2621825024,
+          "alloc_retries": 0
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 61684279296,
+          "peak": 64237562880,
+          "reserved": 61805166592,
+          "device_free": 2621063168,
+          "alloc_retries": 2
+        }
+      ],
+      "update_peak": [
+        2553283584
+      ],
+      "update_alloc_retries": [
+        2
+      ],
+      "extra_peak": [
+        2553283584
+      ]
+    },
+    {
+      "version": "base",
+      "warmup": false,
+      "pause_ms": 4010.29482902959,
+      "sender_peak_bytes": 0,
+      "drain_ms": 21.42045390792191,
+      "transfer_ms": 3988.226625137031,
+      "resume_ms": 0.6477499846369028,
+      "first_token_ms": 4102.51096682623,
+      "cycle_ms": 5091.413259971887,
+      "tokens": 32,
+      "memory_before": [
+        {
+          "allocated": 61684279296,
+          "peak": 61684279296,
+          "reserved": 61805166592,
+          "device_free": 2621063168,
+          "alloc_retries": 2
+        }
+      ],
+      "memory_after": [
+        {
+          "allocated": 61684279296,
+          "peak": 64237562880,
+          "reserved": 61805166592,
+          "device_free": 2620289024,
+          "alloc_retries": 4
+        }
+      ],
+      "update_peak": [
+        2553283584
+      ],
+      "update_alloc_retries": [
+        2
+      ],
+      "extra_peak": [
+        2553283584
+      ]
+    }
+  ],
+  "blocks": 117,
+  "block_size": 896,
+  "kv_tokens": 39936
+}

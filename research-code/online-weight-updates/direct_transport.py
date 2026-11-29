@@ -4,14 +4,16 @@ import ctypes
 import math
 from time import perf_counter
 
+COLUMN_METHODS = ("rank-columns", "rank-queued", "rank-segments")
+LANE_METHODS = ("rank-lanes", *COLUMN_METHODS)
+
 METHODS = (
     "send-direct",
     "receive-direct",
     "both-direct",
     "rank-shards",
     "rank-batch",
-    "rank-lanes",
-    "rank-columns",
+    *LANE_METHODS,
 )
 
 
@@ -32,10 +34,39 @@ def prepare_receiver(worker, manifest, method):
     targets, _ = mapped_destinations(model, named, plan=plan)
     worker.transfer_targets = targets
     worker.column_targets = {}
+    worker.segment_targets = {}
     ranges = {name: (start, value.numel()) for name, (start, value) in targets.items()}
-    if method == "rank-columns":
+    if method in COLUMN_METHODS:
         for meta in named:
             writes = plan.get_dest(meta.name)
+            if (
+                method == "rank-segments"
+                and writes
+                and len(writes) > 1
+                and len(meta.shape) == 2
+            ):
+                row_width = meta.shape[1] * meta.dtype.itemsize
+                pieces = []
+                for box, dest in sorted(writes, key=lambda w: w[0][0][0]):
+                    if (
+                        len(box) != 2
+                        or box[1] != (0, meta.shape[1])
+                        or not dest.is_contiguous()
+                        or dest.dtype != meta.dtype
+                        or torch_npu.get_npu_format(dest) not in (0, 2)
+                    ):
+                        break
+                    first, stop = box[0]
+                    buf = dest.reshape(-1).view(torch.uint8)
+                    if buf.numel() != (stop - first) * row_width:
+                        break
+                    pieces.append((first * row_width, buf))
+                else:
+                    ranges[meta.name] = {
+                        "pieces": [(offset, buf.numel()) for offset, buf in pieces]
+                    }
+                    worker.segment_targets[meta.name] = [buf for _, buf in pieces]
+                    continue
             if (
                 meta.name in targets
                 or len(meta.shape) != 2
@@ -74,22 +105,40 @@ def routes_for(manifest, rank_ranges, method, minimum):
         size = math.prod(shape) * 2
         if size < minimum or not all(name in r for r in ranks):
             continue
+        if any(isinstance(r[name], dict) for r in ranks):
+            if not all(isinstance(r[name], dict) for r in ranks):
+                continue
+            by_rank = [r[name] for r in ranks]
+            offset = 0
+            for start, length in sorted(
+                piece for group in by_rank for piece in group["pieces"]
+            ):
+                if start != offset or length <= 0:
+                    break
+                offset += length
+            else:
+                if offset == size:
+                    routes[name] = by_rank
+            continue
         spans = [tuple(r[name]) for r in ranks]
-        if method == "rank-columns" and all(len(span) == 4 for span in spans):
+        if method in COLUMN_METHODS and all(len(span) == 4 for span in spans):
             stride, rows = spans[0][2:]
             if (
-                len(spans) == 2
+                len(spans) >= 2
                 and stride * rows == size
                 and all(s[2:] == (stride, rows) for s in spans)
                 and sorted((s[0], s[1]) for s in spans)
-                == [(0, stride // 2), (stride // 2, stride // 2)]
-                and stride % 2 == 0
+                == [
+                    (i * (stride // len(spans)), stride // len(spans))
+                    for i in range(len(spans))
+                ]
+                and stride % len(spans) == 0
             ):
                 routes[name] = spans
             continue
         if any(len(s) != 2 for s in spans):
             continue
-        if method in ("rank-shards", "rank-batch", "rank-lanes", "rank-columns"):
+        if method in ("rank-shards", "rank-batch", *LANE_METHODS):
             end = 0
             for start, length in sorted(spans):
                 if start != end or length <= 0:
@@ -217,7 +266,7 @@ def close_receiver_lanes(worker):
     close_lanes(worker.weight_transfer_engine.model_update_group)
 
 
-def lane_shards(group, routes, views, cap, sending):
+def lane_shards(group, routes, views, cap, sending, queue_columns=False):
     import torch
 
     moved = 0
@@ -225,6 +274,18 @@ def lane_shards(group, routes, views, cap, sending):
     for name, spans in routes.items():
         for rank, (lane, stream) in group.peer_lanes.items():
             span = spans[rank - 1]
+            if isinstance(span, dict):
+                for j, (offset, length) in enumerate(span["pieces"]):
+                    data = (
+                        views[name][offset : offset + length]
+                        if sending
+                        else views[name][j]
+                    )
+                    for i in range(0, length, cap):
+                        wire = data[i : i + cap]
+                        lane.broadcast(wire, src=0, stream=stream)
+                        moved += wire.numel()
+                continue
             if len(span) == 4:
                 offset, width, stride, rows = span
                 step = cap // width
@@ -237,14 +298,16 @@ def lane_shards(group, routes, views, cap, sending):
                                 cap, dtype=torch.uint8, device=group.device
                             )
                         wire = slots[rank][:n]
-                        stream.synchronize()
+                        if not queue_columns:
+                            stream.synchronize()
                         with torch.npu.stream(stream):
                             wire.view(height, width).copy_(
                                 views[name].view(rows, stride)[
                                     r : r + height, offset : offset + width
                                 ]
                             )
-                        stream.synchronize()
+                        if not queue_columns:
+                            stream.synchronize()
                     else:
                         wire = views[name][r * width : r * width + n]
                     lane.broadcast(wire, src=0, stream=stream)
@@ -268,8 +331,15 @@ def large_weights(group, routes, views, mode, cap, sending):
 
     stream = torch.npu.current_stream()
     stream.synchronize()
-    if mode in ("rank-lanes", "rank-columns"):
-        return lane_shards(group, routes, views, cap, sending)
+    if mode in LANE_METHODS:
+        return lane_shards(
+            group,
+            routes,
+            views,
+            cap,
+            sending,
+            queue_columns=mode in ("rank-queued", "rank-segments"),
+        )
     if mode == "rank-batch":
         return batch_shards(group, routes, views, cap, sending, stream)
     stage = (mode == "receive-direct" and sending) or (
@@ -321,7 +391,11 @@ def install_receiver(worker, routes, mode):
             kwargs["group"],
             routes,
             {
-                n: (targets[n][1] if n in targets else worker.column_targets[n])
+                n: (
+                    worker.segment_targets[n]
+                    if n in worker.segment_targets
+                    else (targets[n][1] if n in targets else worker.column_targets[n])
+                )
                 for n in routes
             },
             mode,
@@ -370,7 +444,7 @@ def install_trainer(trainer, engine, loop, method, minimum):
         ranges = asyncio.run_coroutine_threadsafe(
             engine.collective_rpc(prepare_receiver, args=(manifest, method)), loop
         ).result(timeout=180)
-        if method in ("rank-lanes", "rank-columns"):
+        if method in LANE_METHODS:
             from vllm.utils.network_utils import get_open_ports_list
 
             group = trainer.model_update_group

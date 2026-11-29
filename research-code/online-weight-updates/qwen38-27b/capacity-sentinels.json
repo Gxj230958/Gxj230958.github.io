@@ -1,0 +1,10 @@
+{
+  "kv1-native-6608-repeat": {
+    "base_match": true,
+    "alternate_match": true
+  },
+  "kv1-stream-9016-repeat": {
+    "base_match": true,
+    "alternate_match": true
+  }
+}

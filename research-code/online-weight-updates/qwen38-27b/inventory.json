@@ -1,0 +1,28 @@
+{
+  "model": "Qwen3.8-27B",
+  "architecture": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "layers": {
+    "linear_attention": 48,
+    "full_attention": 16
+  },
+  "checkpoint_bytes": {
+    "language": 53791996928,
+    "vision": 921460192,
+    "speculative_mtp": 849398784
+  },
+  "checkpoint_tensors": {
+    "language": 851,
+    "vision": 333,
+    "speculative_mtp": 15
+  },
+  "dtype_bytes": {
+    "BF16": 55562855904
+  },
+  "online_payload_bytes": 54713457120,
+  "online_tensors": 1184,
+  "variant": "lm_head rows rolled by one, all other checkpoint values shared",
+  "vllm_commit": "c410543d9ffff03f5f6c4a8c0ae1d3ad082c4a15",
+  "ascend_commit": "dcc78d0773a0ebd45275148c18d02a3145356aa7"
+}

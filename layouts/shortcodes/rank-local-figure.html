@@ -1,0 +1,10 @@
+{{ $base := printf "/projects/online-weight-updates/figures/%s" (.Get "name") }}
+<figure>
+  <a href="{{ printf "%s.pdf" $base | relURL }}" aria-label="Open full-size figure (PDF)">
+    <picture>
+      <source media="(max-width: 600px)" srcset="{{ printf "%s-mobile.svg" $base | relURL }}">
+      <img src="{{ printf "%s.svg" $base | relURL }}" alt="{{ .Get "alt" }}" loading="lazy">
+    </picture>
+  </a>
+  <figcaption>{{ .Get "caption" | markdownify }}</figcaption>
+</figure>
