@@ -1,3 +1,3 @@
 ---
-title: "Internship"
+title: "Research & Internship Experience"
 ---

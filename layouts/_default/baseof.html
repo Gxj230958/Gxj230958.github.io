@@ -19,8 +19,11 @@
     <nav class="top-nav" aria-label="Main navigation">
       <ul>
         <li><a href="{{ "/" | relURL }}">Home</a></li>
-        <li><a href="{{ "/#research" | relURL }}">Research</a></li>
-        <li><a href="{{ "/#internship" | relURL }}">Internship</a></li>
+        {{ range slice "internship" "research" }}
+          {{ with site.GetPage . }}
+            <li><a href="{{ printf "/#%s" .Section | relURL }}">{{ .Title }}</a></li>
+          {{ end }}
+        {{ end }}
       </ul>
     </nav>
     <div class="wrapper">

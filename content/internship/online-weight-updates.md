@@ -1,7 +1,8 @@
 ---
 title: "Rank-Local Online Weight Updates on Ascend"
 summary: "Rank-local transfer uses vLLM’s load plan to route weight segments to the inference ranks that own them. For Qwen3.8-27B on four Ascend 910B2C inference devices, this reduced the payload per receiver from 50.96 to 12.83 GiB and shortened the steady-state update pause by 34.7%."
-weight: -2
+weight: 5
+url: "/research/online-weight-updates/"
 cover: "/covers/online-weight-updates.svg?v=3"
 coverAlt: "Three disjoint regions of a fused projection supply four inference ranks. In Qwen3.8-27B TP4, each rank receives 12.83 GiB per policy update versus 50.96 GiB with broadcast."
 code: "https://github.com/Gxj230958/Gxj230958.github.io/tree/main/research-code/online-weight-updates"

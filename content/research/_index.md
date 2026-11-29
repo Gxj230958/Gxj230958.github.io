@@ -1,3 +1,3 @@
 ---
-title: "Independent Research & Open-Source Contributions"
+title: "Open Source Contributions"
 ---

@@ -8,5 +8,5 @@
   </header>
   {{ .Content }}
 </article>
-<p><a href="{{ "/#internship" | relURL }}">← Back to Internship</a></p>
+<p><a href="{{ "/#internship" | relURL }}">← Back to {{ .CurrentSection.Title }}</a></p>
 {{ end }}
