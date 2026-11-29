@@ -5,10 +5,8 @@ weight: -2
 cover: "/covers/online-weight-updates.svg?v=3"
 coverAlt: "Three disjoint regions of a fused projection supply four inference ranks. In Qwen3.8-27B TP4, each rank receives 12.83 GiB per policy update versus 50.96 GiB with broadcast."
 code: "https://github.com/Gxj230958/Gxj230958.github.io/tree/main/research-code/online-weight-updates"
-codeLabel: "Study code on GitHub"
 pr: "https://github.com/vllm-project/vllm-ascend/pull/21288"
 report: "/projects/online-weight-updates/report.pdf"
-artifact: "/projects/online-weight-updates/study.zip"
 layout: "online-weight-updates"
 ---
 
