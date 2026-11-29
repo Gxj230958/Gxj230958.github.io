@@ -158,37 +158,46 @@ def mechanism(output, pieces, remainder, mobile=False):
 
 
 def pauses(output, performance, mobile=False):
-    fig,axes=plt.subplots(2 if mobile else 1,1 if mobile else 2,
-                         figsize=(3.9,4.7) if mobile else (7.1,3.0),squeeze=False)
-    fig.subplots_adjust(left=.16 if mobile else .082,right=.96,top=.88 if mobile else .81,
-                        bottom=.12 if mobile else .21,wspace=.25,hspace=.62)
-    for ax,tp in zip(axes.flat,(2,4)):
-        group=performance[f"tp{tp}-128"]
-        pairs=group["pairs"]
-        for idx,p in enumerate(pairs):
-            a,b=[p[k]["pause_ms"]/1000 for k in ("baseline","optimized")]
-            ax.plot([b,a],[idx,idx],lw=1.6,color="#92aaa9",zorder=1)
-            ax.scatter(a,idx,s=30,facecolor="white",edgecolor=MUTED,linewidth=1.2,zorder=2)
-            ax.scatter(b,idx,s=29,marker="D",facecolor=TEAL,edgecolor="white",linewidth=.5,zorder=2)
-        gain=group["aggregate"]["pause_reduction_pct"]["median"]
-        ax.set_title(f"TP{tp}    −{gain:.1f}%",loc="left",fontsize=12,color=INK,fontweight="bold",pad=7)
-        ax.set_xlim(.87,2.38)
-        ax.set_xticks([1,1.4,1.8,2.2])
-        ax.set_ylim(3.55,-.55)
-        ax.set_yticks(range(len(pairs)),[f"Pair {p['pair'].upper()}" for p in pairs])
+    rows, columns = (2, 1) if mobile else (1, 2)
+    fig, axes = plt.subplots(rows, columns, figsize=(3.95, 5.55) if mobile else (7.3, 3.25),
+                             squeeze=False)
+    fig.subplots_adjust(left=.16 if mobile else .09, right=.975,
+                        top=.89 if mobile else .78, bottom=.075 if mobile else .15,
+                        wspace=.26, hspace=.52)
+    width = .34
+    for ax, tp in zip(axes.flat, (2, 4)):
+        group = performance[f"tp{tp}-128"]
+        pairs = group["pairs"]
+        positions = list(range(len(pairs)))
+        for method, offset, fill, edge, legend in (
+            ("baseline", -.19, "#efd6ab", "#856536", "Bounded broadcast"),
+            ("optimized", .19, TEAL, "#005c58", "Rank-local segments"),
+        ):
+            seconds = [pair[method]["pause_ms"] / 1000 for pair in pairs]
+            ax.bar([x + offset for x in positions], seconds, width=width,
+                   color=fill, edgecolor=edge, linewidth=.8, label=legend, zorder=2)
+        reduction = group["aggregate"]["pause_reduction_pct"]["median"]
+        ax.set_title(f"TP{tp}   −{reduction:.1f}%", loc="left", fontsize=12,
+                     fontweight="bold", color=INK, pad=7)
+        ax.set_xlim(-.55, len(pairs)-.45)
+        ax.set_ylim(0, 2.5)
+        ax.set_yticks([0, .5, 1, 1.5, 2, 2.5], ["0", "0.5", "1.0", "1.5", "2.0", "2.5"])
+        ax.set_xticks(positions, [f"Pair {p['pair'].upper()}" for p in pairs])
+        if mobile or tp == 2:
+            ax.set_ylabel("Update pause (s)", color=INK, fontsize=9)
         ax.set_axisbelow(True)
-        ax.grid(axis="x",color=LIGHT,linewidth=.65)
-        ax.tick_params(axis="both",colors=MUTED,labelsize=8,length=0,pad=4)
-        for k in ("top","left","right"): ax.spines[k].set_visible(False)
-        ax.spines["bottom"].set_color("#9aadb3")
-        ax.set_xlabel("Update pause (s)",fontsize=9,color=INK)
-    from matplotlib.lines import Line2D
-    handles=[Line2D([],[],marker="o",ls="",mfc="white",mec=MUTED,label="Bounded broadcast"),
-             Line2D([],[],marker="D",ls="",mfc=TEAL,mec=TEAL,label="Rank-local segments")]
-    fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.51,.998),
-               ncol=2,frameon=False,fontsize=8.5,handletextpad=.25,columnspacing=1.5)
-    save(fig,output,"paired-pauses"+("-mobile" if mobile else ""),"Steady-state online update pause",
-         "Each horizontal line pairs median full-update pauses from two sessions on the same physical devices.")
+        ax.grid(axis="y", color=LIGHT, linewidth=.65)
+        ax.tick_params(axis="both", colors=MUTED, labelsize=8.5, length=0, pad=4)
+        for spine in ("top", "left", "right"):
+            ax.spines[spine].set_visible(False)
+        ax.spines["bottom"].set_color("#92a4aa")
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(.52, .999),
+               ncol=2, frameon=False, fontsize=9, handlelength=1.3, columnspacing=1.3)
+    save(fig, output, "paired-pauses" + ("-mobile" if mobile else ""),
+         "Steady-state full-update pause by transport",
+         "Paired bars show median update pause on the same devices for bounded broadcast "
+         "and rank-local segments. Both panels start at zero and use the same scale.")
 
 
 def main():

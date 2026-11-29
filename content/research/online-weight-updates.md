@@ -24,7 +24,7 @@ My [vLLM-Ascend contribution](https://github.com/vllm-project/vllm-ascend/pull/2
 
 Each pair below compares bounded, in-place full broadcast with rank-local transfer on the same physical cards. Both use eager execution, two 128 MiB receive slots and a fresh worker for each strategy. Pausing, transferring and resuming are all timed.
 
-{{< rank-local-figure name="paired-pauses" alt="All four TP2 pairs and all three TP4 pairs have a shorter pause with rank-local transfer. The median paired reductions are 22.6 and 34.7 percent." caption="**Figure 2. Every matched session on Qwen3.8-27B.** Each marker is a median of six updates after two warm-ups. Each line joins one pair. The panels share a seconds scale. TP2 moves from about 2.24 to 1.74 s and TP4 from 1.55 to 1.01 s. First-use setup is reported separately in the PDF." >}}
+{{< rank-local-figure name="paired-pauses" alt="Grouped bars show shorter median update pauses with rank-local segments in every session pair. TP2 falls by 22.6% and TP4 by 34.7% across pairs." caption="**Figure 2. Update pause by transport on Qwen3.8-27B.** Each pair of bars compares six-update medians on the same devices after two warm-ups. Both panels start at zero. The median paired reduction is 22.6% for TP2 (about 2.24 to 1.74 s) and 34.7% for TP4 (1.55 to 1.01 s)." >}}
 
 ## How much cache survives an update?
 
@@ -43,14 +43,10 @@ Every batch includes a full weight update and sixteen concurrent 512-token promp
 
 | TP2 comparison | Baseline (tok/s) | Rank-local (tok/s) |
 |:---|---:|---:|
-| Graph broadcast → graph rank-local | 224.80 | **237.64** |
-| Eager broadcast first → graph rank-local | 125.87 | **237.64** |
-| Graph rank-local first → eager broadcast¹ | 147.74 | **238.84** |
+| Graph broadcast → graph rank-local | 224.80 | **237.64** (+5.71%) |
+| Eager broadcast first → graph rank-local | 125.87 | **237.64** (+88.80%) |
+| Graph rank-local first → eager broadcast¹ | 147.74 | **238.84** (+61.67%) |
 
-¹ Columns identify the strategies regardless of run order. Median complete batch time fell from **12.96 to 8.62 s** and **13.25 to 8.57 s** in the two orders. One eager batch took 26.36 s. All batches contribute to the rates above. The first two rows share the same graph rank-local session.
+¹ Columns identify the strategies regardless of run order. Each percentage is the gain over the baseline in that row. Median complete batch time fell from **12.96 to 8.62 s** and **13.25 to 8.57 s** in the two orders. One eager batch took 26.36 s. All batches contribute to the rates above. The first two rows share the same graph rank-local session.
 
 The 27B experiment alternates the local BF16 checkpoint and a second version with shifted output-head rows. Every switch transmits all **1,184 active language and vision tensors**. On TP2 and TP4 the restored parameters matched independent cold loads byte for byte at unchanged addresses. Fixed text prompts reproduced both versions' greedy tokens and selected-token log probabilities.
-
-## What the 7B experiments established
-
-On Qwen2.5-7B, bypassing receiver staging reduced measured copy activity from roughly **31 to 4 ms**, yet the single-rank pause stayed near **870 ms**. Copies already overlapped HCCL. That finding motivated routing bytes by ownership. Two-rank routing then shortened the 7B pause by **22.8%** over five paired sessions. Switching between the public 7B Base and Instruct checkpoints also verified the update on two independently released policies. [Qwen2.5-7B supplementary report (PDF)](/projects/online-weight-updates/qwen25-7b-report.pdf)

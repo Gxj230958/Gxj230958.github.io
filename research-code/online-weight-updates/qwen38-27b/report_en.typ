@@ -39,7 +39,7 @@ A dedicated sender holds resident weights and drives separate two-rank HCCL comm
 The checkpoint contains 48 linear-attention layers and 16 full-attention layers. Each update sends 851 language and 333 vision tensors (54,713,457,120 bytes) in BF16. The default comparison uses eager execution, two 128 MiB slots, a 4 MiB routing threshold and 4 GiB of cache per inference rank. Prefix caching is disabled. The engine waits for outstanding requests, clears the old cache, applies the new policy and resumes. A session contributes the median of six complete updates after two warm-ups. Each pair uses the same physical devices, TP setting and cache allocation.
 
 #align(center)[#image("figures/paired-pauses.svg", width: 98%)]
-#caption[*Figure 2.* Each line connects two fresh sessions on the same device group. The left and right panels use identical seconds scales. Reductions in the panel titles are medians of within-pair changes.]
+#caption[*Figure 2.* Each pair of bars shows the median update pause for the two transports on the same devices. Both panels use the same zero-based scale in seconds. Reductions in the panel titles are medians of within-pair changes.]
 
 #sub[Choice of baseline]
 Relative to bounded in-place broadcast, the four TP2 pairs shorten pauses by 22.1–23.2%, and the three TP4 pairs by 34.3–35.3%. The separate TP2 comparison against native per-weight loading gives 2.864 → 1.737 s (39.35%, 1.65×) in one pair. On the same three devices in a layout ablation, the original row-and-column method took 1.806 s and the segmented version 1.734 s.
