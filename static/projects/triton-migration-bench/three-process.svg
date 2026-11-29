@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480px" height="470px" viewBox="0 0 480 470" role="img" aria-labelledby="title desc">
+<title id="title">Three-process evaluation model</title>
+<desc id="desc">One trusted host owns oracle outputs and grading policy. It launches a candidate correctness process, receives output tensors, and tears down the process group and its scratch space. A fresh timing process returns latencies and samples to the host for the final verdict.</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M1 1 6 3.5 1 6" fill="none" stroke="#61574c" stroke-width="1.4"/></marker>
+  <marker id="return" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M1 1 6 3.5 1 6" fill="none" stroke="#994429" stroke-width="1.4"/></marker>
+</defs>
+<rect width="480" height="470" fill="#fcfaf6"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#332e29">
+  <g id="host">
+    <rect x="13" y="13" width="454" height="75" fill="#eee6d7"/>
+    <rect x="13" y="13" width="5" height="75" fill="#8d6a35"/>
+    <text x="29" y="40" font-size="21" font-weight="700">Trusted runner</text>
+    <text x="29" y="68" font-size="17">Owns the oracle, golden outputs and scoring policy.</text>
+  </g>
+  <path d="M36 88v309" stroke="#b5a994" fill="none" stroke-width="2"/>
+  <g id="correctness">
+    <rect x="164" y="110" width="303" height="96" fill="#fffefa" stroke="#b8ab96"/>
+    <text x="180" y="138" font-size="20" font-weight="700">1 · Correctness process</text>
+    <text x="180" y="167" font-size="17">Run the submitted kernel.</text>
+    <text x="180" y="191" font-size="17">Return output tensors.</text>
+    <path d="M36 139h122" stroke="#61574c" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="47" y="130" font-size="16">Trial inputs</text>
+    <path d="M163 199H42" stroke="#994429" fill="none" stroke-width="2" marker-end="url(#return)"/>
+    <text x="47" y="188" font-size="16">Safetensors</text>
+  </g>
+  <g id="teardown">
+    <path d="M176 209v54" stroke="#61574c" fill="none" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="189" y="231" font-size="16">Terminate group, reclaim scratch.</text>
+    <text x="189" y="251" font-size="16">Start a fresh device context.</text>
+  </g>
+  <g id="timing">
+    <rect x="164" y="269" width="303" height="109" fill="#f5e7db" stroke="#ab7656"/>
+    <text x="180" y="297" font-size="20" font-weight="700">2 · Timing process</text>
+    <text x="180" y="324" font-size="17">Warm up, then time each call.</text>
+    <text x="180" y="351" font-size="17">Cross-check the host clock</text>
+    <text x="180" y="371" font-size="17">against device events.</text>
+    <path d="M36 297h122" stroke="#61574c" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="47" y="287" font-size="16">Trial inputs</text>
+    <path d="M163 364H42" stroke="#994429" fill="none" stroke-width="2" marker-end="url(#return)"/>
+    <text x="47" y="335" font-size="16">Timings +</text><text x="47" y="355" font-size="16">samples</text>
+  </g>
+  <g id="verdict">
+    <rect x="13" y="398" width="454" height="59" fill="#eee6d7"/>
+    <rect x="13" y="398" width="5" height="59" fill="#8d6a35"/>
+    <text x="29" y="422" font-size="19" font-weight="700">Runner verdict</text>
+    <text x="29" y="446" font-size="16">Compare samples and record valid shape timings.</text>
+  </g>
+</g>
+</svg>

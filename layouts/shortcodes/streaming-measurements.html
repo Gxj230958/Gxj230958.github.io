@@ -1,0 +1,9 @@
+<figure class="streaming-measurements">
+  <div class="streaming-panels">
+    {{ range slice (dict "file" "stream-temp" "alt" "CPU peak temporary files measured 419.49 MB for eager and lazy evaluation and 24.20 KB for streaming on a logarithmic axis.") (dict "file" "stream-rss" "alt" "Peak host process-tree RSS for the 910B task measured 15.66 GB eager, 2.89 GB lazy and 4.99 GB streaming.") (dict "file" "stream-time" "alt" "Compared with eager evaluation, streaming reduced CPU first-call wait by 35.3 percent. Total elapsed time rose by 7.3 percent on CPU and 2.9 percent on the 910B task.") (dict "file" "stream-scale" "alt" "As measured calls increased from 20 to 320 to 1,600, streaming peak CPU process-tree RSS was 511.4, 527.2 and 528.2 MB.") }}
+      {{ $url := printf "/projects/triton-migration-bench/%s.svg" .file | relURL }}
+      <a href="{{ $url }}"><img src="{{ $url }}" alt="{{ .alt }}" loading="lazy"></a>
+    {{ end }}
+  </div>
+  <figcaption>{{ .Inner | markdownify }}</figcaption>
+</figure>

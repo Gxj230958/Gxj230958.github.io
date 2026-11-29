@@ -33,19 +33,38 @@ The 910B does support native INT8 matrix products on its Cube unit. In the W8A8 
 
 ## 3. Evaluation Integrity
 
+### Three-Process Model
+
 A fast timing record is meaningful only if the measured call performed the required work. The evaluator keeps the reference and verdict in a trusted parent process. Static checks screen submissions for disallowed fallback paths. A fresh child receives input tensors, executes the candidate and returns its output. The parent reconstructs oracle inputs from the seed or loads a reference captured for that shape, so an in-place write by the candidate cannot change the expected answer. [Process isolation](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/process_isolation.md)
+
+{{< figure src="/projects/triton-migration-bench/three-process.svg" link="/projects/triton-migration-bench/three-process.svg" alt="One trusted parent owns the oracle and scoring policy. A correctness worker returns tensors, its process group is torn down, and a fresh timing worker returns latencies and sampled outputs for the final verdict." caption="Figure 2. Three-process model. The runner retains the reference across both passes. Each candidate process has its own scratch, compile cache and device context. The verified-runner design additionally specifies OS-level confinement." >}}
 
 A second child starts the timing pass with fresh process state. The parent selects **10 of 100 measured invocations** for output checks and compares the output of the timed call itself. Synchronized host timing is cross-checked with device events. Profiler evidence establishes that work actually ran on the accelerator. One profiled invocation is excluded, leaving **99 durations per shape**. An incomplete pass cannot contribute a valid latency. For tasks with a single offline reference, sampled calls reuse its input seed, which limits the diversity of that particular check. [Timing protocol](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/timing_arbitration.md) · [Streaming protocol](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/streaming_evaluation.md)
 
-{{< figure src="/projects/triton-migration-bench/protocol.svg" link="/projects/triton-migration-bench/protocol.svg" alt="Sequence diagram showing the trusted evaluator sending inputs to separate correctness and timing workers. Outputs return to the parent for reference comparison; timed samples come from the measured call." caption="Figure 2. The parent owns input selection and both verdicts. Process separation resets candidate state between passes. Sampled outputs tie numerical evidence to the same invocations used for timing." >}}
+### Lifetime and Backpressure
+
+A sampled call can return both an output tensor and a raw device trace. The trusted profiler parser handles the trace separately from candidate code. The final release acknowledgement keeps the next trial from overlapping the current trial’s live payload. [Source sequence](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/streaming_evaluation.md#lifetime-and-backpressure)
+
+{{< figure class="trial-sequence" src="/projects/triton-migration-bench/backpressure.svg" link="/projects/triton-migration-bench/backpressure.svg" alt="Original sequence diagram. The trusted parent, candidate shim and trusted profiler parser exchange trial data, acknowledgements, output and a profiler verdict. The parent waits for the final released acknowledgement before building the next trial." caption="Figure 3. Lifetime and backpressure for one trial. The parent finishes numerical and optional profiler checks before acknowledging consumption. The shim releases its references and acknowledges release before the next trial can start." >}}
 
 ## 4. Numerical Equivalence and Performance Evaluation
 
-Validation begins when a task enters the corpus. The extracted GPU kernel is checked against the upstream call for bitwise agreement, including mutations and aliasing. Candidate ports are compared shape by shape against an independent PyTorch computation or captured reference outputs. The comparison follows the output type. In the fused FP8 task, **1.000 and 1.125** are adjacent E4M3 values. Up to 1% of finite entries may differ by one representable step. A larger distance fails. An independent floating-point tolerance applies to the FP32 scales. This task completed both device passes on **44 of 44 shapes**. [Correctness model](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/correctness_model.md)
+### Two Correctness Layers
+
+The provider validates each extracted kernel against the upstream call before including it in the corpus. The grader then evaluates candidate ports against an independent PyTorch computation or captured reference outputs.
+
+| Layer                       | Question                                                     | Standard                                                     | Where                                           |
+| --------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ | ----------------------------------------------- |
+| **C2 — oracle-equivalence** | Does the kernel compute the right math vs the PyTorch oracle? | a **tolerance class** (numeric tolerance)                    | every submitter grade; provider GPU cross-check |
+| **S2 — severance**          | Is the *frozen* standalone `kernel.py` faithful to the original upstream call? | **bit-exact** (values **and** aliasing **and** mutated-input behaviour) | provider-side corpus construction only          |
+
+Only C2 applies a numerical tolerance. S2 requires bitwise agreement and preserves both aliases and in-place mutations. [Two correctness layers](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/correctness_model.md#1-two-correctness-layers-the-most-confused-point)
+
+In the fused FP8 task, **1.000 and 1.125** are adjacent E4M3 values. Up to 1% of finite entries may differ by one representable step. A larger distance fails. An independent floating-point tolerance applies to the FP32 scales. This task completed both device passes on **44 of 44 shapes**.
 
 The scoring specification fixes the eligible task set in advance. Missing or incorrect tasks stay in the denominator, and a fallback implementation earns no correctness credit. The proposed ranking requires at least 70% native correctness coverage. For each shape, the Roofline model estimates the minimum time for its arithmetic and for its data movement, then takes the larger bound. Dividing that bound by measured 910B latency gives an efficiency estimate that can be aggregated across shapes. The release reports correctness and raw device timings. End-to-end Roofline ranking remains a design target. [Scoring specification](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/scoring_spec.md) · [Release status](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/README.md#status)
 
-{{< figure src="/projects/triton-migration-bench/device-results.svg" link="/projects/triton-migration-bench/device-results.svg" alt="Full device validation covered 32 of 36 single-operation tasks, 24 of 35 fused tasks and 17 of 30 multi-stage tasks." caption="Figure 3. Complete coverage requires correctness and timing on every required shape of a task. Bars show the fraction of all tasks in each tier completed by the evaluated candidates, including recorded retries." >}}
+{{< figure src="/projects/triton-migration-bench/device-results.svg" link="/projects/triton-migration-bench/device-results.svg" alt="Full device validation covered 32 of 36 single-operation tasks, 24 of 35 fused tasks and 17 of 30 multi-stage tasks." caption="Figure 4. Complete coverage requires correctness and timing on every required shape of a task. Bars show the fraction of all tasks in each tier completed by the evaluated candidates, including recorded retries." >}}
 
 Across the device campaign, **73 of 101 tasks** completed validation and timing on every required shape, covering **3,078 of 4,169 task–shape pairs**. Of the 28 incomplete tasks, 15 had numerical failures, six had compilation failures, five encountered artifact or contract blockers, one failed during device execution and one candidate violated its contract. These counts describe the candidates evaluated in this campaign. [Per-task records](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/scripts/internal/evidence/streaming-evaluation-2026-10-10/task-results.md)
 
@@ -55,9 +74,13 @@ One batched matrix-multiply shape requires **6.98 GB** of input tensors for a si
 
 The original evaluator materialized inputs up front and retained outputs for later checks. Lazily constructing tensors shortened their memory lifetime, but serialized trial files still accumulated. The streaming evaluator builds a single trial from its seed, passes the tensors using a sealed in-memory file descriptor, validates the result immediately, and releases the payload before constructing the next trial. Only timing and verdict records accumulate. Input construction, transfer and reference checks take place outside the measured kernel call. [Evaluator design](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/reference/streaming_evaluation.md)
 
-{{< figure src="/projects/triton-migration-bench/lifetime.svg" link="/projects/triton-migration-bench/lifetime.svg" alt="Three illustrative trials share one time axis. Eager evaluation retains all trial payloads before and during execution. Streaming constructs and releases each trial in sequence." caption="Figure 4. Each strip follows the lifetime of one trial’s payload. Streaming bounds the live trial data by the largest active trial. Bar lengths illustrate ownership and release order." >}}
-
 ### Controlled Resource Measurements
+
+Streaming brought the CPU evaluator’s peak temporary files from **419.49 MB to 24.20 KB**, a **17,337-fold reduction**. On the 910B task, peak host process-tree RSS fell **68.2%** relative to eager evaluation. Lazy evaluation reached the lowest RSS but retained the full temporary-file footprint in the CPU comparison.
+
+{{< streaming-measurements >}}
+Figure 5. Eager, lazy and streaming evaluation on a four-shape CPU workload (a) and a 40-shape 910B bias task (b). Panel (c) compares streaming with eager evaluation on the same workload for each row. Left of zero indicates shorter time. Panel (d) holds input size fixed and increases measured calls across three streaming runs (1 × 20, 16 × 20 and 16 × 100 shapes × trials). The 910B comparison used one run per version.
+{{< /streaming-measurements >}}
 
 | Workload and metric | Eager | Lazy | Streaming |
 |---|---:|---:|---:|
@@ -67,4 +90,6 @@ The original evaluator materialized inputs up front and retained outputs for lat
 | 910B · peak host tree RSS (GB) | 15.66 | **2.89** | 4.99 |
 | 910B · total elapsed (s) | 324.55 | 299.54 | 333.82 |
 
-The CPU comparison used four shapes with identical seeds and candidate code. Streaming removed the accumulation of trial files and started the first call sooner. Per-trial synchronization increased total elapsed time. On a separate 40-shape 910B bias task, the intermediate lazy version achieved the lowest peak host RSS. Streaming also needed space for the receiver and parser. The device comparison used one run per version. Sizes use decimal units. [Controlled CPU and device measurements](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/experiments/streaming-evaluation-2026-10-10.md)
+The CPU comparison held the seeds, candidate code and four input shapes fixed across versions. Streaming reduced first-call wait by **35.3%**, while total elapsed time increased by **7.3%** on CPU and **2.9%** on the 910B task. Per-trial synchronization and receiver workspace account for part of the cost. Sizes use decimal units.
+
+In a separate scaling check, peak owned temporary files stayed at **24,196 bytes** for both one shape and 16 shapes with fixed input size. At 16 shapes and 100 measured trials per shape, the same file footprint held over **1,600 measured calls**, with **528.22 MB** peak process-tree RSS. [Controlled measurements and scaling experiments](https://github.com/Gxj230958/TritonMigrationBench/blob/0c9972f739af04deba8d4a92638cc7b3001a0db8/docs/experiments/streaming-evaluation-2026-10-10.md#controlled-cpu-comparison)
