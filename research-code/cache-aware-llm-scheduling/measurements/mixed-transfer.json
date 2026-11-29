@@ -1,0 +1,84 @@
+[
+  {
+    "length": 512,
+    "concurrent_decodes": 4,
+    "repeat": 0,
+    "cold": {
+      "probe": {
+        "tokens": [
+          271,
+          27775,
+          383,
+          279,
+          1414,
+          3766
+        ],
+        "cached": 0,
+        "ttft_s": 0.2894211611710489
+      },
+      "import_s": 0.0,
+      "intervals": 32,
+      "background_active_at_end": 4,
+      "p95_background_itl_s": 0.25386534724384546
+    },
+    "import": {
+      "probe": {
+        "tokens": [
+          271,
+          27775,
+          383,
+          279,
+          1414,
+          3766
+        ],
+        "cached": 512,
+        "ttft_s": 0.20136891305446625
+      },
+      "import_s": 0.04128022096119821,
+      "intervals": 36,
+      "background_active_at_end": 4,
+      "p95_background_itl_s": 0.16608523775357753
+    }
+  },
+  {
+    "length": 6144,
+    "concurrent_decodes": 4,
+    "repeat": 0,
+    "cold": {
+      "probe": {
+        "tokens": [
+          220,
+          20,
+          271,
+          760,
+          9006,
+          5101
+        ],
+        "cached": 0,
+        "ttft_s": 2.0141436560079455
+      },
+      "import_s": 0.0,
+      "intervals": 48,
+      "background_active_at_end": 4,
+      "p95_background_itl_s": 0.45624974186066536
+    },
+    "import": {
+      "probe": {
+        "tokens": [
+          220,
+          20,
+          271,
+          760,
+          9006,
+          5101
+        ],
+        "cached": 6144,
+        "ttft_s": 0.20659324107691646
+      },
+      "import_s": 0.05351189291104674,
+      "intervals": 36,
+      "background_active_at_end": 4,
+      "p95_background_itl_s": 0.17132024426246062
+    }
+  }
+]

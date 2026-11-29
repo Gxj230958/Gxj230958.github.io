@@ -1,0 +1,224 @@
+[
+  {
+    "forced_preemptions": 1,
+    "first_token_logits": [
+      {
+        "vocab": 248320,
+        "max_abs": 0.5625,
+        "mean_abs": 0.051130510866642,
+        "relative_l2": 0.024031205102801323
+      },
+      {
+        "vocab": 248320,
+        "max_abs": 0.65625,
+        "mean_abs": 0.06750824302434921,
+        "relative_l2": 0.03733963891863823
+      },
+      {
+        "vocab": 248320,
+        "max_abs": 0.677734375,
+        "mean_abs": 0.06236550956964493,
+        "relative_l2": 0.03663463145494461
+      }
+    ],
+    "matched_split_logits": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "length": 512,
+    "ranks": [
+      {
+        "rank": 0,
+        "key": [
+          "natural",
+          512
+        ],
+        "bytes": 93749248
+      },
+      {
+        "rank": 1,
+        "key": [
+          "natural",
+          512
+        ],
+        "bytes": 93749248
+      }
+    ],
+    "generated": [
+      [
+        271,
+        27775,
+        383,
+        279,
+        1414,
+        3766
+      ],
+      [
+        271,
+        27775,
+        383,
+        279,
+        1414,
+        3766
+      ],
+      [
+        271,
+        2628,
+        35567,
+        248044,
+        248045,
+        248045
+      ]
+    ],
+    "max_selected_logprob_difference": 0.08755111694335938
+  },
+  {
+    "forced_preemptions": 1,
+    "first_token_logits": [
+      {
+        "vocab": 248320,
+        "max_abs": 0.25,
+        "mean_abs": 0.04705887287855148,
+        "relative_l2": 0.019334618002176285
+      },
+      {
+        "vocab": 248320,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "vocab": 248320,
+        "max_abs": 0.36328125,
+        "mean_abs": 0.0443795770406723,
+        "relative_l2": 0.02494744025170803
+      }
+    ],
+    "matched_split_logits": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "length": 1536,
+    "ranks": [
+      {
+        "rank": 0,
+        "key": [
+          "natural",
+          1536
+        ],
+        "bytes": 127303680
+      },
+      {
+        "rank": 1,
+        "key": [
+          "natural",
+          1536
+        ],
+        "bytes": 127303680
+      }
+    ],
+    "generated": [
+      [
+        271,
+        27775,
+        383,
+        279,
+        1414,
+        3766
+      ],
+      [
+        271,
+        27775,
+        383,
+        279,
+        1414,
+        3766
+      ],
+      [
+        271,
+        2628,
+        35567,
+        248044,
+        248045,
+        248045
+      ]
+    ],
+    "max_selected_logprob_difference": 0.052393436431884766
+  },
+  {
+    "forced_preemptions": 1,
+    "first_token_logits": [
+      {
+        "vocab": 248320,
+        "max_abs": 0.25,
+        "mean_abs": 0.02285648137331009,
+        "relative_l2": 0.010824007913470268
+      },
+      {
+        "vocab": 248320,
+        "max_abs": 0.0,
+        "mean_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      {
+        "vocab": 248320,
+        "max_abs": 0.3125,
+        "mean_abs": 0.04534689337015152,
+        "relative_l2": 0.024062778800725937
+      }
+    ],
+    "matched_split_logits": {
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "bitwise_equal": true
+    },
+    "length": 3072,
+    "ranks": [
+      {
+        "rank": 0,
+        "key": [
+          "natural",
+          3072
+        ],
+        "bytes": 177635328
+      },
+      {
+        "rank": 1,
+        "key": [
+          "natural",
+          3072
+        ],
+        "bytes": 177635328
+      }
+    ],
+    "generated": [
+      [
+        271,
+        27775,
+        383,
+        279,
+        1414,
+        3766
+      ],
+      [
+        271,
+        27775,
+        383,
+        279,
+        1414,
+        3766
+      ],
+      [
+        271,
+        2628,
+        35567,
+        248044,
+        248045,
+        248045
+      ]
+    ],
+    "max_selected_logprob_difference": 0.06344819068908691
+  }
+]

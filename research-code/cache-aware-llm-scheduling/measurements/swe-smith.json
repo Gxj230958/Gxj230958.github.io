@@ -1,0 +1,37 @@
+{
+  "dataset": "SWE-bench/SWE-smith-trajectories",
+  "config": "default",
+  "split": "tool",
+  "offset": 0,
+  "length": 12,
+  "source": "https://datasets-server.huggingface.co/rows?dataset=SWE-bench%2FSWE-smith-trajectories&config=default&split=tool&offset=0&length=12",
+  "context": 32768,
+  "partitions": {
+    "warm": {
+      "tasks": [
+        "django-money__django-money.835c1ab8.func_pm_ctrl_shuffle__viqnyl9u",
+        "marshmallow-code__apispec.8b421526.func_pm_remove_assign__kdkrbg6a",
+        "marshmallow-code__marshmallow.9716fc62.func_pm_class_rm_funcs__e35a2bbx",
+        "mozillazg__python-pinyin.e42dede5.func_pm_remove_assign__vn346ybe"
+      ],
+      "requests": 98,
+      "prompt_tokens": 814387,
+      "output_tokens": 13423
+    },
+    "test": {
+      "tasks": [
+        "Project-MONAI__MONAI.a09c1f08.func_pm_remove_assign__z47lyy02",
+        "amueller__word_cloud.ec24191c.func_pm_ctrl_shuffle__3gl981ew",
+        "facelessuser__soupsieve.a8080d97.func_pm_remove_cond__0nmyui1x",
+        "joke2k__faker.8b401a7d.func_pm_ctrl_invert_if__bompadwm",
+        "luozhouyang__python-string-similarity.115acaac.func_pm_remove_cond__gch4emzr",
+        "pydata__patsy.a5d16484.func_pm_ctrl_invert_if__kmfroe83",
+        "sloria__environs.73c372df.func_pm_remove_assign__l35izs7k",
+        "tkrajina__gpxpy.09fc46b3.func_pm_ctrl_shuffle__grix6fbc"
+      ],
+      "requests": 142,
+      "prompt_tokens": 1520909,
+      "output_tokens": 35290
+    }
+  }
+}

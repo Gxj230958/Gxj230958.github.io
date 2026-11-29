@@ -1,0 +1,31 @@
+{
+  "block": 1536,
+  "accounting": {
+    "coefficients": {
+      "launch_ms": 69.08113804242629,
+      "token_ms": 0.20020177678491413,
+      "attention_pair_ms": 2.356502434129581e-06,
+      "decode_token_ms": 1.3064650280130534
+    },
+    "profiled_coefficients": {
+      "prefill_ms": 0.21927258778679914,
+      "decode_ms": 19.91323819457309
+    }
+  },
+  "launch_s": 0.06911397168875147,
+  "prefill_s": 0.00020019888489363003,
+  "decode_s": 0.001527478984530603,
+  "mixed_s": 0.0,
+  "pair_s": 2.3553671631124313e-09,
+  "mixed_blocks": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "affinity_slack": 2,
+  "calibration_batches": 1091,
+  "mixed_budget_s": 0.08650296210544184
+}

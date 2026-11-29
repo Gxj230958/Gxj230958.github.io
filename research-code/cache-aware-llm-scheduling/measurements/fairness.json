@@ -1,0 +1,74 @@
+{
+  "tenants/seed-0-shared-0/baseline": {
+    "isolated_reference_service_ms": {
+      "0": 4428.152070380747,
+      "1": 7008.673266507685,
+      "2": 5497.714824043214,
+      "3": 8823.309632018209
+    },
+    "max_backlogged_service_gap_ms": 873.6900859512389
+  },
+  "tenants/seed-0-shared-0/combined": {
+    "isolated_reference_service_ms": {
+      "0": 4428.152070380747,
+      "1": 7008.673266507685,
+      "2": 5497.714824043214,
+      "3": 8823.309632018209
+    },
+    "max_backlogged_service_gap_ms": 956.32443879731
+  },
+  "tenants/seed-0-shared-1/baseline": {
+    "isolated_reference_service_ms": {
+      "0": 2680.7718984782696,
+      "1": 7008.673266507685,
+      "2": 4206.403196789324,
+      "3": 8823.309632018209
+    },
+    "max_backlogged_service_gap_ms": 2894.287336850539
+  },
+  "tenants/seed-0-shared-1/combined": {
+    "isolated_reference_service_ms": {
+      "0": 3554.4619844295084,
+      "1": 7008.673266507685,
+      "2": 5067.277614958584,
+      "3": 8823.309632018209
+    },
+    "max_backlogged_service_gap_ms": 2447.691885055974
+  },
+  "tenants/seed-1-shared-0/baseline": {
+    "isolated_reference_service_ms": {
+      "0": 7008.673266507685,
+      "1": 5497.714824043214,
+      "2": 8823.309632018209,
+      "3": 4428.152070380747
+    },
+    "max_backlogged_service_gap_ms": 873.6900859512389
+  },
+  "tenants/seed-1-shared-0/combined": {
+    "isolated_reference_service_ms": {
+      "0": 7008.673266507685,
+      "1": 5497.714824043214,
+      "2": 8823.309632018209,
+      "3": 4428.152070380747
+    },
+    "max_backlogged_service_gap_ms": 956.7398258950561
+  },
+  "tenants/seed-1-shared-1/baseline": {
+    "isolated_reference_service_ms": {
+      "0": 5279.708858579397,
+      "1": 5497.714824043214,
+      "2": 7531.44820430316,
+      "3": 4428.152070380747
+    },
+    "max_backlogged_service_gap_ms": 1998.022866435349
+  },
+  "tenants/seed-1-shared-1/combined": {
+    "isolated_reference_service_ms": {
+      "0": 5711.949960561469,
+      "1": 5497.714824043214,
+      "2": 7962.068680208176,
+      "3": 4428.152070380747
+    },
+    "max_backlogged_service_gap_ms": 2512.1900979429483
+  }
+}

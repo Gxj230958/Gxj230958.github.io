@@ -1,0 +1,143 @@
+{
+  "coefficients": {
+    "launch_ms": 69.76483867293379,
+    "token_ms": 0.1966976126794165,
+    "attention_pair_ms": 1.847333715846466e-05,
+    "decode_token_ms": 1.6660458015771047
+  },
+  "profiled_coefficients": {
+    "prefill_ms": 0.2210081397047793,
+    "decode_ms": 11.345326505645994
+  },
+  "calibration_sources": [
+    "results/calibration-0/service.jsonl",
+    "results/calibration-1/service.jsonl",
+    "results/calibration-2/service.jsonl"
+  ],
+  "batches": 455,
+  "calibration_median_absolute_relative_error": 0.13719357107833283,
+  "profiled_median_absolute_relative_error": 0.2606002205461942,
+  "residuals_by_phase_and_batch_size": {
+    "decode": {
+      "batches": 359,
+      "observed_median_ms": 72.05820386298001,
+      "observed_p99_ms": 82.00895321089776,
+      "observed_max_ms": 86.66099910624325,
+      "median_absolute_relative_error": 0.15636654365153385,
+      "p95_absolute_relative_error": 0.20756909275418567
+    },
+    "decode/requests=1": {
+      "batches": 47,
+      "observed_median_ms": 68.40499513782561,
+      "observed_p99_ms": 76.9531123759225,
+      "observed_max_ms": 78.53615493513644,
+      "median_absolute_relative_error": 0.05192273646870539,
+      "p95_absolute_relative_error": 0.07928596750051904
+    },
+    "decode/requests=2": {
+      "batches": 24,
+      "observed_median_ms": 72.99358060117811,
+      "observed_p99_ms": 80.11455060681328,
+      "observed_max_ms": 80.47048980370164,
+      "median_absolute_relative_error": 0.0456371597689592,
+      "p95_absolute_relative_error": 0.06746263852927883
+    },
+    "decode/requests=3": {
+      "batches": 17,
+      "observed_median_ms": 76.55112096108496,
+      "observed_p99_ms": 80.84269446320832,
+      "observed_max_ms": 81.0472269076854,
+      "median_absolute_relative_error": 0.019449328859757878,
+      "p95_absolute_relative_error": 0.0702171542005392
+    },
+    "decode/requests=4": {
+      "batches": 13,
+      "observed_median_ms": 71.69026602059603,
+      "observed_p99_ms": 75.08820667862892,
+      "observed_max_ms": 75.20760199986398,
+      "median_absolute_relative_error": 0.07942507382070586,
+      "p95_absolute_relative_error": 0.09633013934598991
+    },
+    "decode/requests=5": {
+      "batches": 4,
+      "observed_median_ms": 74.1320070810616,
+      "observed_p99_ms": 77.51354615669698,
+      "observed_max_ms": 77.57056294940412,
+      "median_absolute_relative_error": 0.06985231368250888,
+      "p95_absolute_relative_error": 0.11987725784111393
+    },
+    "decode/requests=6": {
+      "batches": 4,
+      "observed_median_ms": 78.14239338040352,
+      "observed_p99_ms": 82.42955917026848,
+      "observed_max_ms": 82.48592494055629,
+      "median_absolute_relative_error": 0.04426752355025023,
+      "p95_absolute_relative_error": 0.13237647663848365
+    },
+    "decode/requests=7": {
+      "batches": 10,
+      "observed_median_ms": 75.03119064494967,
+      "observed_p99_ms": 80.3535669343546,
+      "observed_max_ms": 80.54595487192273,
+      "median_absolute_relative_error": 0.10756660787070531,
+      "p95_absolute_relative_error": 0.17344829794426744
+    },
+    "decode/requests=8": {
+      "batches": 240,
+      "observed_median_ms": 72.1080939983949,
+      "observed_p99_ms": 82.3535979958251,
+      "observed_max_ms": 86.66099910624325,
+      "median_absolute_relative_error": 0.17861833145393993,
+      "p95_absolute_relative_error": 0.21139629876110533
+    },
+    "mixed": {
+      "batches": 90,
+      "observed_median_ms": 468.30311755184084,
+      "observed_p99_ms": 1067.6082901936024,
+      "observed_max_ms": 1202.0589329767972,
+      "median_absolute_relative_error": 0.1254064953195714,
+      "p95_absolute_relative_error": 0.38593362073914866
+    },
+    "mixed/requests=7": {
+      "batches": 3,
+      "observed_median_ms": 326.3084590435028,
+      "observed_p99_ms": 459.3272615550086,
+      "observed_max_ms": 462.0419309940189,
+      "median_absolute_relative_error": 0.12377265591135754,
+      "p95_absolute_relative_error": 0.21896294899567229
+    },
+    "mixed/requests=8": {
+      "batches": 87,
+      "observed_median_ms": 468.31433195620775,
+      "observed_p99_ms": 1072.1403343323618,
+      "observed_max_ms": 1202.0589329767972,
+      "median_absolute_relative_error": 0.12643662818368318,
+      "p95_absolute_relative_error": 0.38726406842735683
+    },
+    "prefill": {
+      "batches": 6,
+      "observed_median_ms": 1340.700279455632,
+      "observed_p99_ms": 2259.894746914506,
+      "observed_max_ms": 2259.955965913832,
+      "median_absolute_relative_error": 0.05902885436814859,
+      "p95_absolute_relative_error": 0.08228736286189607
+    },
+    "prefill/requests=1": {
+      "batches": 3,
+      "observed_median_ms": 425.66732596606016,
+      "observed_p99_ms": 430.0332329701632,
+      "observed_max_ms": 430.1223331131041,
+      "median_absolute_relative_error": 0.07510262007952508,
+      "p95_absolute_relative_error": 0.08372431141837026
+    },
+    "prefill/requests=8": {
+      "batches": 3,
+      "observed_median_ms": 2258.7315859273076,
+      "observed_p99_ms": 2259.9314783141017,
+      "observed_max_ms": 2259.955965913832,
+      "median_absolute_relative_error": 0.045695208604347164,
+      "p95_absolute_relative_error": 0.04881101570324998
+    }
+  },
+  "measurement": "Synchronous scheduler dispatch to model-output return, milliseconds"
+}
