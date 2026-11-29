@@ -1,0 +1,21 @@
+.migration-study { color: #393631; }
+.migration-study header { margin-bottom: 1.55rem; }
+.migration-study h1 { margin-bottom: .55rem; }
+.migration-study header p { max-width: 62ch; margin-bottom: .55rem; color: #655b50; }
+.migration-study h2 { margin: 1.8rem 0 .75rem; }
+.migration-study h3 { margin: 1.1rem 0 .35rem; }
+.migration-study figure { margin: 1.35rem 0; }
+.migration-study figure a { display: block; }
+.migration-study figure img { display: block; width: 100%; height: auto; }
+.migration-study figcaption { margin-top: .5rem; color: #584e43; font-size: .96em; }
+.migration-study figcaption p { margin: 0; }
+.migration-study th, .migration-study td { border-color: #dbd2c5; text-align: right; padding: .45em .5em; }
+.migration-study th:first-child, .migration-study td:first-child { text-align: left; padding-left: 0; }
+.migration-study table { font-variant-numeric: tabular-nums; font-size: .96em; margin: .7rem 0 1.2rem; }
+.migration-study th { color: #302c27; border-top: 1.5px solid #8b7c67; }
+.migration-study tbody tr:last-child td { border-bottom-color: #8b7c67; }
+@media (max-width: 480px) {
+  .migration-study h1 { font-size: clamp(23px, 7vw, 28px); overflow-wrap: anywhere; }
+  .migration-study th, .migration-study td { padding: .45em .2em; }
+  .migration-study table { font-size: .91em; }
+}

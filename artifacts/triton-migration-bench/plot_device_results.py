@@ -41,8 +41,11 @@ def main():
     labels = ["Single op", "Fused op", "Multi-stage"]
     for row, (tier, label) in enumerate(zip(("L1", "L2", "L3"), labels)):
         passes, tasks = complete[tier], totals[tier]
-        ax.barh(row, 100, height=.36, color="#e7dfd0", zorder=1)
-        ax.barh(row, 100 * passes / tasks, height=.36, color="#a34b2b", zorder=2)
+        percentage = 100 * passes / tasks
+        ax.barh(row, 100, height=.46, color="#e8e1d5", zorder=1)
+        ax.barh(row, percentage, height=.46, color="#9d4727", zorder=2)
+        ax.text(percentage - 2, row, f"{percentage:.0f}%", va="center", ha="right",
+                fontsize=14, weight="bold", color="white")
         ax.text(-.41, row-.18, tier, transform=ax.get_yaxis_transform(),
                 fontweight="bold", va="center", fontsize=16)
         ax.text(-.41, row+.20, label, transform=ax.get_yaxis_transform(),
@@ -50,7 +53,7 @@ def main():
         ax.text(1.05, row, f"{passes} / {tasks}", transform=ax.get_yaxis_transform(),
                 va="center", fontweight="bold", fontsize=16)
     ax.set(xlim=(0, 100), ylim=(2.53, -.47), yticks=[],
-           xticks=[0, 25, 50, 75, 100], xlabel="Tasks with full device coverage (%)")
+           xticks=[0, 25, 50, 75, 100], xlabel="Tasks verified on every shape (%)")
     ax.xaxis.labelpad = 8
     ax.xaxis.label.set_size(15)
     ax.tick_params(axis="x", labelsize=14, length=3, pad=4)

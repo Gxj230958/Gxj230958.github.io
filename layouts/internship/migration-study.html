@@ -1,0 +1,12 @@
+{{ define "main" }}
+<link rel="stylesheet" href="{{ "projects/triton-migration-bench/study.css" | relURL }}">
+<article class="migration-study">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p>{{ .Params.contribution }}</p>
+    <a class="btn" href="{{ .Params.code }}">GitHub</a>
+  </header>
+  {{ .Content }}
+</article>
+<p><a href="{{ "/#internship" | relURL }}">← Back to Internship</a></p>
+{{ end }}

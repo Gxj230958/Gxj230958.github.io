@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360px" height="240px" viewBox="0 0 360 240" role="img" aria-labelledby="title description">
+<title id="title">Production kernel migration and evaluation</title>
+<desc id="description">An agent ports a GPU Triton kernel to 910B. Reference output and on-device execution meet at a numerical and timing check.</desc>
+<defs>
+<marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 7 4 1 7" stroke-linecap="round" fill="none" stroke="#312c26" stroke-width="1.5"/></marker>
+<marker id="hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 7 4 1 7" stroke-linecap="round" fill="none" stroke="#9d4727" stroke-width="1.5"/></marker>
+<marker id="brass" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 7 4 1 7" stroke-linecap="round" fill="none" stroke="#9a732a" stroke-width="1.5"/></marker>
+</defs>
+<rect x="0" y="0" width="360" height="240" rx="0" fill="#fcfaf5" stroke="none" stroke-width="1"/>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round">
+<g id="kernel">
+<rect x="22" y="38" width="79" height="53" rx="3" fill="#fffefa" stroke="#b5a996" stroke-width="1.2"/>
+<rect x="18" y="44" width="79" height="53" rx="3" fill="#fffefa" stroke="#b5a996" stroke-width="1.2"/>
+<rect x="14" y="50" width="79" height="53" rx="3" fill="#fffefa" stroke="#63594e" stroke-width="1.6"/>
+<rect x="23" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="31" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="39" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="47" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="55" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="63" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="71" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="79" y="57" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/>
+<rect x="23" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/><rect x="31" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/><rect x="39" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/><rect x="47" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/><rect x="55" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/><rect x="63" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/><rect x="71" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/><rect x="79" y="65" width="6" height="6" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/>
+<rect x="23" y="73" width="6" height="6" rx="1" fill="#b7986d" stroke="none" stroke-width="0"/><rect x="31" y="73" width="6" height="6" rx="1" fill="#b7986d" stroke="none" stroke-width="0"/><rect x="39" y="73" width="6" height="6" rx="1" fill="#b7986d" stroke="none" stroke-width="0"/><rect x="47" y="73" width="6" height="6" rx="1" fill="#b7986d" stroke="none" stroke-width="0"/><rect x="55" y="73" width="6" height="6" rx="1" fill="#b7986d" stroke="none" stroke-width="0"/><rect x="63" y="73" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="71" y="73" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="79" y="73" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/>
+<rect x="23" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="31" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="39" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="47" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="55" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="63" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="71" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/><rect x="79" y="81" width="6" height="6" rx="1" fill="#cec5b7" stroke="none" stroke-width="0"/>
+<text x="55" y="129" fill="#312c26" font-size="16" font-weight="700" text-anchor="middle">GPU Triton</text>
+</g>
+<g id="agent">
+<path d="M98 76H131" fill="none" stroke="#9d4727" stroke-width="2.5" marker-end="url(#hot)"/>
+<rect x="136" y="48" width="82" height="55" rx="7" fill="#f3ddc9" stroke="#9d4727" stroke-width="1.6"/>
+<path d="M158 60l-12 15 12 15m38-30 12 15-12 15" fill="none" stroke="#9d4727" stroke-width="2.6" />
+<path d="M168 68h20m-20 9h13m-13 8h17" fill="none" stroke="#312c26" stroke-width="3" />
+<text x="177" y="129" fill="#312c26" font-size="18" font-weight="700" text-anchor="middle">Agent port</text>
+</g>
+<g id="device">
+<path d="M222 76h31" fill="none" stroke="#9d4727" stroke-width="2.5" marker-end="url(#hot)"/>
+<rect x="259" y="43" width="82" height="62" rx="6" fill="#fffefa" stroke="#63594e" stroke-width="1.5"/>
+<path d="M269 37v6m0 62v6" fill="none" stroke="#b5a996" stroke-width="2" /><path d="M281 37v6m0 62v6" fill="none" stroke="#b5a996" stroke-width="2" /><path d="M293 37v6m0 62v6" fill="none" stroke="#b5a996" stroke-width="2" /><path d="M305 37v6m0 62v6" fill="none" stroke="#b5a996" stroke-width="2" /><path d="M317 37v6m0 62v6" fill="none" stroke="#b5a996" stroke-width="2" /><path d="M329 37v6m0 62v6" fill="none" stroke="#b5a996" stroke-width="2" />
+<rect x="266" y="53" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="274" y="53" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="282" y="53" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="290" y="53" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/>
+<rect x="266" y="61" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="274" y="61" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="282" y="61" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="290" y="61" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/>
+<rect x="266" y="69" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="274" y="69" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="282" y="69" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="290" y="69" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/>
+<rect x="266" y="77" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="274" y="77" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="282" y="77" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/><rect x="290" y="77" width="6" height="6" rx="1" fill="#9a732a" stroke="none" stroke-width="0"/>
+<rect x="306" y="53" width="26" height="5" rx="1" fill="#897962" stroke="none" stroke-width="0"/>
+<rect x="306" y="62" width="26" height="5" rx="1" fill="#897962" stroke="none" stroke-width="0"/>
+<rect x="306" y="71" width="26" height="5" rx="1" fill="#9d4727" stroke="none" stroke-width="0"/>
+<rect x="306" y="80" width="26" height="5" rx="1" fill="#897962" stroke="none" stroke-width="0"/>
+<text x="300" y="129" fill="#312c26" font-size="19" font-weight="700" text-anchor="middle">910B</text>
+</g>
+<g id="evaluation">
+<path d="M54 139v23" fill="none" stroke="#312c26" stroke-width="1.6" marker-end="url(#tip)"/>
+<rect x="15" y="167" width="124" height="53" rx="5" fill="#f1e4c3" stroke="#b9a477" stroke-width="1.25"/>
+<text x="77" y="200" fill="#312c26" font-size="18" font-weight="700" text-anchor="middle">Reference</text>
+<path d="M142 194h34" fill="none" stroke="#9a732a" stroke-width="2" marker-end="url(#brass)"/>
+<path d="M300 139v23" fill="none" stroke="#9d4727" stroke-width="2" marker-end="url(#hot)"/>
+<rect x="181" y="167" width="160" height="53" rx="5" fill="#f3ddc9" stroke="#9d4727" stroke-width="1.4"/>
+<path d="m194 192 5 5 9-11" fill="none" stroke="#9d4727" stroke-width="2.7" />
+<text x="217" y="190" fill="#312c26" font-size="16" font-weight="700" text-anchor="start">Check output</text>
+<text x="217" y="210" fill="#312c26" font-size="16" font-weight="400" text-anchor="start">Time kernel</text>
+</g>
+</g>
+</svg>
