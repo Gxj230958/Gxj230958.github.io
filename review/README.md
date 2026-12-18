@@ -1,6 +1,10 @@
-# Project page preview
+# Six project pages · design review
 
 [Download the clickable preview](https://github.com/Gxj230958/Gxj230958.github.io/raw/refs/heads/preview/project-figures/review/project-pages.zip) and open `index.html` after extracting the archive. The homepage, six project pages and figures are local. Fonts, reports and external links use the network.
+
+[Cover gallery](covers.png) · [All 19 figures](figures.md) · [Homepage on desktop](home-1280.png) · [Homepage on mobile](home-390.png)
+
+![One cover and a selected detail figure for each project](overview.png)
 
 | Project | Desktop · 1280 px | Mobile · 390 px |
 | --- | --- | --- |

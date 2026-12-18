@@ -7,73 +7,74 @@
     <g id="shards">
       <rect width="104" height="48" fill="currentColor" opacity=".2"/>
       <rect x="26" width="26" height="48" fill="currentColor"/>
-      <path d="M26 0v48M52 0v48M78 0v48" stroke="#fff" stroke-width="3"/>
+      <path d="M26 0v48M52 0v48M78 0v48" stroke="#202335" stroke-width="3"/>
       <rect width="104" height="48" fill="none" stroke="currentColor" stroke-width="2.5" rx="2"/>
     </g>
-    <g id="ids" font-size="21" text-anchor="middle" fill="#344860">
-      <text x="13" y="32">0</text><text x="39" y="32" fill="#fff">1</text>
+    <g id="ids" font-size="21" text-anchor="middle" fill="#f4f6fc">
+      <text x="13" y="32">0</text><text x="39" y="32" fill="#202335">1</text>
       <text x="65" y="32">2</text><text x="91" y="32">3</text>
     </g>
     <path id="arrow" d="M-7-5 0 3 7-5" fill="none" stroke-width="3.5" stroke-linejoin="round"/>
   </defs>
   <rect width="600" height="400" fill="#fff"/>
-  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#172d46">
+  <path d="M0 0H600V261H0Z" fill="#202335"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#202335">
     <!-- Disjoint regions are contiguous at the destination. Band widths are preserved. -->
     <g stroke-width="2.5">
-      <path d="M52 104C52 159 235 132 235 199H261C261 132 78 159 78 104Z" fill="#a8caff" stroke="#316bcf"/>
-      <path d="M170 104C170 153 261 144 261 199H287C287 144 196 153 196 104Z" fill="#ffcc9e" stroke="#d26516"/>
-      <path d="M340 104C340 150 287 148 287 199H365C365 148 418 150 418 104Z" fill="#96e5d8" stroke="#078575"/>
+      <path d="M52 104C52 159 235 132 235 199H261C261 132 78 159 78 104Z" fill="#75d9f2" stroke="#51c8e6"/>
+      <path d="M170 104C170 153 261 144 261 199H287C287 144 196 153 196 104Z" fill="#ffc574" stroke="#f8b858"/>
+      <path d="M340 104C340 150 287 148 287 199H365C365 148 418 150 418 104Z" fill="#f48ab1" stroke="#ec6498"/>
     </g>
-    <use xlink:href="#arrow" x="247" y="183" stroke="#2559b6"/>
-    <use xlink:href="#arrow" x="273" y="183" stroke="#ae4e0a"/>
-    <use xlink:href="#arrow" x="328" y="183" stroke="#056e61"/>
-    <g font-size="24" text-anchor="middle">
-      <text x="78" y="39" fill="#2359ac">Q</text>
-      <text x="196" y="39" fill="#ae4e0a">K</text>
-      <text x="418" y="39" fill="#087768">V</text>
+    <use xlink:href="#arrow" x="247" y="183" stroke="#103745"/>
+    <use xlink:href="#arrow" x="273" y="183" stroke="#8b510e"/>
+    <use xlink:href="#arrow" x="328" y="183" stroke="#831241"/>
+    <g font-size="27" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace">
+      <text x="78" y="39" fill="#60d1eb">Q</text>
+      <text x="196" y="39" fill="#ffbd5f">K</text>
+      <text x="418" y="39" fill="#ff79ac">V</text>
     </g>
     <g transform="translate(26 55)">
-      <use xlink:href="#shards" color="#316bcf"/>
+      <use xlink:href="#shards" color="#51c8e6"/>
       <use xlink:href="#ids"/>
     </g>
     <g transform="translate(144 55)">
-      <use xlink:href="#shards" color="#cc5e12"/>
+      <use xlink:href="#shards" color="#f8b858"/>
       <use xlink:href="#ids"/>
     </g>
     <g transform="translate(262 55)">
-      <rect width="312" height="48" fill="#cfefe9"/>
-      <rect x="78" width="78" height="48" fill="#078575"/>
-      <path d="M78 0v48M156 0v48M234 0v48" stroke="#fff" stroke-width="3"/>
-      <rect width="312" height="48" fill="none" stroke="#078575" stroke-width="2.5" rx="2"/>
-      <g font-size="21" text-anchor="middle" fill="#344860">
-        <text x="39" y="32">0</text><text x="117" y="32" fill="#fff">1</text>
+      <rect width="312" height="48" fill="#ec6498" opacity=".22"/>
+      <rect x="78" width="78" height="48" fill="#ec6498"/>
+      <path d="M78 0v48M156 0v48M234 0v48" stroke="#202335" stroke-width="3"/>
+      <rect width="312" height="48" fill="none" stroke="#ec6498" stroke-width="2.5" rx="2"/>
+      <g font-size="21" text-anchor="middle" fill="#f4f6fc">
+        <text x="39" y="32">0</text><text x="117" y="32" fill="#202335">1</text>
         <text x="195" y="32">2</text><text x="273" y="32">3</text>
       </g>
     </g>
 
     <g transform="translate(235 199)">
-      <path d="M0 0h26v43H0Z" fill="#316bcf"/>
-      <path d="M26 0h26v43H26Z" fill="#cc5e12"/>
-      <path d="M52 0h78v43H52Z" fill="#078575"/>
-      <path d="M26 0v43M52 0v43" stroke="#fff" stroke-width="3"/>
-      <rect width="130" height="43" rx="2" stroke="#253b55" stroke-width="2.5" fill="none"/>
-      <g fill="#fff" font-size="21" text-anchor="middle">
+      <path d="M0 0h26v43H0Z" fill="#51c8e6"/>
+      <path d="M26 0h26v43H26Z" fill="#f8b858"/>
+      <path d="M52 0h78v43H52Z" fill="#ec6498"/>
+      <path d="M26 0v43M52 0v43" stroke="#202335" stroke-width="3"/>
+      <rect width="130" height="43" rx="2" stroke="#202335" stroke-width="2.5" fill="none"/>
+      <g fill="#151727" font-size="21" text-anchor="middle">
         <text x="13" y="29">5</text><text x="39" y="29">5</text><text x="91" y="29">15</text>
       </g>
     </g>
-    <g font-size="25">
+    <g font-size="25" fill="#fff">
       <text x="213" y="229" text-anchor="end">Rank 1</text>
       <text x="387" y="229">25 MiB</text>
     </g>
 
-    <path d="M25 277h87m376 0h87" stroke="#b9c9dc" stroke-width="2"/>
+
     <g text-anchor="middle">
-      <text x="300" y="285" font-size="23">TP4 · full update per rank</text>
-      <text x="144" y="328" font-size="22" fill="#52657e">Broadcast</text>
-      <text x="456" y="328" font-size="22" fill="#087768">Rank-local</text>
-      <text x="144" y="372" font-size="35">50.96 GiB</text>
-      <text x="456" y="372" font-size="35" fill="#087768">12.83 GiB</text>
+      <text x="300" y="294" font-size="21">TP4 · full update per rank</text>
+      <text x="144" y="330" font-size="22" fill="#55596a">Broadcast</text>
+      <text x="456" y="330" font-size="22" fill="#a31a55">Rank-local</text>
+      <text x="144" y="374" font-size="35" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace">50.96 GiB</text>
+      <text x="456" y="374" font-size="35" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" fill="#a31a55">12.83 GiB</text>
     </g>
-    <path d="M265 342h47v-10l23 16-23 16v-10h-47Z" fill="#607691"/>
+    <path d="M265 342h47v-10l23 16-23 16v-10h-47Z" fill="#55596a"/>
   </g>
 </svg>

@@ -1,38 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 283" width="1120" height="566" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 294" width="1120" height="588" role="img" aria-labelledby="title desc">
 <title id="title">Five Lloyd iterations on Gaussian mixtures</title>
-<desc id="desc">Time stays near 274 ms across the three skew levels. The tuned and smaller-block FP16 baselines respond differently to cluster imbalance.</desc>
-<rect width="560" height="283" fill="#fff"/>
+<desc id="desc">Time stays near 274 ms across the three skew levels. The two FP16 baselines respond differently.</desc>
+<rect width="560" height="294" fill="#fff"/>
 <g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Five iterations · mean time (ms)</text>
-<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Dominant source probability</text>
-<text x="65" y="238" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">0</text>
-<path d="M76 238H376" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="65" y="178" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">500</text>
-<path d="M76 178H376" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="65" y="118" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">1,000</text>
-<path d="M76 118H376" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="65" y="58" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">1,500</text>
-<path d="M76 58H376" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="83" y="261" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="middle">Uniform</text>
-<text x="238" y="261" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="middle">50%</text>
-<text x="362" y="261" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="middle">90%</text>
-<path d="M83 147.365 238 112.904 362 64.6672" stroke="#7045b6" stroke-width="3" fill="none"/>
-<circle cx="83" cy="147.365" r="5" stroke="#7045b6" stroke-width="2" fill="white"/>
-<circle cx="238" cy="112.904" r="5" stroke="#7045b6" stroke-width="2" fill="white"/>
-<circle cx="362" cy="64.6672" r="5" stroke="#7045b6" stroke-width="2" fill="white"/>
-<text x="389" y="56.6672" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="start">Small blocks</text>
-<text x="389" y="76.6672" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">1,444.44 ms</text>
-<path d="M83 148.347 238 147.695 362 145.769" stroke="#275dc1" stroke-width="3" fill="none"/>
-<circle cx="83" cy="148.347" r="5" stroke="#275dc1" stroke-width="2" fill="#275dc1"/>
-<circle cx="238" cy="147.695" r="5" stroke="#275dc1" stroke-width="2" fill="#275dc1"/>
-<circle cx="362" cy="145.769" r="5" stroke="#275dc1" stroke-width="2" fill="#275dc1"/>
-<text x="389" y="137.769" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Tuned FP16</text>
-<text x="389" y="157.769" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">768.59 ms</text>
-<path d="M83 205.089 238 205.072 362 205.04" stroke="#007b6b" stroke-width="3" fill="none"/>
-<circle cx="83" cy="205.089" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="238" cy="205.072" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="362" cy="205.04" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="389" y="197.04" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Streaming</text>
-<text x="389" y="217.04" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">274.67 ms</text>
+<text x="15" y="22" dy=".34em" font-size="17" fill="#23322c" font-weight="bold" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start">Five iterations · mean time (ms)</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#465b50" text-anchor="end">Dominant source probability</text>
+<rect x="75" y="192" width="470" height="47" rx="7" fill="#e8f5e6" stroke="none"/>
+<text x="61" y="249" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">0</text>
+<path d="M74 249H376" stroke="#d2ddd5" stroke-width="1" fill="none"/>
+<text x="61" y="189" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">500</text>
+<path d="M74 189H376" stroke="#d2ddd5" stroke-width="1" fill="none"/>
+<text x="61" y="129" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">1,000</text>
+<path d="M74 129H376" stroke="#d2ddd5" stroke-width="1" fill="none"/>
+<text x="61" y="69" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">1,500</text>
+<path d="M74 69H376" stroke="#d2ddd5" stroke-width="1" fill="none"/>
+<text x="83" y="272" dy=".34em" font-size="14" fill="#23322c" font-weight="bold" text-anchor="middle">Uniform</text>
+<text x="238" y="272" dy=".34em" font-size="14" fill="#23322c" font-weight="bold" text-anchor="middle">50%</text>
+<text x="362" y="272" dy=".34em" font-size="14" fill="#23322c" font-weight="bold" text-anchor="middle">90%</text>
+<path d="M83 158.365 238 123.904 362 75.6672" stroke="#c52753" stroke-width="2.8" fill="none" stroke-dasharray="8 4"/>
+<path d="M83 146.365 94 167.365 72 167.365Z" stroke="#c52753" stroke-width="1.8" fill="white"/>
+<path d="M238 117.904 243.5 128.404 232.5 128.404Z" stroke="#c52753" stroke-width="1.8" fill="white"/>
+<path d="M362 69.6672 367.5 80.1672 356.5 80.1672Z" stroke="#c52753" stroke-width="1.8" fill="white"/>
+<text x="389" y="66.6672" dy=".34em" font-size="15" fill="#c52753" font-weight="bold" text-anchor="start">Small blocks</text>
+<text x="389" y="86.6672" dy=".34em" font-size="14" fill="#465b50" text-anchor="start">1,444.44 ms</text>
+<path d="M83 159.347 238 158.695 362 156.769" stroke="#4f57ca" stroke-width="2.8" fill="none" stroke-dasharray="3 3"/>
+<circle cx="83" cy="159.347" r="5" stroke="#4f57ca" stroke-width="2" fill="#4f57ca"/>
+<circle cx="238" cy="158.695" r="5" stroke="#4f57ca" stroke-width="2" fill="#4f57ca"/>
+<circle cx="362" cy="156.769" r="5" stroke="#4f57ca" stroke-width="2" fill="#4f57ca"/>
+<text x="389" y="147.769" dy=".34em" font-size="15" fill="#4f57ca" font-weight="bold" text-anchor="start">Tuned FP16</text>
+<text x="389" y="167.769" dy=".34em" font-size="14" fill="#465b50" text-anchor="start">768.59 ms</text>
+<path d="M83 216.089 238 216.072 362 216.04" stroke="#00764b" stroke-width="2.8" fill="none"/>
+<path d="M78 211.089 88 211.089 88 221.089 78 221.089Z" stroke="#00764b" stroke-width="1.8" fill="#00764b"/>
+<path d="M233 211.072 243 211.072 243 221.072 233 221.072Z" stroke="#00764b" stroke-width="1.8" fill="#00764b"/>
+<path d="M357 211.04 367 211.04 367 221.04 357 221.04Z" stroke="#00764b" stroke-width="1.8" fill="#00764b"/>
+<text x="389" y="207.04" dy=".34em" font-size="15" fill="#00764b" font-weight="bold" text-anchor="start">Streaming</text>
+<text x="389" y="227.04" dy=".34em" font-size="14" fill="#465b50" text-anchor="start">274.67 ms</text>
 </g>
 </svg>

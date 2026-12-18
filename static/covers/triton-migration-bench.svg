@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="600" height="400" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
   <title id="title">Triton kernel migration and device validation</title>
-  <desc id="desc">An agent ports production GPU kernels to Ascend 910B. Each square is one task. Colored squares indicate validation and timing on every required shape, 73 of 101 tasks in total.</desc>
+  <desc id="desc">An agent ports production GPU kernels to Ascend 910B. Each bar segment is one task. Colored squares indicate validation and timing on every required shape, 73 of 101 tasks in total.</desc>
   <defs>
-    <g id="arrow" fill="#324861">
-      <path d="M0 0h48" stroke="#324861" stroke-width="4"/>
+    <g id="arrow" fill="#222426">
+      <path d="M0 0h48" stroke="#222426" stroke-width="4"/>
       <path d="M42-10 60 0 42 10Z"/>
     </g>
     <path id="pins" d="M-36-57v10m12-10v10m12-10v10m12-10v10m12-10v10m12-10v10m12-10v10"
-          stroke="#42776f" stroke-width="5" stroke-linecap="round"/>
+          stroke="#222426" stroke-width="5" stroke-linecap="round"/>
     <path id="unit" d="M0 0h12v12H0Zm17 0h12v12H17Z"/>
-    <path id="node" d="M-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" stroke="#5e3ca4" stroke-width="3"/>
+    <path id="node" d="M-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0" stroke="#222426" stroke-width="3"/>
     <!-- Each task takes exactly nine units, including the gap. -->
-    <rect id="task" width="7" height="24" rx="1.5"/>
+    <rect id="task" width="7" height="24"/>
     <g id="four">
       <use xlink:href="#task"/><use xlink:href="#task" x="9"/>
       <use xlink:href="#task" x="18"/><use xlink:href="#task" x="27"/>
@@ -23,29 +23,29 @@
 
   <rect width="600" height="400" fill="#fff"/>
   <!-- Source kernels, porting agent and target device. -->
-  <g stroke="#2558ac" stroke-width="3">
-    <rect x="49" y="24" width="112" height="86" rx="7" fill="#a8caff"/>
-    <rect x="39" y="34" width="112" height="86" rx="7" fill="#d8e8ff"/>
-    <rect x="29" y="44" width="112" height="86" rx="7" fill="#f1f6ff"/>
-    <path d="M29 65V51q0-7 7-7h98q7 0 7 7v14Z" fill="#326ed1"/>
+  <g stroke="#222426" stroke-width="3">
+    <rect x="49" y="24" width="112" height="86" rx="3" fill="#fcd055"/>
+    <rect x="39" y="34" width="112" height="86" rx="3" fill="#fff"/>
+    <rect x="29" y="44" width="112" height="86" rx="3" fill="#fff"/>
+    <path d="M29 65V47q0-3 3-3h106q3 0 3 3v18Z" fill="#d53b22"/>
   </g>
   <path d="M42 55h1m10 0h1m10 0h1" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
   <g stroke-width="6" stroke-linecap="round">
-    <path d="M43 80h17m-5 12h36m-36 12h15m-27 12h30" stroke="#3067c7"/>
-    <path d="M70 80h31m-21 24h43" stroke="#ad5d18"/>
-    <path d="M100 92h24m-41 24h18" stroke="#119784"/>
+    <path d="M43 80h17m-5 12h36m-36 12h15m-27 12h30" stroke="#d53b22"/>
+    <path d="M70 80h31m-21 24h43" stroke="#222427"/>
+    <path d="M100 92h24m-41 24h18" stroke="#006d87"/>
   </g>
   <use xlink:href="#arrow" x="173" y="79"/>
   <g transform="translate(300 79)">
-    <circle r="55" fill="#f0eaff"/>
-    <path d="M-47-24-62 0l15 24m94-48L62 0 47 24" fill="none" stroke="#6840b2" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-43-40h73l13 13v67h-86Z" fill="#ffe49c"/>
+    <path d="M-47-24-62 0l15 24m94-48L62 0 47 24" fill="none" stroke="#222426" stroke-width="6" stroke-linejoin="round"/>
     <path d="M-32-20 0-36 32-20 0 0-32-20 0 36 32-20M-32 20 0-36 32 20 0 36-32 20 0 0 32 20"
-          stroke="#9170cf" stroke-width="2.8" fill="none"/>
-    <g fill="#bba0fb">
+          stroke="#222427" stroke-width="2.8" fill="none"/>
+    <g fill="#f0ad13">
       <use xlink:href="#node" x="-32" y="-20"/><use xlink:href="#node" x="-32" y="20"/>
       <use xlink:href="#node" x="32" y="-20"/><use xlink:href="#node" x="32" y="20"/>
     </g>
-    <g fill="#774ac7">
+    <g fill="#d53b22">
       <use xlink:href="#node" y="-36"/><use xlink:href="#node"/><use xlink:href="#node" y="36"/>
     </g>
   </g>
@@ -53,49 +53,51 @@
   <g transform="translate(507 79)">
     <use xlink:href="#pins"/><use xlink:href="#pins" transform="rotate(90)"/>
     <use xlink:href="#pins" transform="rotate(180)"/><use xlink:href="#pins" transform="rotate(270)"/>
-    <rect x="-48" y="-48" width="96" height="96" rx="8" stroke="#075d57" stroke-width="3" fill="#1da58e"/>
-    <rect x="-36" y="-36" width="72" height="72" rx="4" fill="#e5faf5" stroke="#075d57" stroke-width="3"/>
-    <g fill="#087e70">
+    <path d="M-48-48h80l16 16v80h-96Z" stroke="#222426" stroke-width="3" fill="#006d87"/>
+    <rect x="-36" y="-36" width="72" height="72" rx="4" fill="#e5f4f5" stroke="#222426" stroke-width="3"/>
+    <g fill="#006d87">
       <use xlink:href="#unit" x="-27" y="-23"/><use xlink:href="#unit" x="-27" y="-6"/>
       <use xlink:href="#unit" x="-27" y="11"/>
     </g>
-    <path d="M10-23h17v12H10Zm0 17h17V6H10Zm0 17h17v12H10Z" fill="#f29a30"/>
+    <path d="M10-23h17v12H10Zm0 17h17V6H10Zm0 17h17v12H10Z" fill="#f0ad13"/>
     <circle cx="-41" cy="41" r="3" fill="#fff"/>
   </g>
 
-  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#172d46">
+  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#222426">
     <g font-size="24" text-anchor="middle">
       <text x="95" y="171">GPU Triton</text>
       <text x="300" y="171">Agent</text>
       <text x="495" y="171">Ascend 910B</text>
     </g>
-    <path d="M25 194H575" stroke="#c9d6e3" stroke-width="2"/>
-    <g transform="translate(41 230)" fill="none" stroke="#137c6f" stroke-width="3.5" stroke-linecap="round">
+    <path d="M0 194H600V255H0Z" fill="#222426"/>
+    <g fill="#fff">
+    <g transform="translate(41 226)" fill="none" stroke="#ffcd44" stroke-width="3.5" stroke-linecap="round">
       <circle r="15"/><path d="M-4-21h8M0-21v5m11 4 4-4M-7 0l5 5L7-5"/>
     </g>
-    <text x="71" y="239" font-size="25">Checked &amp; timed</text>
-    <text x="575" y="239" text-anchor="end" font-size="25">73 / 101 tasks</text>
+    <text x="71" y="235" font-size="25">Checked &amp; timed</text>
+    <text x="575" y="235" text-anchor="end" font-size="26" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" fill="#ffcd44">73 / 101 tasks</text>
+    </g>
     <g font-size="21">
       <text x="25" y="287">Single op</text>
       <text x="25" y="329">Fused</text>
       <text x="25" y="371">Multi-stage</text>
-      <g text-anchor="end">
+      <g text-anchor="end" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" font-size="23">
         <text x="575" y="287">32 / 36</text>
         <text x="575" y="329">24 / 35</text>
         <text x="575" y="371">17 / 30</text>
       </g>
     </g>
   </g>
-  <g fill="#dce4ee" transform="translate(170 267) scale(.95 1)">
-    <g fill="#346ed3"><use xlink:href="#sixteen"/><use xlink:href="#sixteen" x="144"/></g>
+  <g fill="#d6d7d5" transform="translate(170 267) scale(.91 1)">
+    <g fill="#d53b22"><use xlink:href="#sixteen"/><use xlink:href="#sixteen" x="144"/></g>
     <use xlink:href="#four" x="288"/>
     <g transform="translate(0 42)">
-      <g fill="#118c7b"><use xlink:href="#sixteen"/><use xlink:href="#eight" x="144"/></g>
+      <g fill="#006d87"><use xlink:href="#sixteen"/><use xlink:href="#eight" x="144"/></g>
       <use xlink:href="#eight" x="216"/><use xlink:href="#task" x="288"/>
       <use xlink:href="#task" x="297"/><use xlink:href="#task" x="306"/>
     </g>
     <g transform="translate(0 84)">
-      <g fill="#e58229"><use xlink:href="#sixteen"/><use xlink:href="#task" x="144"/></g>
+      <g fill="#f0ad13"><use xlink:href="#sixteen"/><use xlink:href="#task" x="144"/></g>
       <use xlink:href="#eight" x="153"/><use xlink:href="#four" x="225"/><use xlink:href="#task" x="261"/>
     </g>
   </g>

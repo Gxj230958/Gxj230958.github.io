@@ -1,55 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 314" width="1120" height="628" role="img" aria-labelledby="title desc">
-<title id="title">DeepSpeed CPU Adam paired step medians</title>
-<desc id="desc">Each row compares the same seed with and without releasing the GIL. Optimizer savings closely track complete-step savings.</desc>
-<rect width="560" height="314" fill="#fff"/>
-<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Complete training step</text>
-<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Qwen3-0.6B · 4 workers</text>
-<circle cx="21" cy="55" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="35" y="55" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">GIL released</text>
-<circle cx="302" cy="55" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="316" y="55" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">GIL held</text>
-<path d="M104 75v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<path d="M266.5 75v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<path d="M429 75v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<text x="15" y="89" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">700</text>
-<path d="M183.844 89H383.972" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="183.844" cy="89" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="383.972" cy="89" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="171.844" y="89" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">636.9</text>
-<text x="395.972" y="89" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">729.2</text>
-<text x="15" y="121" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">701</text>
-<path d="M160.962 121H365.716" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="160.962" cy="121" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="365.716" cy="121" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="148.962" y="121" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">626.3</text>
-<text x="377.716" y="121" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">720.8</text>
-<text x="15" y="153" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">702</text>
-<path d="M158.812 153H370.777" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="158.812" cy="153" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="370.777" cy="153" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="146.812" y="153" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">625.3</text>
-<text x="382.777" y="153" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">723.1</text>
-<text x="104" y="185" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">600 ms</text>
-<text x="266.5" y="185" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">675 ms</text>
-<text x="429" y="185" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">750 ms</text>
-<text x="15" y="185" dy=".34em" font-size="13" fill="#465e77" text-anchor="start">Seed</text>
-<path d="M15 207H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="15" y="226" dy=".34em" font-size="13" fill="#465e77" font-weight="bold" text-anchor="start">Seed</text>
-<text x="128" y="226" dy=".34em" font-size="13" fill="#465e77" font-weight="bold" text-anchor="start">Step saved</text>
-<text x="277" y="226" dy=".34em" font-size="13" fill="#465e77" font-weight="bold" text-anchor="start">Optimizer saved</text>
-<text x="465" y="226" dy=".34em" font-size="13" fill="#465e77" font-weight="bold" text-anchor="start">Speedup</text>
-<text x="15" y="246" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">700</text>
-<text x="128" y="246" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">92.4 ms</text>
-<text x="277" y="246" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">90.6 ms</text>
-<text x="465" y="246" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="start">1.145×</text>
-<text x="15" y="267" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">701</text>
-<text x="128" y="267" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">94.5 ms</text>
-<text x="277" y="267" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">99.1 ms</text>
-<text x="465" y="267" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="start">1.151×</text>
-<text x="15" y="288" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">702</text>
-<text x="128" y="288" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">97.8 ms</text>
-<text x="277" y="288" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">97.6 ms</text>
-<text x="465" y="288" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="start">1.156×</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 378" width="1120" height="756" role="img" aria-labelledby="title desc">
+<title id="title">DeepSpeed CPU Adam paired medians</title>
+<desc id="desc">Squares show optimizer medians and circles show complete steps. A filled marker indicates GIL release.</desc>
+<rect width="560" height="378" fill="#faf9f4"/>
+<g font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="17" fill="#282824" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">Median duration (ms)</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#52534b" text-anchor="end">Qwen3-0.6B · 4 workers</text>
+<path d="M17 50 25 50 25 58 17 58Z" stroke="#345d81" stroke-width="1.8" fill="#345d81"/>
+<text x="35" y="54" dy=".34em" font-size="14" fill="#345d81" font-weight="bold" text-anchor="start">Optimizer</text>
+<circle cx="147" cy="54" r="4" stroke="#a13427" stroke-width="2" fill="#a13427"/>
+<text x="161" y="54" dy=".34em" font-size="14" fill="#a13427" font-weight="bold" text-anchor="start">Step</text>
+<circle cx="241" cy="54" r="5" stroke="#282824" stroke-width="2" fill="#282824"/>
+<text x="254" y="54" dy=".34em" font-size="14" fill="#282824" text-anchor="start">GIL released</text>
+<circle cx="427" cy="54" r="5" stroke="#282824" stroke-width="2" fill="#faf9f4"/>
+<text x="440" y="54" dy=".34em" font-size="14" fill="#282824" text-anchor="start">GIL held</text>
+<text x="15" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="start">Seed</text>
+<path d="M79 97V242" stroke="#d7d6cc" stroke-width="1.2" fill="none" stroke-dasharray="2 4"/>
+<text x="79" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="middle">450</text>
+<path d="M153.5 97V242" stroke="#d7d6cc" stroke-width="1.2" fill="none" stroke-dasharray="2 4"/>
+<text x="153.5" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="middle">500</text>
+<path d="M228 97V242" stroke="#d7d6cc" stroke-width="1.2" fill="none" stroke-dasharray="2 4"/>
+<text x="228" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="middle">550</text>
+<path d="M302.5 97V242" stroke="#d7d6cc" stroke-width="1.2" fill="none" stroke-dasharray="2 4"/>
+<text x="302.5" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="middle">600</text>
+<path d="M377 97V242" stroke="#d7d6cc" stroke-width="1.2" fill="none" stroke-dasharray="2 4"/>
+<text x="377" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="middle">650</text>
+<path d="M451.5 97V242" stroke="#d7d6cc" stroke-width="1.2" fill="none" stroke-dasharray="2 4"/>
+<text x="451.5" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="middle">700</text>
+<path d="M526 97V242" stroke="#d7d6cc" stroke-width="1.2" fill="none" stroke-dasharray="2 4"/>
+<text x="526" y="83" dy=".34em" font-size="14" fill="#52534b" text-anchor="middle">750</text>
+<text x="15" y="123" dy=".34em" font-size="15" fill="#282824" font-weight="bold" text-anchor="start">700</text>
+<path d="M129.161 130H264.223" stroke="#345d81" stroke-width="2.5" fill="none"/>
+<path d="M124.161 125 134.161 125 134.161 135 124.161 135Z" stroke="#345d81" stroke-width="1.8" fill="#345d81"/>
+<path d="M259.223 125 269.223 125 269.223 135 259.223 135Z" stroke="#345d81" stroke-width="1.8" fill="#faf9f4"/>
+<rect x="106.161" y="103" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="129.161" y="112" dy=".34em" font-size="14" fill="#345d81" font-weight="bold" text-anchor="middle">483.7</text>
+<rect x="241.223" y="103" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="264.223" y="112" dy=".34em" font-size="14" fill="#345d81" font-weight="bold" text-anchor="middle">574.3</text>
+<path d="M357.408 130H495.035" stroke="#a13427" stroke-width="2.5" fill="none"/>
+<circle cx="357.408" cy="130" r="5" stroke="#a13427" stroke-width="2" fill="#a13427"/>
+<circle cx="495.035" cy="130" r="5" stroke="#a13427" stroke-width="2" fill="#faf9f4"/>
+<rect x="334.408" y="103" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="357.408" y="112" dy=".34em" font-size="14" fill="#a13427" font-weight="bold" text-anchor="middle">636.9</text>
+<rect x="472.035" y="103" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="495.035" y="112" dy=".34em" font-size="14" fill="#a13427" font-weight="bold" text-anchor="middle">729.2</text>
+<text x="15" y="174" dy=".34em" font-size="15" fill="#282824" font-weight="bold" text-anchor="start">701</text>
+<path d="M109.097 181H256.687" stroke="#345d81" stroke-width="2.5" fill="none"/>
+<path d="M104.097 176 114.097 176 114.097 186 104.097 186Z" stroke="#345d81" stroke-width="1.8" fill="#345d81"/>
+<path d="M251.687 176 261.687 176 261.687 186 251.687 186Z" stroke="#345d81" stroke-width="1.8" fill="#faf9f4"/>
+<rect x="86.0965" y="154" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="109.097" y="163" dy=".34em" font-size="14" fill="#345d81" font-weight="bold" text-anchor="middle">470.2</text>
+<rect x="233.687" y="154" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="256.687" y="163" dy=".34em" font-size="14" fill="#345d81" font-weight="bold" text-anchor="middle">569.3</text>
+<path d="M341.672 181H482.48" stroke="#a13427" stroke-width="2.5" fill="none"/>
+<circle cx="341.672" cy="181" r="5" stroke="#a13427" stroke-width="2" fill="#a13427"/>
+<circle cx="482.48" cy="181" r="5" stroke="#a13427" stroke-width="2" fill="#faf9f4"/>
+<rect x="318.672" y="154" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="341.672" y="163" dy=".34em" font-size="14" fill="#a13427" font-weight="bold" text-anchor="middle">626.3</text>
+<rect x="459.48" y="154" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="482.48" y="163" dy=".34em" font-size="14" fill="#a13427" font-weight="bold" text-anchor="middle">720.8</text>
+<text x="15" y="225" dy=".34em" font-size="15" fill="#282824" font-weight="bold" text-anchor="start">702</text>
+<path d="M114.119 232H259.478" stroke="#345d81" stroke-width="2.5" fill="none"/>
+<path d="M109.119 227 119.119 227 119.119 237 109.119 237Z" stroke="#345d81" stroke-width="1.8" fill="#345d81"/>
+<path d="M254.478 227 264.478 227 264.478 237 254.478 237Z" stroke="#345d81" stroke-width="1.8" fill="#faf9f4"/>
+<rect x="91.1193" y="205" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="114.119" y="214" dy=".34em" font-size="14" fill="#345d81" font-weight="bold" text-anchor="middle">473.6</text>
+<rect x="236.478" y="205" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="259.478" y="214" dy=".34em" font-size="14" fill="#345d81" font-weight="bold" text-anchor="middle">571.1</text>
+<path d="M340.194 232H485.961" stroke="#a13427" stroke-width="2.5" fill="none"/>
+<circle cx="340.194" cy="232" r="5" stroke="#a13427" stroke-width="2" fill="#a13427"/>
+<circle cx="485.961" cy="232" r="5" stroke="#a13427" stroke-width="2" fill="#faf9f4"/>
+<rect x="317.194" y="205" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="340.194" y="214" dy=".34em" font-size="14" fill="#a13427" font-weight="bold" text-anchor="middle">625.3</text>
+<rect x="462.961" y="205" width="46" height="17" rx="0" fill="#faf9f4" stroke="none"/>
+<text x="485.961" y="214" dy=".34em" font-size="14" fill="#a13427" font-weight="bold" text-anchor="middle">723.1</text>
+<path d="M15 252H545" stroke="#282824" stroke-width="1.5" fill="none"/>
+<rect x="15" y="255" width="530" height="27" rx="0" fill="#e9e8de" stroke="none"/>
+<text x="39" y="268" dy=".34em" font-size="14" fill="#52534b" font-weight="bold" text-anchor="middle">Seed</text>
+<text x="177" y="268" dy=".34em" font-size="14" fill="#52534b" font-weight="bold" text-anchor="middle">Optimizer saved</text>
+<text x="351" y="268" dy=".34em" font-size="14" fill="#52534b" font-weight="bold" text-anchor="middle">Step saved</text>
+<text x="490" y="268" dy=".34em" font-size="14" fill="#52534b" font-weight="bold" text-anchor="middle">Speedup</text>
+<text x="39" y="299" dy=".34em" font-size="14" fill="#282824" text-anchor="middle">700</text>
+<text x="177" y="299" dy=".34em" font-size="15" fill="#345d81" text-anchor="middle">90.6 ms</text>
+<text x="351" y="299" dy=".34em" font-size="15" fill="#a13427" text-anchor="middle">92.4 ms</text>
+<text x="490" y="299" dy=".34em" font-size="15" fill="#576211" font-weight="bold" text-anchor="middle">1.145×</text>
+<text x="39" y="326" dy=".34em" font-size="14" fill="#282824" text-anchor="middle">701</text>
+<text x="177" y="326" dy=".34em" font-size="15" fill="#345d81" text-anchor="middle">99.1 ms</text>
+<text x="351" y="326" dy=".34em" font-size="15" fill="#a13427" text-anchor="middle">94.5 ms</text>
+<text x="490" y="326" dy=".34em" font-size="15" fill="#576211" font-weight="bold" text-anchor="middle">1.151×</text>
+<text x="39" y="353" dy=".34em" font-size="14" fill="#282824" text-anchor="middle">702</text>
+<text x="177" y="353" dy=".34em" font-size="15" fill="#345d81" text-anchor="middle">97.6 ms</text>
+<text x="351" y="353" dy=".34em" font-size="15" fill="#a13427" text-anchor="middle">97.8 ms</text>
+<text x="490" y="353" dy=".34em" font-size="15" fill="#576211" font-weight="bold" text-anchor="middle">1.156×</text>
 </g>
 </svg>

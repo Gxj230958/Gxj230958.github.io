@@ -18,53 +18,54 @@
         <path stroke="white" d="M18-20v40m18-40v40m18-40v40m18-40v40M1-7h88M1 7h88
            M162-29v58m18-58v58m18-58v58M145-18h70m-70 12h70m-70 12h70m-70 12h70
            M280-20v40m18-40v40m18-40v40M263-7h70M263 7h70"/>
-        <path d="M109-8 125 8m-16 0 16-16M224 0h25" stroke="#344a62" stroke-width="4"/>
+        <path d="M109-8 125 8m-16 0 16-16M224 0h25" stroke="#292638" stroke-width="4"/>
       </g>
-      <path d="M243-8 257 0 243 8Z" fill="#344a62"/>
+      <path d="M243-8 257 0 243 8Z" fill="#292638"/>
     </g>
+    <pattern id="separate" patternUnits="userSpaceOnUse" width="10" height="10"><path d="M-1 1 1 -1 M-1 11 11 -1 M9 11 11 9" stroke="#666379" stroke-width="4"/></pattern>
   </defs>
   <rect width="600" height="400" fill="#fff"/>
-  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#172d46">
-    <rect x="23" y="32" width="374" height="224" rx="12" fill="#f8faff" stroke="#778ca6" stroke-width="2.5" stroke-dasharray="8 5"/>
-    <rect x="42" y="15" width="336" height="33" fill="#fff"/>
-    <text x="210" y="41" font-size="26" text-anchor="middle">One grouped matmul</text>
-    <g font-size="23" text-anchor="middle">
-      <g fill="#2359ac">
-        <text x="88" y="73">dGate</text>
-        <text x="223" y="73">W<tspan font-size="18" dy="4">gate</tspan></text>
+  <g font-family="Georgia, Times New Roman, Liberation Serif, serif" font-weight="bold" fill="#292638">
+    <path d="M40 50H24V252H40 M385 50H400V252H385" stroke="#292638" stroke-width="3.5" fill="none"/>
+    <text x="210" y="34" font-size="28" text-anchor="middle">One grouped matmul</text>
+    <g font-size="25" text-anchor="middle">
+      <g fill="#363395">
+        <text x="88" y="73" font-style="italic">dG</text>
+        <text x="223" y="73" font-style="italic">W<tspan font-size="18" dy="4">gate</tspan></text>
         <text x="341" y="73">BF16</text>
       </g>
-      <use xlink:href="#product" x="43" y="116" color="#356fd4"/>
-      <g fill="#ae4e0a">
-        <text x="88" y="176">dUp</text>
-        <text x="223" y="176">W<tspan font-size="18" dy="4">up</tspan></text>
+      <use xlink:href="#product" x="43" y="116" color="#363395"/>
+      <g fill="#ac400d">
+        <text x="88" y="176" font-style="italic">dU</text>
+        <text x="223" y="176" font-style="italic">W<tspan font-size="18" dy="4">up</tspan></text>
         <text x="341" y="176">BF16</text>
       </g>
-      <use xlink:href="#product" x="43" y="220" color="#e77720"/>
+      <use xlink:href="#product" x="43" y="220" color="#ac400d"/>
     </g>
-    <path d="M379 116h59q8 0 8 8v13" fill="none" stroke="#356fd4" stroke-width="4"/>
-    <path d="M438 131h16l-8 14Z" fill="#356fd4"/>
-    <path d="M379 220h59q8 0 8-8v-13" fill="none" stroke="#e77720" stroke-width="4"/>
-    <path d="M438 205h16l-8-14Z" fill="#e77720"/>
-    <circle cx="446" cy="168" r="22" stroke="#6340a0" stroke-width="3" fill="#eee6ff"/>
-    <path d="M434 168h24m-12-12v24" stroke="#6340a0" stroke-width="5"/>
-    <path d="M469 168h22" stroke="#344a62" stroke-width="4"/>
-    <path d="M485 160l14 8-14 8Z" fill="#344a62"/>
-    <text x="540" y="129" text-anchor="middle" font-size="28" fill="#087768">dX</text>
-    <rect x="504" y="147" width="72" height="42" fill="#aae7db" stroke="#078575" stroke-width="2.5"/>
-    <rect x="540" y="161" width="18" height="14" fill="#078575"/>
+    <path d="M379 116h59q8 0 8 8v13" fill="none" stroke="#363395" stroke-width="4"/>
+    <path d="M438 131h16l-8 14Z" fill="#363395"/>
+    <path d="M379 220h59q8 0 8-8v-13" fill="none" stroke="#ac400d" stroke-width="4"/>
+    <path d="M438 205h16l-8-14Z" fill="#ac400d"/>
+    <circle cx="446" cy="168" r="22" stroke="#292638" stroke-width="3" fill="#fff"/>
+    <path d="M434 168h24m-12-12v24" stroke="#292638" stroke-width="5"/>
+    <path d="M469 168h22" stroke="#292638" stroke-width="4"/>
+    <path d="M485 160l14 8-14 8Z" fill="#292638"/>
+    <text x="540" y="129" font-style="italic" text-anchor="middle" font-size="28" fill="#627216">dX</text>
+    <rect x="504" y="147" width="72" height="42" fill="#e0e8ab" stroke="#627216" stroke-width="2.5"/>
+    <rect x="540" y="161" width="18" height="14" fill="#627216"/>
     <path d="M522 148v40m18-40v40m18-40v40M505 161h70m-70 14h70" stroke="white" stroke-width="2.5"/>
 
+    <path d="M25 266H575" stroke="#292638" stroke-width="2"/>
     <!-- Complete block times, with only the input-gradient schedule changed. -->
     <text x="25" y="294" font-size="24">Qwen3 block · 128 hot rows</text>
-    <text x="575" y="294" font-size="25" text-anchor="end" fill="#087768">−37.2%</text>
-    <g font-size="22">
+    <text x="575" y="294" font-size="25" text-anchor="end" fill="#627216">−37.2%</text>
+    <g font-size="24">
       <text x="25" y="334">Separate</text>
       <text x="25" y="374">Grouped</text>
-      <rect x="166" y="314" width="264" height="23" fill="#8294ae"/>
-      <rect x="166" y="354" width="165.83" height="23" fill="#0a9784"/>
+      <rect x="166" y="314" width="264" height="23" fill="url(#separate)" stroke="#666379" stroke-width="2"/>
+      <rect x="166" y="354" width="165.83" height="23" fill="#778321"/>
       <text x="444" y="334">3.098 ms</text>
-      <text x="346" y="374" fill="#087768">1.946 ms</text>
+      <text x="346" y="374" fill="#627216">1.946 ms</text>
     </g>
   </g>
 </svg>

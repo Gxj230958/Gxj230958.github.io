@@ -4,10 +4,9 @@
   <desc id="desc">A Lloyd iteration assigns tiles of points on Cube units. Sorting the resulting cluster IDs groups points for FP32 reduction. Updated centers feed the next iteration. On Wan2.1 features the speedup is 1.81× with 75% lower peak memory.</desc>
   <defs>
     <g id="center">
-      <path d="M0-13 13 0 0 13-13 0Z" fill="white" stroke="currentColor" stroke-width="4"/>
-      <circle r="4.5" fill="currentColor"/>
+      <path d="M0-16 4-5 16-5 6 2 10 14 0 7-10 14-6 2-16-5-4-5Z" stroke-linejoin="round" stroke="currentColor" stroke-width="3.5" fill="#fff"/>
     </g>
-    <rect id="id" width="8.5" height="30" rx="1.5"/>
+    <rect id="id" width="8.5" height="30" rx="4.25"/>
     <g id="run">
       <use xlink:href="#id"/><use xlink:href="#id" x="10.5"/>
       <use xlink:href="#id" x="21"/><use xlink:href="#id" x="31.5"/>
@@ -18,58 +17,58 @@
             stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>
       <use xlink:href="#center" x="41.5" y="82"/>
     </g>
-    <path id="down" d="M-2 0h4v18h6L0 31-8 18h6Z" fill="#344a62"/>
+    <path id="down" d="M-2 0h4v18h6L0 31-8 18h6Z" fill="#23322c"/>
   </defs>
   <rect width="600" height="400" fill="#fff"/>
-  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#172d46">
+  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#23322c">
     <g font-size="24" text-anchor="middle">
       <text x="144" y="42">Cube assignment</text>
       <text x="447" y="42">Cluster IDs</text>
     </g>
     <!-- Voronoi cells for (89,119), (207,106) and (158,209). Eight points per cell. -->
-    <path fill="#e1edff" d="M26 62H142.44L151.32 142.67 26 238.75Z"/>
-    <path fill="#ffecd8" d="M142.44 62H261V194.84L151.32 142.67Z"/>
-    <path fill="#d9f5ed" d="M26 238.75 151.32 142.67 261 194.84V258H26Z"/>
-    <path fill="none" stroke="#7c90a8" stroke-width="2.5" stroke-dasharray="6 5" d="M142.44 62 151.32 142.67 26 238.75M151.32 142.67 261 194.84"/>
-    <rect x="26" y="62" width="235" height="196" fill="none" stroke="#92a5b9" stroke-width="2.5"/>
-    <g fill="#346ed3">
+    <path fill="#eff0ff" d="M26 62H142.44L151.32 142.67 26 238.75Z"/>
+    <path fill="#fff0f3" d="M142.44 62H261V194.84L151.32 142.67Z"/>
+    <path fill="#dff5d4" d="M26 238.75 151.32 142.67 261 194.84V258H26Z"/>
+    <path fill="none" stroke="#749276" stroke-width="2.5" stroke-dasharray="3 4" d="M142.44 62 151.32 142.67 26 238.75M151.32 142.67 261 194.84"/>
+    <rect x="26" y="62" width="235" height="196" fill="none" stroke="#748678" stroke-width="1.5"/>
+    <g fill="#4f57ca">
       <circle cx="42" cy="98" r="7"/><circle cx="59" cy="132" r="7"/>
       <circle cx="77" cy="80" r="7"/><circle cx="116" cy="106" r="7"/>
       <circle cx="89" cy="155" r="7"/><circle cx="127" cy="138" r="7"/>
       <circle cx="57" cy="171" r="7"/><circle cx="106" cy="86" r="7"/>
     </g>
-    <g fill="#df731f">
-      <circle cx="162" cy="83" r="7"/><circle cx="193" cy="78" r="7"/>
-      <circle cx="177" cy="116" r="7"/><circle cx="231" cy="89" r="7"/>
-      <circle cx="204" cy="139" r="7"/><circle cx="238" cy="123" r="7"/>
-      <circle cx="227" cy="154" r="7"/><circle cx="174" cy="140" r="7"/>
+    <g fill="#d52f5d">
+      <path d="M162 83m0-9 9 16h-18Z"/><path d="M193 78m0-9 9 16h-18Z"/>
+      <path d="M177 116m0-9 9 16h-18Z"/><path d="M231 89m0-9 9 16h-18Z"/>
+      <path d="M204 139m0-9 9 16h-18Z"/><path d="M238 123m0-9 9 16h-18Z"/>
+      <path d="M227 154m0-9 9 16h-18Z"/><path d="M174 140m0-9 9 16h-18Z"/>
     </g>
-    <g fill="#09917f">
-      <circle cx="84" cy="230" r="7"/><circle cx="122" cy="205" r="7"/>
-      <circle cx="139" cy="176" r="7"/><circle cx="193" cy="189" r="7"/>
-      <circle cx="158" cy="241" r="7"/><circle cx="218" cy="223" r="7"/>
-      <circle cx="183" cy="226" r="7"/><circle cx="175" cy="170" r="7"/>
+    <g fill="#008051">
+      <path d="M84 230m-7-7h14v14h-14Z"/><path d="M122 205m-7-7h14v14h-14Z"/>
+      <path d="M139 176m-7-7h14v14h-14Z"/><path d="M193 189m-7-7h14v14h-14Z"/>
+      <path d="M158 241m-7-7h14v14h-14Z"/><path d="M218 223m-7-7h14v14h-14Z"/>
+      <path d="M183 226m-7-7h14v14h-14Z"/><path d="M175 170m-7-7h14v14h-14Z"/>
     </g>
-    <use xlink:href="#center" x="89" y="119" color="#204fa8"/>
-    <use xlink:href="#center" x="207" y="106" color="#b5500c"/>
-    <use xlink:href="#center" x="158" y="209" color="#046c5f"/>
-    <path d="M270 77h34" stroke="#344a62" stroke-width="4"/>
-    <path d="M299 68 315 77 299 86Z" fill="#344a62"/>
+    <use xlink:href="#center" x="89" y="119" color="#3c43ac"/>
+    <use xlink:href="#center" x="207" y="106" color="#b51545"/>
+    <use xlink:href="#center" x="158" y="209" color="#006637"/>
+    <path d="M270 77h34" stroke="#23322c" stroke-width="4"/>
+    <path d="M299 68 315 77 299 86Z" fill="#23322c"/>
 
     <g transform="translate(322 62)">
-      <g fill="#346ed3">
+      <g fill="#4f57ca">
         <use xlink:href="#id"/><use xlink:href="#id" x="31.5"/>
         <use xlink:href="#id" x="42"/><use xlink:href="#id" x="84"/>
         <use xlink:href="#id" x="126"/><use xlink:href="#id" x="157.5"/>
         <use xlink:href="#id" x="189"/><use xlink:href="#id" x="231"/>
       </g>
-      <g fill="#df731f">
+      <g fill="#d52f5d">
         <use xlink:href="#id" x="10.5"/><use xlink:href="#id" x="52.5"/>
         <use xlink:href="#id" x="73.5"/><use xlink:href="#id" x="105"/>
         <use xlink:href="#id" x="115.5"/><use xlink:href="#id" x="147"/>
         <use xlink:href="#id" x="199.5"/><use xlink:href="#id" x="220.5"/>
       </g>
-      <g fill="#09917f">
+      <g fill="#008051">
         <use xlink:href="#id" x="21"/><use xlink:href="#id" x="63"/>
         <use xlink:href="#id" x="94.5"/><use xlink:href="#id" x="136.5"/>
         <use xlink:href="#id" x="168"/><use xlink:href="#id" x="178.5"/>
@@ -79,19 +78,19 @@
     <use xlink:href="#down" x="353" y="101"/>
     <use xlink:href="#down" x="541" y="101"/>
     <text x="447" y="125" text-anchor="middle" font-size="23">Sort by ID</text>
-    <use xlink:href="#run" x="322" y="141" fill="#346ed3" color="#2359ac"/>
-    <use xlink:href="#run" x="406" y="141" fill="#df731f" color="#bb570f"/>
-    <use xlink:href="#run" x="490" y="141" fill="#09917f" color="#087768"/>
+    <use xlink:href="#run" x="322" y="141" fill="#4f57ca" color="#3c43ac"/>
+    <use xlink:href="#run" x="406" y="141" fill="#d52f5d" color="#b51545"/>
+    <use xlink:href="#run" x="490" y="141" fill="#008051" color="#006637"/>
     <text x="447" y="271" text-anchor="middle" font-size="23">FP32 reduction</text>
-    <path d="M447 280v11q0 12-12 12H393M200 303h-45q-12 0-12-12v-15" stroke="#344a62" stroke-width="4" fill="none"/>
-    <path d="M134 281 143 265 152 281Z" fill="#344a62"/>
+    <path d="M447 280v11q0 12-12 12H393M200 303h-45q-12 0-12-12v-15" stroke="#23322c" stroke-width="4" fill="none"/>
+    <path d="M134 281 143 265 152 281Z" fill="#23322c"/>
     <text x="296" y="311" text-anchor="middle" font-size="22">New centers</text>
 
-    <path d="M25 335H575" stroke="#c9d6e3" stroke-width="2"/>
+    <path d="M0 338H600V400H0Z" fill="#eff6e8"/>
     <g font-size="21">
       <text x="25" y="377">Wan2.1</text>
-      <text x="139" y="377" fill="#2359ac">1.81× speedup</text>
-      <text x="575" y="377" text-anchor="end" fill="#087768">−75% peak memory</text>
+      <text x="139" y="377" fill="#3c43ac">1.81× speedup</text>
+      <text x="575" y="377" text-anchor="end" fill="#006637">−75% peak memory</text>
     </g>
   </g>
 </svg>

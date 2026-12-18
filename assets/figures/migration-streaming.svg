@@ -1,31 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 283" width="1120" height="566" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 286" width="1120" height="572" role="img" aria-labelledby="title desc">
 <title id="title">Streaming reduces storage at a time cost</title>
-<desc id="desc">CPU trials use 24.20 KB of temporary files with streaming. On Ascend, lazy evaluation has the lowest host memory. Elapsed time increases for both streaming tests versus eager.</desc>
-<rect width="560" height="283" fill="#fff"/>
+<desc id="desc">Lazy evaluation uses the least host memory on Ascend. Streaming increases total time on both workloads.</desc>
+<rect width="560" height="286" fill="#fff"/>
 <g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="23" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Host memory on the 910B task</text>
-<text x="545" y="23" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Peak process-tree RSS</text>
-<text x="15" y="57" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Eager</text>
-<rect x="126" y="49" width="313.2" height="16" rx="2" fill="#275dc1" stroke="none"/>
-<text x="450.2" y="57" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">15.66 GB</text>
-<text x="15" y="88" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="start">Lazy</text>
-<rect x="126" y="80" width="57.8" height="16" rx="2" fill="#7045b6" stroke="none"/>
-<text x="194.8" y="88" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">2.89 GB</text>
-<text x="15" y="119" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Streaming</text>
-<rect x="126" y="111" width="99.8" height="16" rx="2" fill="#007b6b" stroke="none"/>
-<text x="236.8" y="119" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">4.99 GB</text>
-<path d="M15 146H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="15" y="170" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Streaming vs. eager</text>
-<text x="545" y="170" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Elapsed time change</text>
-<path d="M419 188V268" stroke="#465e77" stroke-width="1.4" fill="none"/>
-<text x="15" y="200" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">CPU · first call</text>
-<rect x="242.5" y="193" width="176.5" height="14" rx="0" fill="#007b6b" stroke="none"/>
-<text x="233.5" y="200" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">−35.3%</text>
-<text x="15" y="228" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">CPU · full run</text>
-<rect x="419" y="221" width="36.5" height="14" rx="0" fill="#bc5712" stroke="none"/>
-<text x="464.5" y="228" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="start">+7.3%</text>
-<text x="15" y="256" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">910B · full run</text>
-<rect x="419" y="249" width="14.5" height="14" rx="0" fill="#bc5712" stroke="none"/>
-<text x="442.5" y="256" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="start">+2.9%</text>
+<text x="15" y="23" dy=".34em" font-size="17" fill="#222426" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">Host memory on the 910B</text>
+<text x="545" y="23" dy=".34em" font-size="14" fill="#505659" text-anchor="end">Peak process-tree RSS</text>
+<text x="15" y="58" dy=".34em" font-size="15" fill="#222426" font-weight="bold" text-anchor="start">Eager</text>
+<rect x="126" y="50" width="313.2" height="16" rx="0" fill="#d53b22" stroke="none"/>
+<path d="M146 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M166 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M186 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M206 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M226 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M246 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M266 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M286 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M306 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M326 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M346 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M366 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M386 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M406 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M426 50v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<text x="450.2" y="58" dy=".34em" font-size="15" fill="#222426" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">15.66 GB</text>
+<text x="15" y="89" dy=".34em" font-size="15" fill="#222426" font-weight="bold" text-anchor="start">Lazy</text>
+<rect x="126" y="81" width="57.8" height="16" rx="0" fill="#f0ad13" stroke="none"/>
+<path d="M146 81v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M166 81v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<text x="194.8" y="89" dy=".34em" font-size="15" fill="#222426" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">2.89 GB</text>
+<text x="15" y="120" dy=".34em" font-size="15" fill="#222426" font-weight="bold" text-anchor="start">Streaming</text>
+<rect x="126" y="112" width="99.8" height="16" rx="0" fill="#006d87" stroke="none"/>
+<path d="M146 112v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M166 112v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M186 112v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<path d="M206 112v5" stroke="#fff" stroke-width="1.5" fill="none"/>
+<text x="236.8" y="120" dy=".34em" font-size="15" fill="#222426" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">4.99 GB</text>
+<rect x="0" y="151" width="560" height="36" rx="0" fill="#222426" stroke="none"/>
+<text x="15" y="169" dy=".34em" font-size="16" fill="#fff" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">Streaming vs. eager</text>
+<text x="545" y="169" dy=".34em" font-size="14" fill="#ffcd44" text-anchor="end">Elapsed time change</text>
+<path d="M419 197V273" stroke="#505659" stroke-width="1.4" fill="none"/>
+<text x="15" y="207" dy=".34em" font-size="14" fill="#222426" text-anchor="start">CPU · first call</text>
+<rect x="242.5" y="200" width="176.5" height="14" rx="0" fill="#006d87" stroke="none"/>
+<text x="233.5" y="207" dy=".34em" font-size="15" fill="#006d87" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="end">−35.3%</text>
+<text x="15" y="235" dy=".34em" font-size="14" fill="#222426" text-anchor="start">CPU · full run</text>
+<rect x="419" y="228" width="36.5" height="14" rx="0" fill="#d53b22" stroke="none"/>
+<text x="464.5" y="235" dy=".34em" font-size="15" fill="#d53b22" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">+7.3%</text>
+<text x="15" y="263" dy=".34em" font-size="14" fill="#222426" text-anchor="start">910B · full run</text>
+<rect x="419" y="256" width="14.5" height="14" rx="0" fill="#d53b22" stroke="none"/>
+<text x="442.5" y="263" dy=".34em" font-size="15" fill="#d53b22" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">+2.9%</text>
 </g>
 </svg>

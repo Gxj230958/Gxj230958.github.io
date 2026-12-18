@@ -1,44 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 264" width="1120" height="528" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 267" width="1120" height="534" role="img" aria-labelledby="title desc">
 <title id="title">Qwen3 input-gradient trace</title>
-<desc id="desc">Times start at each lane’s first device task. The grouped trace is expanded below to distinguish packing, native matmul and combination.</desc>
-<rect width="560" height="264" fill="#fff"/>
-<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">128 hot rows · input gradient</text>
-<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Device trace</text>
-<rect x="15" y="46" width="13" height="13" rx="2" fill="#275dc1" stroke="none"/>
-<text x="35" y="53" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">Slice</text>
-<rect x="117" y="46" width="13" height="13" rx="2" fill="#7045b6" stroke="none"/>
-<text x="137" y="53" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">GMM</text>
-<rect x="225" y="46" width="13" height="13" rx="2" fill="#b33e44" stroke="none"/>
-<text x="245" y="53" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">Add</text>
-<rect x="315" y="46" width="13" height="13" rx="2" fill="#007b6b" stroke="none"/>
-<text x="335" y="53" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">Pack</text>
-<rect x="410" y="46" width="13" height="13" rx="2" fill="#bc5712" stroke="none"/>
-<text x="430" y="53" dy=".34em" font-size="14" fill="#142e49" text-anchor="start">Combine</text>
-<text x="15" y="89" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">Separate</text>
-<rect x="111" y="77" width="1.0481" height="24" rx="0" fill="#275dc1" stroke="none"/>
-<rect x="112.053" y="77" width="167.27" height="24" rx="0" fill="#275dc1" stroke="none"/>
-<rect x="279.563" y="77" width="7.94793" height="24" rx="0" fill="#7045b6" stroke="none"/>
-<rect x="287.722" y="77" width="1.2032" height="24" rx="0" fill="#275dc1" stroke="none"/>
-<rect x="288.93" y="77" width="147.849" height="24" rx="0" fill="#275dc1" stroke="none"/>
-<rect x="436.991" y="77" width="7.58134" height="24" rx="0" fill="#7045b6" stroke="none"/>
-<rect x="444.873" y="77" width="3.58163" height="24" rx="0" fill="#b33e44" stroke="none"/>
-<text x="459.455" y="89" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">1.436 ms</text>
-<text x="15" y="133" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">Grouped</text>
-<rect x="111" y="121" width="18.9372" height="24" rx="0" fill="#007b6b" stroke="none"/>
-<rect x="130.163" y="121" width="14.0018" height="24" rx="0" fill="#7045b6" stroke="none"/>
-<rect x="144.357" y="121" width="19.2049" height="24" rx="0" fill="#bc5712" stroke="none"/>
-<text x="174.562" y="133" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">0.224 ms</text>
-<path d="M111 149L17 189M164 149L543 189" stroke="#cfdeeb" stroke-width="1.5" fill="none" stroke-dasharray="5 3"/>
-<text x="280" y="175" dy=".34em" font-size="14" fill="#465e77" text-anchor="middle">Grouped lane enlarged</text>
-<rect x="15" y="194" width="190.95" height="27" rx="0" fill="#007b6b" stroke="none"/>
-<text x="110.475" y="207" dy=".34em" font-size="15" fill="white" font-weight="bold" text-anchor="middle">Pack</text>
-<text x="110.475" y="239" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="middle">80.6 µs</text>
-<rect x="208.224" y="194" width="141.184" height="27" rx="0" fill="#7045b6" stroke="none"/>
-<text x="278.816" y="207" dy=".34em" font-size="15" fill="white" font-weight="bold" text-anchor="middle">GMM</text>
-<text x="278.816" y="239" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="middle">59.6 µs</text>
-<rect x="351.351" y="194" width="193.649" height="27" rx="0" fill="#bc5712" stroke="none"/>
-<text x="448.176" y="207" dy=".34em" font-size="15" fill="white" font-weight="bold" text-anchor="middle">Combine</text>
-<text x="448.176" y="239" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="middle">81.7 µs</text>
+<desc id="desc">Times start at each lane’s first device task. The grouped trace is expanded below.</desc>
+<rect width="560" height="267" fill="#fff"/>
+<g font-family="Georgia, Times New Roman, Liberation Serif, serif" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="19" fill="#292638" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif" text-anchor="start">128 hot rows · input gradient</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#545163" text-anchor="end">Device trace</text>
+<defs><pattern id="slice" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#eeedf3"/><path d="M-1 1L1 -1 M0 6L6 0 M5 7L7 5" stroke="#555366" stroke-width="2"/></pattern></defs>
+<rect x="15" y="46" width="14" height="14" rx="0" fill="url(#slice)" stroke="none"/>
+<text x="36" y="53" dy=".34em" font-size="15" fill="#292638" text-anchor="start">Slice</text>
+<rect x="117" y="46" width="14" height="14" rx="0" fill="#363395" stroke="none"/>
+<text x="138" y="53" dy=".34em" font-size="15" fill="#292638" text-anchor="start">GMM</text>
+<rect x="225" y="46" width="14" height="14" rx="0" fill="#282434" stroke="none"/>
+<text x="246" y="53" dy=".34em" font-size="15" fill="#292638" text-anchor="start">Add</text>
+<rect x="315" y="46" width="14" height="14" rx="0" fill="#ac400d" stroke="none"/>
+<text x="336" y="53" dy=".34em" font-size="15" fill="#292638" text-anchor="start">Pack</text>
+<rect x="410" y="46" width="14" height="14" rx="0" fill="#627216" stroke="none"/>
+<text x="431" y="53" dy=".34em" font-size="15" fill="#292638" text-anchor="start">Combine</text>
+<text x="15" y="89" dy=".34em" font-size="16" fill="#292638" font-weight="bold" text-anchor="start">Separate</text>
+<rect x="111" y="77" width="1.0481" height="24" rx="0" fill="url(#slice)" stroke="none"/>
+<rect x="112.053" y="77" width="167.27" height="24" rx="0" fill="url(#slice)" stroke="none"/>
+<rect x="279.563" y="77" width="7.94793" height="24" rx="0" fill="#363395" stroke="none"/>
+<rect x="287.722" y="77" width="1.2032" height="24" rx="0" fill="url(#slice)" stroke="none"/>
+<rect x="288.93" y="77" width="147.849" height="24" rx="0" fill="url(#slice)" stroke="none"/>
+<rect x="436.991" y="77" width="7.58134" height="24" rx="0" fill="#363395" stroke="none"/>
+<rect x="444.873" y="77" width="3.58163" height="24" rx="0" fill="#282434" stroke="none"/>
+<text x="459.455" y="89" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="start">1.436 ms</text>
+<text x="15" y="133" dy=".34em" font-size="16" fill="#292638" font-weight="bold" text-anchor="start">Grouped</text>
+<rect x="111" y="121" width="18.9372" height="24" rx="0" fill="#ac400d" stroke="none"/>
+<rect x="130.163" y="121" width="14.0018" height="24" rx="0" fill="#363395" stroke="none"/>
+<rect x="144.357" y="121" width="19.2049" height="24" rx="0" fill="#627216" stroke="none"/>
+<text x="174.562" y="133" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="start">0.224 ms</text>
+<path d="M111 149L16 189M164 149L544 189" stroke="#545163" stroke-width="1.1" fill="none" stroke-dasharray="5 3"/>
+<text x="266" y="177" dy=".34em" font-size="15" fill="#545163" text-anchor="middle">Grouped lane enlarged</text>
+<rect x="15" y="194" width="190.95" height="27" rx="0" fill="#ac400d" stroke="none"/>
+<text x="110.475" y="207" dy=".34em" font-size="16" fill="white" font-weight="bold" text-anchor="middle">Pack</text>
+<text x="110.475" y="241" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="middle">80.6 µs</text>
+<rect x="208.224" y="194" width="141.184" height="27" rx="0" fill="#363395" stroke="none"/>
+<text x="278.816" y="207" dy=".34em" font-size="16" fill="white" font-weight="bold" text-anchor="middle">GMM</text>
+<text x="278.816" y="241" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="middle">59.6 µs</text>
+<rect x="351.351" y="194" width="193.649" height="27" rx="0" fill="#627216" stroke="none"/>
+<text x="448.176" y="207" dy=".34em" font-size="16" fill="white" font-weight="bold" text-anchor="middle">Combine</text>
+<text x="448.176" y="241" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="middle">81.7 µs</text>
 </g>
 </svg>

@@ -1,45 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 226" width="1120" height="452" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 236" width="1120" height="472" role="img" aria-labelledby="title desc">
 <title id="title">Actor updates across three matched sessions</title>
-<desc id="desc">Percentage decrease in median actor update time with 95% paired bootstrap intervals. The full patch changes multiple operations.</desc>
-<rect width="560" height="226" fill="#fff"/>
-<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Actor update time saved</text>
-<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">95% paired bootstrap CI</text>
-<path d="M151 46V190" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="151" y="205" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">0%</text>
-<path d="M193 46V190" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="193" y="205" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1%</text>
-<path d="M235 46V190" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="235" y="205" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">2%</text>
-<path d="M277 46V190" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="277" y="205" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">3%</text>
-<path d="M319 46V190" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="319" y="205" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">4%</text>
-<path d="M361 46V190" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="361" y="205" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">5%</text>
-<text x="15" y="61" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="start">Full patch</text>
-<path d="M322.36 61H352.6" stroke="#7045b6" stroke-width="3" fill="none"/>
-<path d="M322.36 55v12" stroke="#7045b6" stroke-width="2" fill="none"/>
-<path d="M352.6 55v12" stroke="#7045b6" stroke-width="2" fill="none"/>
-<circle cx="339.58" cy="61" r="4" stroke="#7045b6" stroke-width="2" fill="#7045b6"/>
-<text x="545" y="61" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">4.49%  [4.08, 4.80]</text>
-<text x="15" y="98" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">dX only · 1</text>
-<path d="M237.327 98H253.726" stroke="#007b6b" stroke-width="3" fill="none"/>
-<path d="M237.327 92v12" stroke="#007b6b" stroke-width="2" fill="none"/>
-<path d="M253.726 92v12" stroke="#007b6b" stroke-width="2" fill="none"/>
-<circle cx="246.095" cy="98" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="545" y="98" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">2.26%  [2.06, 2.45]</text>
-<text x="15" y="135" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">dX only · 2</text>
-<path d="M227.473 135H249.398" stroke="#007b6b" stroke-width="3" fill="none"/>
-<path d="M227.473 129v12" stroke="#007b6b" stroke-width="2" fill="none"/>
-<path d="M249.398 129v12" stroke="#007b6b" stroke-width="2" fill="none"/>
-<circle cx="237.89" cy="135" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="545" y="135" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">2.07%  [1.82, 2.34]</text>
-<text x="15" y="172" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">dX only · 3</text>
-<path d="M230.301 172H247.252" stroke="#007b6b" stroke-width="3" fill="none"/>
-<path d="M230.301 166v12" stroke="#007b6b" stroke-width="2" fill="none"/>
-<path d="M247.252 166v12" stroke="#007b6b" stroke-width="2" fill="none"/>
-<circle cx="237.104" cy="172" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="545" y="172" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">2.05%  [1.89, 2.29]</text>
+<desc id="desc">Percentage decrease in median actor update time with 95% paired bootstrap intervals.</desc>
+<rect width="560" height="236" fill="#fff"/>
+<g font-family="Georgia, Times New Roman, Liberation Serif, serif" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="19" fill="#292638" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif" text-anchor="start">Actor update time saved</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#545163" text-anchor="end">95% paired bootstrap CI</text>
+<rect x="10" y="43" width="540" height="37" rx="0" fill="#f1f0fa" stroke="none"/>
+<path d="M151 43V195" stroke="#545163" stroke-width="1" fill="none"/>
+<text x="151" y="212" dy=".34em" font-size="14" fill="#545163" text-anchor="middle">0%</text>
+<path d="M193 43V195" stroke="#d6d4df" stroke-width="1" fill="none"/>
+<text x="193" y="212" dy=".34em" font-size="14" fill="#545163" text-anchor="middle">1%</text>
+<path d="M235 43V195" stroke="#d6d4df" stroke-width="1" fill="none"/>
+<text x="235" y="212" dy=".34em" font-size="14" fill="#545163" text-anchor="middle">2%</text>
+<path d="M277 43V195" stroke="#d6d4df" stroke-width="1" fill="none"/>
+<text x="277" y="212" dy=".34em" font-size="14" fill="#545163" text-anchor="middle">3%</text>
+<path d="M319 43V195" stroke="#d6d4df" stroke-width="1" fill="none"/>
+<text x="319" y="212" dy=".34em" font-size="14" fill="#545163" text-anchor="middle">4%</text>
+<path d="M361 43V195" stroke="#d6d4df" stroke-width="1" fill="none"/>
+<text x="361" y="212" dy=".34em" font-size="14" fill="#545163" text-anchor="middle">5%</text>
+<text x="15" y="61" dy=".34em" font-size="16" fill="#363395" font-weight="bold" text-anchor="start">Full patch</text>
+<path d="M322.36 61H352.6" stroke="#363395" stroke-width="2.5" fill="none"/>
+<path d="M322.36 55v12" stroke="#363395" stroke-width="2" fill="none"/>
+<path d="M352.6 55v12" stroke="#363395" stroke-width="2" fill="none"/>
+<path d="M339.58 55.6 344.98 61 339.58 66.4 334.18 61Z" stroke="#363395" stroke-width="1.8" fill="#363395"/>
+<text x="545" y="61" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="end">4.49%  [4.08, 4.80]</text>
+<text x="15" y="100" dy=".34em" font-size="16" fill="#627216" font-weight="bold" text-anchor="start">dX only · 1</text>
+<path d="M237.327 100H253.726" stroke="#627216" stroke-width="2.5" fill="none"/>
+<path d="M237.327 94v12" stroke="#627216" stroke-width="2" fill="none"/>
+<path d="M253.726 94v12" stroke="#627216" stroke-width="2" fill="none"/>
+<circle cx="246.095" cy="100" r="4.5" stroke="#627216" stroke-width="2" fill="#627216"/>
+<text x="545" y="100" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="end">2.26%  [2.06, 2.45]</text>
+<text x="15" y="139" dy=".34em" font-size="16" fill="#627216" font-weight="bold" text-anchor="start">dX only · 2</text>
+<path d="M227.473 139H249.398" stroke="#627216" stroke-width="2.5" fill="none"/>
+<path d="M227.473 133v12" stroke="#627216" stroke-width="2" fill="none"/>
+<path d="M249.398 133v12" stroke="#627216" stroke-width="2" fill="none"/>
+<circle cx="237.89" cy="139" r="4.5" stroke="#627216" stroke-width="2" fill="#627216"/>
+<text x="545" y="139" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="end">2.07%  [1.82, 2.34]</text>
+<text x="15" y="178" dy=".34em" font-size="16" fill="#627216" font-weight="bold" text-anchor="start">dX only · 3</text>
+<path d="M230.301 178H247.252" stroke="#627216" stroke-width="2.5" fill="none"/>
+<path d="M230.301 172v12" stroke="#627216" stroke-width="2" fill="none"/>
+<path d="M247.252 172v12" stroke="#627216" stroke-width="2" fill="none"/>
+<circle cx="237.104" cy="178" r="4.5" stroke="#627216" stroke-width="2" fill="#627216"/>
+<text x="545" y="178" dy=".34em" font-size="15" fill="#292638" font-weight="bold" text-anchor="end">2.05%  [1.89, 2.29]</text>
 </g>
 </svg>
