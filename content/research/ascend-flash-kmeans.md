@@ -33,7 +33,7 @@ Streaming used **706.35 MiB** of peak allocated memory, compared with 1,635.29 M
 
 Query features from three prompts, three layers and three sampling steps yielded 27 tensors. Each tensor was clustered into 1,000 centers for ten iterations with each of three initialization seeds.
 
-{{< study-figure "kmeans-wan" "One-stripe streaming took 36.08 ms and 40.95 MiB, compared with 65.33 ms and 164.11 MiB for tuned PyTorch FP16." >}}**The default uses one reduction stripe.** Eight stripes required more memory with little change in mean time. Both streaming variants use FP32 reductions.{{< /study-figure >}}
+{{< study-figure "kmeans-wan" "One-stripe streaming took 36.08 ms and 40.95 MiB, compared with 65.33 ms and 164.11 MiB for tuned PyTorch FP16." >}}**The default uses one reduction stripe.** Markers show mean time and whiskers span the 81 timings for each method. Eight stripes required more memory with little change in mean time. Both streaming variants use FP32 reductions.{{< /study-figure >}}
 
 Across the 81 paired comparisons with tuned PyTorch FP16, the geometric-mean speedup was **1.81×** (range 1.72–1.88×) and peak allocation fell **75%**. The largest relative objective difference against PyTorch FP32 was 5.02 × 10⁻⁵. The timing covers only clustering on extracted features.
 

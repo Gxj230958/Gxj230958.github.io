@@ -20,7 +20,7 @@ A training thread can now schedule gradient transfers and weight returns while C
 
 ## End-to-end training results
 
-{{< study-figure "adam-pairs" "The step speedups for seeds 700, 701 and 702 were 1.145×, 1.151× and 1.156×. The optimizer saved 90.6 to 99.1 ms." >}}**The optimizer accounts for most of the savings.** Each dot is a median of six timed steps after two warmups. Phase medians are independent. [Individual steps and phase breakdown](/projects/deepspeed-cpu-adam/figures/paired-training.pdf) · [Raw runs](https://github.com/Gxj230958/numa-optimizer-offload/tree/main/results/cpu_adam_comparison){{< /study-figure >}}
+{{< study-figure "adam-pairs" "The step speedups for seeds 700, 701 and 702 were 1.145×, 1.151× and 1.156×. The optimizer saved 90.6 to 99.1 ms." >}}**The optimizer accounts for most of the savings.** Squares show optimizer time and circles show complete step time. Each value is a median of six timed steps after two warmups. Phase medians are independent. [Individual steps and phase breakdown](/projects/deepspeed-cpu-adam/figures/paired-training.pdf) · [Raw runs](https://github.com/Gxj230958/numa-optimizer-offload/tree/main/results/cpu_adam_comparison){{< /study-figure >}}
 
 Both builds used one Ascend 910B, the same four-worker pipeline, compiler flags and inputs. Across all six runs, **peak NPU allocation stayed at 3.764 GiB**. Gradient norms matched for every paired step and the largest absolute loss difference was 4.77 × 10⁻⁷. [Paired measurements](https://github.com/Gxj230958/numa-optimizer-offload/blob/main/results/cpu_adam_comparison/summary.json)
 

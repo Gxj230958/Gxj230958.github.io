@@ -1,29 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 277" width="1120" height="554" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 286" width="1120" height="572" role="img" aria-labelledby="title desc">
 <title id="title">When does grouping pay off?</title>
-<desc id="desc">The grouped Mixtral block is slower at 32,768 rows. Longer native matrix products outweigh savings in staging on the device.</desc>
-<rect width="560" height="277" fill="#fff"/>
-<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Mixtral · block time saved</text>
-<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Pretrained router</text>
-<path d="M176 47V140" stroke="#465e77" stroke-width="1.25" fill="none"/>
-<text x="15" y="60" dy=".34em" font-size="15" fill="#142e49" text-anchor="start">128 rows</text>
-<rect x="176" y="51" width="271.51" height="18" rx="1" fill="#007b6b" stroke="none"/>
-<text x="457.51" y="60" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">+28.58%</text>
-<text x="15" y="93" dy=".34em" font-size="15" fill="#142e49" text-anchor="start">8,192 rows</text>
-<rect x="176" y="84" width="37.62" height="18" rx="1" fill="#007b6b" stroke="none"/>
-<text x="223.62" y="93" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">+3.96%</text>
-<text x="15" y="126" dy=".34em" font-size="15" fill="#142e49" text-anchor="start">32,768 rows</text>
-<rect x="164.6" y="117" width="11.4" height="18" rx="1" fill="#b33e44" stroke="none"/>
-<text x="186" y="126" dy=".34em" font-size="15" fill="#b33e44" font-weight="bold" text-anchor="start">−1.20%</text>
-<path d="M15 154H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="15" y="177" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Device work at 32,768 rows</text>
-<text x="545" y="177" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Grouped − separate</text>
-<path d="M230 198V260" stroke="#465e77" stroke-width="1.25" fill="none"/>
-<text x="15" y="213" dy=".34em" font-size="15" fill="#142e49" text-anchor="start">Input staging</text>
-<rect x="202.795" y="205" width="27.2049" height="16" rx="0" fill="#007b6b" stroke="none"/>
-<text x="240" y="213" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">−1.43 ms</text>
-<text x="15" y="246" dy=".34em" font-size="15" fill="#142e49" text-anchor="start">Native matmuls</text>
-<rect x="230" y="238" width="201.862" height="16" rx="0" fill="#b33e44" stroke="none"/>
-<text x="441.862" y="246" dy=".34em" font-size="15" fill="#b33e44" font-weight="bold" text-anchor="start">+10.62 ms</text>
+<desc id="desc">At 32,768 rows, longer native matrix products outweigh the staging savings.</desc>
+<rect width="560" height="286" fill="#fff"/>
+<g font-family="Georgia, Times New Roman, Liberation Serif, serif" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="19" fill="#292638" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif" text-anchor="start">Mixtral · block time saved</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#545163" text-anchor="end">Pretrained router</text>
+<path d="M176 47V140" stroke="#545163" stroke-width="1.25" fill="none"/>
+<text x="15" y="60" dy=".34em" font-size="16" fill="#292638" text-anchor="start">128 rows</text>
+<rect x="176" y="51" width="271.51" height="18" rx="0" fill="#627216" stroke="none"/>
+<text x="457.51" y="60" dy=".34em" font-size="16" fill="#627216" font-weight="bold" text-anchor="start">+28.58%</text>
+<text x="15" y="93" dy=".34em" font-size="16" fill="#292638" text-anchor="start">8,192 rows</text>
+<rect x="176" y="84" width="37.62" height="18" rx="0" fill="#627216" stroke="none"/>
+<text x="223.62" y="93" dy=".34em" font-size="16" fill="#627216" font-weight="bold" text-anchor="start">+3.96%</text>
+<text x="15" y="126" dy=".34em" font-size="16" fill="#292638" text-anchor="start">32,768 rows</text>
+<rect x="164.6" y="117" width="11.4" height="18" rx="0" fill="#ac400d" stroke="none"/>
+<text x="186" y="126" dy=".34em" font-size="16" fill="#ac400d" font-weight="bold" text-anchor="start">−1.20%</text>
+<path d="M15 154H545" stroke="#292638" stroke-width="1.4" fill="none"/>
+<text x="15" y="178" dy=".34em" font-size="18" fill="#292638" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif" text-anchor="start">Device work at 32,768 rows</text>
+<text x="545" y="178" dy=".34em" font-size="14" fill="#545163" text-anchor="end">Grouped − separate</text>
+<path d="M230 199V267" stroke="#545163" stroke-width="1.25" fill="none"/>
+<text x="15" y="214" dy=".34em" font-size="16" fill="#292638" text-anchor="start">Input staging</text>
+<rect x="202.795" y="206" width="27.2049" height="16" rx="0" fill="#627216" stroke="none"/>
+<text x="240" y="214" dy=".34em" font-size="16" fill="#627216" font-weight="bold" text-anchor="start">−1.43 ms</text>
+<text x="15" y="251" dy=".34em" font-size="16" fill="#292638" text-anchor="start">Native matmuls</text>
+<rect x="230" y="243" width="201.862" height="16" rx="0" fill="#ac400d" stroke="none"/>
+<text x="441.862" y="251" dy=".34em" font-size="16" fill="#ac400d" font-weight="bold" text-anchor="start">+10.62 ms</text>
 </g>
 </svg>

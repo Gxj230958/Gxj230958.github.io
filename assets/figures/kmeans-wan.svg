@@ -1,31 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 243" width="1120" height="486" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 304" width="1120" height="608" role="img" aria-labelledby="title desc">
 <title id="title">Wan2.1 query features</title>
-<desc id="desc">Ten iterations on each of 27 feature tensors under three seeds. One stripe has the lowest measured peak allocation.</desc>
-<rect width="560" height="243" fill="#fff"/>
+<desc id="desc">Ten iterations on 27 feature tensors under three seeds. Markers show means and whiskers span 81 timings.</desc>
+<rect width="560" height="304" fill="#fff"/>
 <g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="24" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Wan2.1 · ten iterations</text>
-<text x="545" y="24" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">27 tensors × 3 seeds</text>
-<text x="262" y="63" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Mean time (ms)</text>
-<text x="458" y="63" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Peak (MiB)</text>
-<text x="15" y="97" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">PyTorch FP16</text>
-<rect x="163" y="88" width="89.8287" height="18" rx="1" fill="#275dc1" stroke="none"/>
-<text x="344" y="97" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">65.33</text>
-<rect x="364" y="88" width="106.189" height="18" rx="1" fill="#275dc1" stroke="none"/>
-<text x="545" y="97" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">164.11</text>
-<text x="15" y="137" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="start">PyTorch FP32</text>
-<rect x="163" y="128" width="108.763" height="18" rx="1" fill="#7045b6" stroke="none"/>
-<text x="344" y="137" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">79.10</text>
-<rect x="364" y="128" width="106.189" height="18" rx="1" fill="#7045b6" stroke="none"/>
-<text x="545" y="137" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">164.11</text>
-<text x="15" y="177" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">One stripe</text>
-<rect x="163" y="168" width="49.61" height="18" rx="1" fill="#007b6b" stroke="none"/>
-<text x="344" y="177" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">36.08</text>
-<rect x="364" y="168" width="26.4971" height="18" rx="1" fill="#007b6b" stroke="none"/>
-<text x="545" y="177" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">40.95</text>
-<text x="15" y="217" dy=".34em" font-size="15" fill="#bc5712" font-weight="bold" text-anchor="start">Eight stripes</text>
-<rect x="163" y="208" width="49.7888" height="18" rx="1" fill="#bc5712" stroke="none"/>
-<text x="344" y="217" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">36.21</text>
-<rect x="364" y="208" width="35.0447" height="18" rx="1" fill="#bc5712" stroke="none"/>
-<text x="545" y="217" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">54.16</text>
+<text x="15" y="24" dy=".34em" font-size="17" fill="#23322c" font-weight="bold" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start">Wan2.1 · ten iterations</text>
+<text x="545" y="24" dy=".34em" font-size="14" fill="#465b50" text-anchor="end">27 tensors × 3 seeds</text>
+<text x="259" y="58" dy=".34em" font-size="15" fill="#23322c" font-weight="bold" text-anchor="middle">Mean and range (ms)</text>
+<text x="462" y="58" dy=".34em" font-size="15" fill="#23322c" font-weight="bold" text-anchor="middle">Peak (MiB)</text>
+<rect x="8" y="182" width="544" height="48" rx="8" fill="#e8f5e6" stroke="none"/>
+<path d="M152 78V270" stroke="#d2ddd5" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+<text x="152" y="285" dy=".34em" font-size="13" fill="#465b50" text-anchor="middle">30</text>
+<path d="M191 78V270" stroke="#d2ddd5" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+<text x="191" y="285" dy=".34em" font-size="13" fill="#465b50" text-anchor="middle">50</text>
+<path d="M230 78V270" stroke="#d2ddd5" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+<text x="230" y="285" dy=".34em" font-size="13" fill="#465b50" text-anchor="middle">70</text>
+<path d="M269 78V270" stroke="#d2ddd5" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+<text x="269" y="285" dy=".34em" font-size="13" fill="#465b50" text-anchor="middle">90</text>
+<text x="15" y="96" dy=".34em" font-size="15" fill="#4f57ca" font-weight="bold" text-anchor="start">PyTorch FP16</text>
+<path d="M219.451 86v20m0 -10H225.554m0 -10v20" stroke="#23322c" stroke-width="1.3" fill="none"/>
+<circle cx="220.893" cy="96" r="4.5" stroke="#4f57ca" stroke-width="2" fill="#4f57ca"/>
+<text x="369" y="87" dy=".34em" font-size="15" fill="#23322c" font-weight="bold" text-anchor="end">65.33</text>
+<text x="369" y="107" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">64.59–67.72</text>
+<rect x="387" y="89" width="95" height="14" rx="3" fill="#4f57ca" stroke="none"/>
+<text x="545" y="96" dy=".34em" font-size="14" fill="#23322c" font-weight="bold" text-anchor="end">164.11</text>
+<text x="15" y="151" dy=".34em" font-size="15" fill="#c52753" font-weight="bold" text-anchor="start">PyTorch FP32</text>
+<path d="M246.322 141v20m0 -10H255.798m0 -10v20" stroke="#23322c" stroke-width="1.3" fill="none"/>
+<path d="M247.745 145.6 252.695 155.05 242.795 155.05Z" stroke="#c52753" stroke-width="1.8" fill="#c52753"/>
+<text x="369" y="142" dy=".34em" font-size="15" fill="#23322c" font-weight="bold" text-anchor="end">79.10</text>
+<text x="369" y="162" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">78.37–83.23</text>
+<rect x="387" y="144" width="95" height="14" rx="3" fill="#c52753" stroke="none"/>
+<text x="545" y="151" dy=".34em" font-size="14" fill="#23322c" font-weight="bold" text-anchor="end">164.11</text>
+<text x="15" y="206" dy=".34em" font-size="15" fill="#00764b" font-weight="bold" text-anchor="start">One stripe</text>
+<path d="M163.427 196v20m0 -10H166.879m0 -10v20" stroke="#23322c" stroke-width="1.3" fill="none"/>
+<path d="M159.356 201.5 168.356 201.5 168.356 210.5 159.356 210.5Z" stroke="#00764b" stroke-width="1.8" fill="#00764b"/>
+<text x="369" y="197" dy=".34em" font-size="15" fill="#23322c" font-weight="bold" text-anchor="end">36.08</text>
+<text x="369" y="217" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">35.86–37.63</text>
+<rect x="387" y="199" width="23.7051" height="14" rx="3" fill="#00764b" stroke="none"/>
+<text x="545" y="206" dy=".34em" font-size="14" fill="#23322c" font-weight="bold" text-anchor="end">40.95</text>
+<text x="15" y="261" dy=".34em" font-size="15" fill="#96590a" font-weight="bold" text-anchor="start">Eight stripes</text>
+<path d="M163.466 251v20m0 -10H170.564m0 -10v20" stroke="#23322c" stroke-width="1.3" fill="none"/>
+<path d="M164.109 255.6 169.51 261 164.109 266.4 158.709 261Z" stroke="#96590a" stroke-width="1.8" fill="#96590a"/>
+<text x="369" y="252" dy=".34em" font-size="15" fill="#23322c" font-weight="bold" text-anchor="end">36.21</text>
+<text x="369" y="272" dy=".34em" font-size="13" fill="#465b50" text-anchor="end">35.88–39.52</text>
+<rect x="387" y="254" width="31.3521" height="14" rx="3" fill="#96590a" stroke="none"/>
+<text x="545" y="261" dy=".34em" font-size="14" fill="#23322c" font-weight="bold" text-anchor="end">54.16</text>
 </g>
 </svg>

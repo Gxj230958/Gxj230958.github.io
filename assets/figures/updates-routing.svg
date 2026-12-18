@@ -3,51 +3,55 @@
 <desc id="desc">Of 100 MiB, rank 1 owns 5 MiB each from Q and K and 15 MiB from V. The transfer plan places these nonadjacent slices into one live parameter.</desc>
 <rect width="560" height="284" fill="#fff"/>
 <g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="23" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Fused projection · TP4</text>
-<text x="545" y="23" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">100 MiB checkpoint</text>
-<text x="72" y="57" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="middle">Q · 20 MiB</text>
-<rect x="20" y="75" width="24.5" height="34" rx="0" fill="#deebff" stroke="none"/>
-<text x="33" y="92" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="middle">0</text>
-<rect x="46" y="75" width="24.5" height="34" rx="0" fill="#275dc1" stroke="none"/>
-<text x="59" y="92" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">1</text>
-<rect x="72" y="75" width="24.5" height="34" rx="0" fill="#deebff" stroke="none"/>
-<text x="85" y="92" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="middle">2</text>
-<rect x="98" y="75" width="24.5" height="34" rx="0" fill="#deebff" stroke="none"/>
-<text x="111" y="92" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="middle">3</text>
-<path d="M46.0 110C46.0 154 215 128 215 178h26.0C241.0 128 72.0 154 72.0 110Z" stroke="#275dc1" stroke-width="1.45" fill="#deebff"/>
-<rect x="215" y="179" width="25" height="33" rx="0" fill="#275dc1" stroke="none"/>
-<text x="228" y="195" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">5</text>
-<text x="176" y="57" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">K · 20 MiB</text>
-<rect x="124" y="75" width="24.5" height="34" rx="0" fill="#ffead3" stroke="none"/>
-<text x="137" y="92" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">0</text>
-<rect x="150" y="75" width="24.5" height="34" rx="0" fill="#bc5712" stroke="none"/>
-<text x="163" y="92" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">1</text>
-<rect x="176" y="75" width="24.5" height="34" rx="0" fill="#ffead3" stroke="none"/>
-<text x="189" y="92" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">2</text>
-<rect x="202" y="75" width="24.5" height="34" rx="0" fill="#ffead3" stroke="none"/>
-<text x="215" y="92" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">3</text>
-<path d="M150.0 110C150.0 154 241.0 128 241.0 178h26.0C267.0 128 176.0 154 176.0 110Z" stroke="#bc5712" stroke-width="1.45" fill="#ffead3"/>
-<rect x="241" y="179" width="25" height="33" rx="0" fill="#bc5712" stroke="none"/>
-<text x="254" y="195" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">5</text>
-<text x="384" y="57" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="middle">V · 60 MiB</text>
-<rect x="228" y="75" width="76.5" height="34" rx="0" fill="#d6f4ea" stroke="none"/>
-<text x="267" y="92" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="middle">0</text>
-<rect x="306" y="75" width="76.5" height="34" rx="0" fill="#007b6b" stroke="none"/>
-<text x="345" y="92" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">1</text>
-<rect x="384" y="75" width="76.5" height="34" rx="0" fill="#d6f4ea" stroke="none"/>
-<text x="423" y="92" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="middle">2</text>
-<rect x="462" y="75" width="76.5" height="34" rx="0" fill="#d6f4ea" stroke="none"/>
-<text x="501" y="92" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="middle">3</text>
-<path d="M306.0 110C306.0 154 267.0 128 267.0 178h78.0C345.0 128 384.0 154 384.0 110Z" stroke="#007b6b" stroke-width="1.45" fill="#d6f4ea"/>
-<rect x="267" y="179" width="77" height="33" rx="0" fill="#007b6b" stroke="none"/>
-<text x="306" y="195" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">15</text>
-<text x="200" y="196" dy=".34em" font-size="16" fill="#142e49" font-weight="bold" text-anchor="end">Rank 1</text>
-<text x="360" y="196" dy=".34em" font-size="16" fill="#142e49" font-weight="bold" text-anchor="start">25 MiB</text>
-<path d="M15 231H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="15" y="257" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="start">Full model · per rank</text>
-<text x="362" y="257" dy=".34em" font-size="17" fill="#275dc1" font-weight="bold" text-anchor="end">50.96 GiB</text>
-<path d="M377 257H408" stroke="#142e49" stroke-width="2.1" fill="none"/>
-<path d="M413 257l-9 -5v10Z" stroke="none" stroke-width="0" fill="#142e49"/>
-<text x="545" y="257" dy=".34em" font-size="17" fill="#007b6b" font-weight="bold" text-anchor="end">12.83 GiB</text>
+<rect x="0" y="0" width="560" height="231" rx="0" fill="#202335" stroke="none"/>
+<text x="20" y="24" dy=".34em" font-size="18" fill="white" font-weight="bold" text-anchor="start">Fused projection · TP4</text>
+<text x="540" y="24" dy=".34em" font-size="15" fill="#dfe2f3" text-anchor="end">100 MiB checkpoint</text>
+<text x="72" y="57" dy=".34em" font-size="14" fill="#51c8e6" font-weight="bold" text-anchor="middle">Q · 20 MiB</text>
+<rect x="20" y="75" width="24.5" height="34" rx="1" fill="#244556" stroke="#51c8e6"/>
+<text x="33" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">0</text>
+<rect x="46" y="75" width="24.5" height="34" rx="1" fill="#51c8e6" stroke="#51c8e6"/>
+<text x="59" y="92" dy=".34em" font-size="14" fill="#202335" font-weight="bold" text-anchor="middle">1</text>
+<rect x="72" y="75" width="24.5" height="34" rx="1" fill="#244556" stroke="#51c8e6"/>
+<text x="85" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">2</text>
+<rect x="98" y="75" width="24.5" height="34" rx="1" fill="#244556" stroke="#51c8e6"/>
+<text x="111" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">3</text>
+<path d="M46.0 110C46.0 154 215 128 215 178h24.5C239.5 128 70.5 154 70.5 110Z" stroke="#51c8e6" stroke-width="0" fill="#51c8e6"/>
+<path d="M222.0 165l5 5 5 -5" stroke="#202335" stroke-width="1.7" fill="none"/>
+<rect x="215" y="179" width="25" height="33" rx="0" fill="#51c8e6" stroke="none"/>
+<text x="228" y="195" dy=".34em" font-size="14" fill="#202335" font-weight="bold" text-anchor="middle">5</text>
+<text x="176" y="57" dy=".34em" font-size="14" fill="#f8b858" font-weight="bold" text-anchor="middle">K · 20 MiB</text>
+<rect x="124" y="75" width="24.5" height="34" rx="1" fill="#514234" stroke="#f8b858"/>
+<text x="137" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">0</text>
+<rect x="150" y="75" width="24.5" height="34" rx="1" fill="#f8b858" stroke="#f8b858"/>
+<text x="163" y="92" dy=".34em" font-size="14" fill="#202335" font-weight="bold" text-anchor="middle">1</text>
+<rect x="176" y="75" width="24.5" height="34" rx="1" fill="#514234" stroke="#f8b858"/>
+<text x="189" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">2</text>
+<rect x="202" y="75" width="24.5" height="34" rx="1" fill="#514234" stroke="#f8b858"/>
+<text x="215" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">3</text>
+<path d="M150.0 110C150.0 154 241.0 128 241.0 178h24.5C265.5 128 174.5 154 174.5 110Z" stroke="#f8b858" stroke-width="0" fill="#f8b858"/>
+<path d="M248.0 165l5 5 5 -5" stroke="#202335" stroke-width="1.7" fill="none"/>
+<rect x="241" y="179" width="25" height="33" rx="0" fill="#f8b858" stroke="none"/>
+<text x="254" y="195" dy=".34em" font-size="14" fill="#202335" font-weight="bold" text-anchor="middle">5</text>
+<text x="384" y="57" dy=".34em" font-size="14" fill="#ec6498" font-weight="bold" text-anchor="middle">V · 60 MiB</text>
+<rect x="228" y="75" width="76.5" height="34" rx="1" fill="#553045" stroke="#ec6498"/>
+<text x="267" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">0</text>
+<rect x="306" y="75" width="76.5" height="34" rx="1" fill="#ec6498" stroke="#ec6498"/>
+<text x="345" y="92" dy=".34em" font-size="14" fill="#202335" font-weight="bold" text-anchor="middle">1</text>
+<rect x="384" y="75" width="76.5" height="34" rx="1" fill="#553045" stroke="#ec6498"/>
+<text x="423" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">2</text>
+<rect x="462" y="75" width="76.5" height="34" rx="1" fill="#553045" stroke="#ec6498"/>
+<text x="501" y="92" dy=".34em" font-size="14" fill="#f8f9ff" font-weight="bold" text-anchor="middle">3</text>
+<path d="M306.0 110C306.0 154 267.0 128 267.0 178h76.5C343.5 128 382.5 154 382.5 110Z" stroke="#ec6498" stroke-width="0" fill="#ec6498"/>
+<path d="M300.0 165l5 5 5 -5" stroke="#202335" stroke-width="1.7" fill="none"/>
+<rect x="267" y="179" width="77" height="33" rx="0" fill="#ec6498" stroke="none"/>
+<text x="306" y="195" dy=".34em" font-size="14" fill="#202335" font-weight="bold" text-anchor="middle">15</text>
+<text x="200" y="196" dy=".34em" font-size="16" fill="white" font-weight="bold" text-anchor="end">Rank 1</text>
+<text x="360" y="196" dy=".34em" font-size="16" fill="white" font-weight="bold" text-anchor="start">25 MiB</text>
+<path d="M15 231H545" stroke="#dbdeeb" stroke-width="1" fill="none"/>
+<text x="15" y="257" dy=".34em" font-size="14" fill="#53566c" font-weight="bold" text-anchor="start">Full model · per rank</text>
+<text x="362" y="257" dy=".34em" font-size="17" fill="#006b86" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="end">50.96 GiB</text>
+<path d="M377 257H408" stroke="#202335" stroke-width="2.1" fill="none"/>
+<path d="M413 257l-9 -5v10Z" stroke="none" stroke-width="0" fill="#202335"/>
+<text x="545" y="257" dy=".34em" font-size="17" fill="#b21d59" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="end">12.83 GiB</text>
 </g>
 </svg>

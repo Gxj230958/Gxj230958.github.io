@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 228" width="1120" height="456" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 195" width="1120" height="390" role="img" aria-labelledby="title desc">
 <title id="title">Cache capacity during a policy switch</title>
 <desc id="desc">An in-place load lowers transient memory. The largest passing workload holds 14,677 more tokens.</desc>
-<rect width="560" height="228" fill="#fff"/>
+<rect width="560" height="195" fill="#fff"/>
 <g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Extra memory for the update</text>
-<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">TP1 · MiB</text>
-<text x="15" y="58" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Native load</text>
-<rect x="141" y="49" width="303" height="18" rx="1" fill="#275dc1" stroke="none"/>
-<text x="455" y="58" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">2,435</text>
-<text x="15" y="173" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Native load</text>
-<rect x="141" y="164" width="222.075" height="18" rx="1" fill="#275dc1" stroke="none"/>
-<text x="374.075" y="173" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">40,277</text>
-<text x="15" y="90" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Streaming</text>
-<rect x="141" y="81" width="8.38694" height="18" rx="1" fill="#007b6b" stroke="none"/>
-<text x="160.387" y="90" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">67.4</text>
-<text x="15" y="205" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Streaming</text>
-<rect x="141" y="196" width="303" height="18" rx="1" fill="#007b6b" stroke="none"/>
-<text x="455" y="205" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">54,954</text>
-<path d="M15 115H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="15" y="139" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Largest passing cache</text>
-<text x="545" y="139" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Aggregate tokens</text>
+<text x="15" y="23" dy=".34em" font-size="17" fill="#202335" font-weight="bold" font-family="Arial, Liberation Sans, sans-serif" text-anchor="start">TP1 · memory during a switch</text>
+<text x="545" y="23" dy=".34em" font-size="14" fill="#53566c" text-anchor="end">Largest passing workload</text>
+<rect x="0" y="47" width="560" height="34" rx="0" fill="#202335" stroke="none"/>
+<text x="110" y="64" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Extra memory (MiB)</text>
+<text x="280" y="64" dy=".34em" font-size="14" fill="#f8b858" font-weight="bold" text-anchor="middle">Loader</text>
+<text x="450" y="64" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Cache tokens</text>
+<path d="M216 90V182M344 90V182" stroke="#53566c" stroke-width="1.2" fill="none"/>
+<rect x="77" y="102" width="139" height="20" rx="0" fill="#006b86" stroke="none"/>
+<text x="68" y="112" dy=".34em" font-size="15" fill="#006b86" font-weight="bold" text-anchor="end">2,435</text>
+<text x="280" y="112" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">Native</text>
+<rect x="344" y="102" width="95.2799" height="20" rx="0" fill="#006b86" stroke="none"/>
+<text x="448.28" y="112" dy=".34em" font-size="15" fill="#006b86" font-weight="bold" text-anchor="start">40,277</text>
+<rect x="212.153" y="148" width="3.84747" height="20" rx="0" fill="#b21d59" stroke="none"/>
+<text x="203.153" y="158" dy=".34em" font-size="15" fill="#b21d59" font-weight="bold" text-anchor="end">67.4</text>
+<text x="280" y="158" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">Streaming</text>
+<rect x="344" y="148" width="130" height="20" rx="0" fill="#b21d59" stroke="none"/>
+<text x="483" y="158" dy=".34em" font-size="15" fill="#b21d59" font-weight="bold" text-anchor="start">54,954</text>
 </g>
 </svg>

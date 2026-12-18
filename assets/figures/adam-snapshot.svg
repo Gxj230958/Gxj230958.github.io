@@ -1,45 +1,100 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 307" width="1120" height="614" role="img" aria-labelledby="title desc">
 <title id="title">A private snapshot per CPU Adam call</title>
 <desc id="desc">Two calls share a step counter. They take turns copying their own arguments under the lock, then overlap on disjoint parameter buckets.</desc>
-<rect width="560" height="307" fill="#fff"/>
-<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">One optimizer ID, two independent buckets</text>
-<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end"></text>
-<text x="87" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="middle">Shared state</text>
-<text x="275" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="middle">Private snapshot</text>
-<text x="474" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="middle">Native update</text>
-<rect x="15" y="91" width="140" height="54" rx="4" fill="#efe6ff" stroke="#7045b6"/>
-<text x="85" y="118" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="middle">Step counter</text>
-<path d="M155 118H173V89" stroke="#7045b6" stroke-width="2" fill="none"/>
-<path d="M173 89H186" stroke="#7045b6" stroke-width="2.1" fill="none"/>
-<path d="M191 89l-9 -5v10Z" stroke="none" stroke-width="0" fill="#7045b6"/>
-<rect x="195" y="70" width="165" height="38" rx="4" fill="#deebff" stroke="#275dc1"/>
-<text x="277.5" y="89" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="middle">scale = 1</text>
-<path d="M369 89H397" stroke="#275dc1" stroke-width="2.1" fill="none"/>
-<path d="M402 89l-9 -5v10Z" stroke="none" stroke-width="0" fill="#275dc1"/>
-<rect x="411" y="70" width="132" height="38" rx="4" fill="#deebff" stroke="#275dc1"/>
-<text x="477" y="89" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="middle">Bucket A</text>
-<path d="M155 118H173V149" stroke="#7045b6" stroke-width="2" fill="none"/>
-<path d="M173 149H186" stroke="#7045b6" stroke-width="2.1" fill="none"/>
-<path d="M191 149l-9 -5v10Z" stroke="none" stroke-width="0" fill="#7045b6"/>
-<rect x="195" y="130" width="165" height="38" rx="4" fill="#d6f4ea" stroke="#007b6b"/>
-<text x="277.5" y="149" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="middle">scale + BF16 dst</text>
-<path d="M369 149H397" stroke="#007b6b" stroke-width="2.1" fill="none"/>
-<path d="M402 149l-9 -5v10Z" stroke="none" stroke-width="0" fill="#007b6b"/>
-<rect x="411" y="130" width="132" height="38" rx="4" fill="#d6f4ea" stroke="#007b6b"/>
-<text x="477" y="149" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="middle">Bucket B</text>
-<path d="M15 189H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="15" y="211" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Overlapping CPU work</text>
-<text x="545" y="211" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Schematic time →</text>
-<text x="15" y="246" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Worker A</text>
-<rect x="138" y="234" width="99" height="25" rx="2" fill="#ffead3" stroke="none"/>
-<text x="187" y="246" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">GIL held</text>
-<rect x="241" y="234" width="199" height="25" rx="2" fill="#275dc1" stroke="none"/>
-<text x="340" y="246" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Adam update</text>
-<text x="15" y="280" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Worker B</text>
-<rect x="242" y="268" width="99" height="25" rx="2" fill="#ffead3" stroke="none"/>
-<text x="291" y="280" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">GIL held</text>
-<rect x="345" y="268" width="199" height="25" rx="2" fill="#007b6b" stroke="none"/>
-<text x="444" y="280" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Adam update</text>
+<rect width="560" height="307" fill="#faf9f4"/>
+<g font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="17" fill="#282824" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">One optimizer ID, two independent buckets</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#52534b" text-anchor="end"></text>
+<path d="M15 40H545" stroke="#282824" stroke-width="1.2" fill="none"/>
+<text x="87" y="58" dy=".34em" font-size="14" fill="#52534b" font-weight="bold" text-anchor="middle">Shared state</text>
+<text x="275" y="58" dy=".34em" font-size="14" fill="#52534b" font-weight="bold" text-anchor="middle">Private snapshot</text>
+<text x="474" y="58" dy=".34em" font-size="14" fill="#52534b" font-weight="bold" text-anchor="middle">Native update</text>
+<rect x="15" y="91" width="140" height="54" rx="0" fill="#ece7ee" stroke="#655171"/>
+<rect x="16" y="92" width="4" height="52" rx="0" fill="#655171" stroke="none"/>
+<text x="85" y="118" dy=".34em" font-size="15" fill="#655171" font-weight="bold" text-anchor="middle">Step counter</text>
+<path d="M155 118H173V89" stroke="#655171" stroke-width="2" fill="none"/>
+<path d="M173 89H186" stroke="#655171" stroke-width="2.1" fill="none"/>
+<path d="M191 89l-9 -5v10Z" stroke="none" stroke-width="0" fill="#655171"/>
+<rect x="195" y="70" width="165" height="38" rx="0" fill="#e1ecf4" stroke="#345d81"/>
+<rect x="196" y="71" width="4" height="36" rx="0" fill="#345d81" stroke="none"/>
+<text x="277.5" y="89" dy=".34em" font-size="15" fill="#345d81" font-weight="bold" text-anchor="middle">scale = 1</text>
+<path d="M369 89H397" stroke="#345d81" stroke-width="2.1" fill="none"/>
+<path d="M402 89l-9 -5v10Z" stroke="none" stroke-width="0" fill="#345d81"/>
+<rect x="411" y="70" width="132" height="38" rx="0" fill="#e1ecf4" stroke="#345d81"/>
+<rect x="412" y="71" width="4" height="36" rx="0" fill="#345d81" stroke="none"/>
+<text x="477" y="89" dy=".34em" font-size="15" fill="#345d81" font-weight="bold" text-anchor="middle">Bucket A</text>
+<path d="M155 118H173V149" stroke="#655171" stroke-width="2" fill="none"/>
+<path d="M173 149H186" stroke="#655171" stroke-width="2.1" fill="none"/>
+<path d="M191 149l-9 -5v10Z" stroke="none" stroke-width="0" fill="#655171"/>
+<rect x="195" y="130" width="165" height="38" rx="0" fill="#f9e4dc" stroke="#a13427"/>
+<rect x="196" y="131" width="4" height="36" rx="0" fill="#a13427" stroke="none"/>
+<text x="277.5" y="149" dy=".34em" font-size="15" fill="#a13427" font-weight="bold" text-anchor="middle">scale + BF16 dst</text>
+<path d="M369 149H397" stroke="#a13427" stroke-width="2.1" fill="none"/>
+<path d="M402 149l-9 -5v10Z" stroke="none" stroke-width="0" fill="#a13427"/>
+<rect x="411" y="130" width="132" height="38" rx="0" fill="#f9e4dc" stroke="#a13427"/>
+<rect x="412" y="131" width="4" height="36" rx="0" fill="#a13427" stroke="none"/>
+<text x="477" y="149" dy=".34em" font-size="15" fill="#a13427" font-weight="bold" text-anchor="middle">Bucket B</text>
+<path d="M15 185H545M15 188H545" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<text x="15" y="211" dy=".34em" font-size="17" fill="#282824" font-weight="bold" font-family="ui-monospace, Menlo, Consolas, Liberation Mono, monospace" text-anchor="start">Overlapping CPU work</text>
+<text x="545" y="211" dy=".34em" font-size="14" fill="#52534b" text-anchor="end">Schematic time →</text>
+<path d="M138 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M138 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M163 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M163 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M188 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M188 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M213 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M213 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M238 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M238 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M263 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M263 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M288 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M288 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M313 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M313 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M338 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M338 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M363 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M363 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M388 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M388 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M413 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M413 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M438 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M438 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M463 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M463 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M488 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M488 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M513 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M513 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M538 227v70" stroke="#d7d6cc" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+<path d="M538 227v4" stroke="#52534b" stroke-width="1.1" fill="none"/>
+<path d="M138 227H538" stroke="#d7d6cc" stroke-width="1.1" fill="none"/>
+<text x="15" y="246" dy=".34em" font-size="14" fill="#282824" font-weight="bold" text-anchor="start">Worker A</text>
+<rect x="138" y="234" width="99" height="25" rx="0" fill="#ffcb42" stroke="#533e10"/>
+<text x="187" y="246" dy=".34em" font-size="14" fill="#533e10" font-weight="bold" text-anchor="middle">GIL held</text>
+<rect x="241" y="234" width="199" height="25" rx="0" fill="#345d81" stroke="none"/>
+<path d="M266 234v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M291 234v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M316 234v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M341 234v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M366 234v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M391 234v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M416 234v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<text x="340" y="247" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Adam update</text>
+<text x="15" y="280" dy=".34em" font-size="14" fill="#282824" font-weight="bold" text-anchor="start">Worker B</text>
+<rect x="238" y="268" width="99" height="25" rx="0" fill="#ffcb42" stroke="#533e10"/>
+<text x="287" y="280" dy=".34em" font-size="14" fill="#533e10" font-weight="bold" text-anchor="middle">GIL held</text>
+<rect x="341" y="268" width="199" height="25" rx="0" fill="#a13427" stroke="none"/>
+<path d="M366 268v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M391 268v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M416 268v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M441 268v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M466 268v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M491 268v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<path d="M516 268v4" stroke="#fff" stroke-width="1.2" fill="none"/>
+<text x="440" y="281" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Adam update</text>
 </g>
 </svg>

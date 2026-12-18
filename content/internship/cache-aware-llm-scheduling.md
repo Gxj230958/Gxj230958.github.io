@@ -22,13 +22,13 @@ Qwen3.8-27B interleaves attention with Gated DeltaNet layers. A checkpoint holds
 
 The router uses measured transfer and compute costs together with outstanding work at each replica to choose among local reuse, import and recomputation. At 512 tokens, the checkpoint occupied **178.8 MiB** across both ranks, and transferring it saved **19 ms** over recomputation. At 6,144 tokens, transferring **530.8 MiB** saved **1.52 s**. At three tested prefix lengths, all **248,320** first-step logits matched direct execution bit for bit with the same batch size and prefill split.
 
-{{< study-figure "cache-transfer" "Transfer versus recomputation takes 209 vs. 228 ms at 512 tokens and 324 vs. 1,844 ms at 6,144 tokens." >}}**The gap widens with prefix length.** Timing starts with an existing source checkpoint and includes export, import and generation of the first token. Each pair of dots shows medians from three trials on four NPUs.{{< /study-figure >}}
+{{< study-figure "cache-transfer" "Transfer versus recomputation takes 209 vs. 228 ms at 512 tokens and 324 vs. 1,844 ms at 6,144 tokens." >}}**The gap widens with prefix length.** Timing starts with an existing source checkpoint and includes export, import and generation of the first token. Markers show medians from three trials on four NPUs. Whiskers span the observed range.{{< /study-figure >}}
 
 ## First-token latency and throughput {#end-to-end-serving-performance}
 
 Each Mooncake trace family contributed one validation window with eight warm-up requests and 32 measured requests. Each window was replayed twice, with the policy order reversed on the second run. All policies used the same BF16 weights, eight TP2 replicas and equal checkpoint memory reservations. Relative to native first-come, first-served scheduling with prefix-affinity routing, dynamic placement and routing reduced P95 time to first token from **10.34 to 7.49 s** on Conversation and from **6.75 to 6.23 s** on Tool & Agent.
 
-{{< study-figure "cache-serving" "P95 first-token latency fell 27.5% and 7.8% in the two windows. Including setup, throughput fell by 3.7% in both." >}}**Faster first tokens came at a throughput cost.** Left of zero means a decrease. Teal marks improvements and orange marks regressions. Setup includes checkpoint preparation.{{< /study-figure >}}
+{{< study-figure "cache-serving" "P95 first-token latency fell 27.5% and 7.8% in the two windows. Including setup, throughput fell by 3.7% in both." >}}**Faster first tokens came at a throughput cost.** Left of zero means a decrease. Filled circles mark improvements and open diamonds mark regressions. Setup includes checkpoint preparation.{{< /study-figure >}}
 
 Dynamic placement and routing avoided **16,384** query tokens of model work on Conversation and **19,456** on Tool & Agent. Once checkpoint preparation was included, output throughput fell **3.7%** on both windows. Long responses could still determine when a burst finished. In one 72.0-second Conversation baseline replay, a single replica spent the final 33.8 seconds finishing a 2,000-token reply.
 

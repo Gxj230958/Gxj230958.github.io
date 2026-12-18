@@ -1,73 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 454" width="1120" height="908" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 333" width="1120" height="666" role="img" aria-labelledby="title desc">
 <title id="title">Matched policy update pauses</title>
-<desc id="desc">Every session pair favors rank-local transfer on the same cards. Both groups use the same time scale.</desc>
-<rect width="560" height="454" fill="#fff"/>
+<desc id="desc">Every session pair favors rank-local transfer on the same cards. Both panels share a time scale.</desc>
+<rect width="560" height="333" fill="#fff"/>
 <g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="21" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Pause per weight update</text>
-<text x="545" y="21" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Qwen3.8-27B</text>
-<circle cx="21" cy="55" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="35" y="55" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Rank-local segments</text>
-<circle cx="288" cy="55" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="302" y="55" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Bounded broadcast</text>
-<rect x="15" y="79" width="530" height="28" rx="2" fill="#eff4fa" stroke="none"/>
-<text x="22" y="93" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">TP2</text>
-<text x="537" y="93" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="end">22.6% shorter</text>
-<path d="M104 114v123" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<path d="M266.5 114v123" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<path d="M429 114v123" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<text x="15" y="128" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair A</text>
-<path d="M287.497 128H394.828" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="287.497" cy="128" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="394.828" cy="128" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="275.497" y="128" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.747</text>
-<text x="406.828" y="128" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.242</text>
-<text x="15" y="160" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair B</text>
-<path d="M284.603 160H395.203" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="284.603" cy="160" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="395.203" cy="160" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="272.603" y="160" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.734</text>
-<text x="407.203" y="160" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.244</text>
-<text x="15" y="192" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair C</text>
-<path d="M285.532 192H394.965" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="285.532" cy="192" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="394.965" cy="192" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="273.532" y="192" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.738</text>
-<text x="406.965" y="192" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.243</text>
-<text x="15" y="224" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair D</text>
-<path d="M284.696 224H397.885" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="284.696" cy="224" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="397.885" cy="224" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="272.696" y="224" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.734</text>
-<text x="409.885" y="224" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.256</text>
-<text x="104" y="256" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">0.9 s</text>
-<text x="266.5" y="256" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1.65 s</text>
-<text x="429" y="256" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">2.4 s</text>
-<rect x="15" y="287" width="530" height="28" rx="2" fill="#eff4fa" stroke="none"/>
-<text x="22" y="301" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">TP4</text>
-<text x="537" y="301" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="end">34.7% shorter</text>
-<path d="M104 322v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<path d="M266.5 322v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<path d="M429 322v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
-<text x="15" y="336" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair A</text>
-<path d="M127.322 336H241.411" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="127.322" cy="336" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="241.411" cy="336" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="115.322" y="336" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.008</text>
-<text x="253.411" y="336" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">1.534</text>
-<text x="15" y="368" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair B</text>
-<path d="M128.28 368H244.57" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="128.28" cy="368" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="244.57" cy="368" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="116.28" y="368" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.012</text>
-<text x="256.57" y="368" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">1.549</text>
-<text x="15" y="400" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair C</text>
-<path d="M126.536 400H245.074" stroke="#cfdeeb" stroke-width="4" fill="none"/>
-<circle cx="126.536" cy="400" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<circle cx="245.074" cy="400" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
-<text x="114.536" y="400" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.004</text>
-<text x="257.074" y="400" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">1.551</text>
-<text x="104" y="432" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">0.9 s</text>
-<text x="266.5" y="432" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1.65 s</text>
-<text x="429" y="432" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">2.4 s</text>
+<rect x="0" y="0" width="560" height="47" rx="0" fill="#202335" stroke="none"/>
+<circle cx="26" cy="24" r="5" stroke="#51c8e6" stroke-width="2" fill="#202335"/>
+<text x="41" y="24" dy=".34em" font-size="15" fill="#fff" font-weight="bold" text-anchor="start">Bounded broadcast</text>
+<path d="M303 18 309 24 303 30 297 24Z" stroke="#ff82b2" stroke-width="1.8" fill="#ff82b2"/>
+<text x="318" y="24" dy=".34em" font-size="15" fill="#fff" font-weight="bold" text-anchor="start">Rank-local segments</text>
+<text x="15" y="73" dy=".34em" font-size="14" fill="#53566c" font-weight="bold" text-anchor="start">Time (s)</text>
+<text x="15" y="311" dy=".34em" font-size="14" fill="#53566c" font-weight="bold" text-anchor="start">Pair</text>
+<text x="47" y="105" dy=".34em" font-size="14" fill="#53566c" text-anchor="end">2.4</text>
+<path d="M56 105H318M341 105H545" stroke="#dbdeeb" stroke-width="1" fill="none"/>
+<text x="47" y="141" dy=".34em" font-size="14" fill="#53566c" text-anchor="end">2.1</text>
+<path d="M56 141H318M341 141H545" stroke="#dbdeeb" stroke-width="1" fill="none"/>
+<text x="47" y="177" dy=".34em" font-size="14" fill="#53566c" text-anchor="end">1.8</text>
+<path d="M56 177H318M341 177H545" stroke="#dbdeeb" stroke-width="1" fill="none"/>
+<text x="47" y="213" dy=".34em" font-size="14" fill="#53566c" text-anchor="end">1.5</text>
+<path d="M56 213H318M341 213H545" stroke="#dbdeeb" stroke-width="1" fill="none"/>
+<text x="47" y="249" dy=".34em" font-size="14" fill="#53566c" text-anchor="end">1.2</text>
+<path d="M56 249H318M341 249H545" stroke="#dbdeeb" stroke-width="1" fill="none"/>
+<text x="47" y="285" dy=".34em" font-size="14" fill="#53566c" text-anchor="end">0.9</text>
+<path d="M56 285H318M341 285H545" stroke="#dbdeeb" stroke-width="1" fill="none"/>
+<path d="M330 60V323" stroke="#dbdeeb" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+<text x="187" y="73" dy=".34em" font-size="16" fill="#202335" font-weight="bold" text-anchor="middle">TP2 · 22.6% shorter</text>
+<path d="M88.75 123.926V183.371" stroke="#777f97" stroke-width="2.4" fill="none"/>
+<circle cx="88.75" cy="123.926" r="5" stroke="#006b86" stroke-width="2" fill="white"/>
+<path d="M88.75 177.371 94.75 183.371 88.75 189.371 82.75 183.371Z" stroke="#b21d59" stroke-width="1.8" fill="#b21d59"/>
+<rect x="65.75" y="98.9259" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<rect x="65.75" y="193.371" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<text x="88.75" y="106.926" dy=".34em" font-size="14" fill="#006b86" font-weight="bold" text-anchor="middle">2.242</text>
+<text x="88.75" y="201.371" dy=".34em" font-size="14" fill="#b21d59" font-weight="bold" text-anchor="middle">1.747</text>
+<text x="88.75" y="311" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">A</text>
+<path d="M154.25 123.718V184.974" stroke="#777f97" stroke-width="2.4" fill="none"/>
+<circle cx="154.25" cy="123.718" r="5" stroke="#006b86" stroke-width="2" fill="white"/>
+<path d="M154.25 178.974 160.25 184.974 154.25 190.974 148.25 184.974Z" stroke="#b21d59" stroke-width="1.8" fill="#b21d59"/>
+<rect x="131.25" y="98.7181" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<rect x="131.25" y="194.974" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<text x="154.25" y="106.718" dy=".34em" font-size="14" fill="#006b86" font-weight="bold" text-anchor="middle">2.244</text>
+<text x="154.25" y="202.974" dy=".34em" font-size="14" fill="#b21d59" font-weight="bold" text-anchor="middle">1.734</text>
+<text x="154.25" y="311" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">B</text>
+<path d="M219.75 123.85V184.459" stroke="#777f97" stroke-width="2.4" fill="none"/>
+<circle cx="219.75" cy="123.85" r="5" stroke="#006b86" stroke-width="2" fill="white"/>
+<path d="M219.75 178.459 225.75 184.459 219.75 190.459 213.75 184.459Z" stroke="#b21d59" stroke-width="1.8" fill="#b21d59"/>
+<rect x="196.75" y="98.8501" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<rect x="196.75" y="194.459" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<text x="219.75" y="106.85" dy=".34em" font-size="14" fill="#006b86" font-weight="bold" text-anchor="middle">2.243</text>
+<text x="219.75" y="202.459" dy=".34em" font-size="14" fill="#b21d59" font-weight="bold" text-anchor="middle">1.738</text>
+<text x="219.75" y="311" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">C</text>
+<path d="M285.25 122.233V184.922" stroke="#777f97" stroke-width="2.4" fill="none"/>
+<circle cx="285.25" cy="122.233" r="5" stroke="#006b86" stroke-width="2" fill="white"/>
+<path d="M285.25 178.922 291.25 184.922 285.25 190.922 279.25 184.922Z" stroke="#b21d59" stroke-width="1.8" fill="#b21d59"/>
+<rect x="262.25" y="97.233" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<rect x="262.25" y="194.922" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<text x="285.25" y="105.233" dy=".34em" font-size="14" fill="#006b86" font-weight="bold" text-anchor="middle">2.256</text>
+<text x="285.25" y="202.922" dy=".34em" font-size="14" fill="#b21d59" font-weight="bold" text-anchor="middle">1.734</text>
+<text x="285.25" y="311" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">D</text>
+<text x="443" y="73" dy=".34em" font-size="16" fill="#202335" font-weight="bold" text-anchor="middle">TP4 · 34.7% shorter</text>
+<path d="M375 208.895V272.083" stroke="#777f97" stroke-width="2.4" fill="none"/>
+<circle cx="375" cy="208.895" r="5" stroke="#006b86" stroke-width="2" fill="white"/>
+<path d="M375 266.083 381 272.083 375 278.083 369 272.083Z" stroke="#b21d59" stroke-width="1.8" fill="#b21d59"/>
+<rect x="352" y="183.895" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<rect x="352" y="282.083" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<text x="375" y="191.895" dy=".34em" font-size="14" fill="#006b86" font-weight="bold" text-anchor="middle">1.534</text>
+<text x="375" y="290.083" dy=".34em" font-size="14" fill="#b21d59" font-weight="bold" text-anchor="middle">1.008</text>
+<text x="375" y="311" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">A</text>
+<path d="M443 207.146V271.553" stroke="#777f97" stroke-width="2.4" fill="none"/>
+<circle cx="443" cy="207.146" r="5" stroke="#006b86" stroke-width="2" fill="white"/>
+<path d="M443 265.553 449 271.553 443 277.553 437 271.553Z" stroke="#b21d59" stroke-width="1.8" fill="#b21d59"/>
+<rect x="420" y="182.146" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<rect x="420" y="281.553" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<text x="443" y="190.146" dy=".34em" font-size="14" fill="#006b86" font-weight="bold" text-anchor="middle">1.549</text>
+<text x="443" y="289.553" dy=".34em" font-size="14" fill="#b21d59" font-weight="bold" text-anchor="middle">1.012</text>
+<text x="443" y="311" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">B</text>
+<path d="M511 206.867V272.518" stroke="#777f97" stroke-width="2.4" fill="none"/>
+<circle cx="511" cy="206.867" r="5" stroke="#006b86" stroke-width="2" fill="white"/>
+<path d="M511 266.518 517 272.518 511 278.518 505 272.518Z" stroke="#b21d59" stroke-width="1.8" fill="#b21d59"/>
+<rect x="488" y="181.867" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<rect x="488" y="282.518" width="46" height="16" rx="0" fill="white" stroke="none"/>
+<text x="511" y="189.867" dy=".34em" font-size="14" fill="#006b86" font-weight="bold" text-anchor="middle">1.551</text>
+<text x="511" y="290.518" dy=".34em" font-size="14" fill="#b21d59" font-weight="bold" text-anchor="middle">1.004</text>
+<text x="511" y="311" dy=".34em" font-size="15" fill="#202335" font-weight="bold" text-anchor="middle">C</text>
 </g>
 </svg>

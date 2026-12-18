@@ -1,53 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 274" width="1120" height="548" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 305" width="1120" height="610" role="img" aria-labelledby="title desc">
 <title id="title">First token after a cache miss</title>
-<desc id="desc">Median time to first token with a source checkpoint already available, compared with recomputing the prefix.</desc>
-<rect width="560" height="274" fill="#fff"/>
+<desc id="desc">Points show median first-token times in three trials. Whiskers span the observed minimum and maximum.</desc>
+<rect width="560" height="305" fill="#fffdf8"/>
 <g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
-<text x="15" y="23" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">First token after a cache miss</text>
-<text x="545" y="23" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Median of 3 trials</text>
-<text x="15" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="start">Tokens</text>
-<text x="504" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="start">State</text>
-<circle cx="116" cy="58" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="129" y="58" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="start">Transfer + resume</text>
-<circle cx="300" cy="58" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
-<text x="313" y="58" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="start">Recompute</text>
-<path d="M90 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="90" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">0</text>
-<path d="M175 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="175" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">500</text>
-<path d="M260 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="260" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1000</text>
-<path d="M345 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="345" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1500</text>
-<path d="M430 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
-<text x="430" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">2,000 ms</text>
-<text x="15" y="95" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">512</text>
-<path d="M125.612 95H128.805" stroke="#91a8c1" stroke-width="3" fill="none"/>
-<circle cx="128.805" cy="95" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
-<circle cx="125.612" cy="95" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="115.612" y="95" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">209</text>
-<text x="138.805" y="95" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">228</text>
-<text x="545" y="95" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">178.8 MiB</text>
-<text x="15" y="137" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">1,536</text>
-<path d="M129.526 137H187.706" stroke="#91a8c1" stroke-width="3" fill="none"/>
-<circle cx="187.706" cy="137" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
-<circle cx="129.526" cy="137" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="119.526" y="137" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">233</text>
-<text x="197.706" y="137" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">575</text>
-<text x="545" y="137" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">242.8 MiB</text>
-<text x="15" y="179" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">3,072</text>
-<path d="M135.103 179H258.844" stroke="#91a8c1" stroke-width="3" fill="none"/>
-<circle cx="258.844" cy="179" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
-<circle cx="135.103" cy="179" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="125.103" y="179" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">265</text>
-<text x="268.844" y="179" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">993</text>
-<text x="545" y="179" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">338.8 MiB</text>
-<text x="15" y="221" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">6,144</text>
-<path d="M145.034 221H403.546" stroke="#91a8c1" stroke-width="3" fill="none"/>
-<circle cx="403.546" cy="221" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
-<circle cx="145.034" cy="221" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
-<text x="135.034" y="221" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">324</text>
-<text x="413.546" y="221" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">1,844</text>
-<text x="545" y="221" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">530.8 MiB</text>
+<text x="15" y="23" dy=".34em" font-size="20" fill="#263633" font-weight="bold" font-family="Georgia, Times New Roman, Liberation Serif, serif" text-anchor="start">Time to first token</text>
+<text x="545" y="23" dy=".34em" font-size="14" fill="#596660" text-anchor="end">Median and observed range</text>
+<path d="M72 52 80 52 80 60 72 60Z" stroke="#0b7257" stroke-width="1.8" fill="#0b7257"/>
+<text x="90" y="56" dy=".34em" font-size="14" fill="#0b7257" font-weight="bold" text-anchor="start">Transfer + resume</text>
+<circle cx="312" cy="56" r="4" stroke="#992147" stroke-width="2" fill="#fffdf8"/>
+<text x="326" y="56" dy=".34em" font-size="14" fill="#992147" font-weight="bold" text-anchor="start">Recompute</text>
+<text x="59" y="219" dy=".34em" font-size="13" fill="#596660" text-anchor="end">0</text>
+<path d="M70 219H533" stroke="#d9dcd1" stroke-width="1" fill="none"/>
+<text x="59" y="184" dy=".34em" font-size="13" fill="#596660" text-anchor="end">500</text>
+<path d="M70 184H533" stroke="#d9dcd1" stroke-width="1" fill="none"/>
+<text x="59" y="149" dy=".34em" font-size="13" fill="#596660" text-anchor="end">1,000</text>
+<path d="M70 149H533" stroke="#d9dcd1" stroke-width="1" fill="none"/>
+<text x="59" y="114" dy=".34em" font-size="13" fill="#596660" text-anchor="end">1,500</text>
+<path d="M70 114H533" stroke="#d9dcd1" stroke-width="1" fill="none"/>
+<text x="59" y="79" dy=".34em" font-size="13" fill="#596660" text-anchor="end">2,000</text>
+<path d="M70 79H533" stroke="#d9dcd1" stroke-width="1" fill="none"/>
+<text x="16" y="56" dy=".34em" font-size="13" fill="#596660" text-anchor="start">ms</text>
+<path d="M133.072 203.021 203.216 178.768 308.432 149.476 518.864 89.8928 518.864 196.339 308.432 200.428 203.216 202.725 133.072 204.336Z" stroke="none" stroke-width="0" fill="#dfeee5"/>
+<path d="M133.072 203.021 203.216 178.768 308.432 149.476 518.864 89.8928" stroke="#992147" stroke-width="2.7" fill="none" stroke-dasharray="8 4"/>
+<path d="M133.072 203.178V187.854m-4 0h8M129.072 203.178h8" stroke="#992147" stroke-width="1.6" fill="none"/>
+<circle cx="133.072" cy="203.021" r="7" stroke="#992147" stroke-width="2" fill="#fffdf8"/>
+<rect x="112.072" y="168.854" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="133.072" y="175.854" dy=".34em" font-size="13" fill="#992147" font-weight="bold" text-anchor="middle">228</text>
+<path d="M203.216 178.986V178.715m-4 0h8M199.216 178.986h8" stroke="#992147" stroke-width="1.6" fill="none"/>
+<circle cx="203.216" cy="178.768" r="4" stroke="#992147" stroke-width="2" fill="#fffdf8"/>
+<rect x="182.216" y="159.715" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="203.216" y="166.715" dy=".34em" font-size="13" fill="#992147" font-weight="bold" text-anchor="middle">575</text>
+<path d="M308.432 149.512V149.357m-4 0h8M304.432 149.512h8" stroke="#992147" stroke-width="1.6" fill="none"/>
+<circle cx="308.432" cy="149.476" r="4" stroke="#992147" stroke-width="2" fill="#fffdf8"/>
+<rect x="287.432" y="130.357" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="308.432" y="137.357" dy=".34em" font-size="13" fill="#992147" font-weight="bold" text-anchor="middle">993</text>
+<path d="M518.864 90.0884V89.6451m-4 0h8M514.864 90.0884h8" stroke="#992147" stroke-width="1.6" fill="none"/>
+<circle cx="518.864" cy="89.8928" r="4" stroke="#992147" stroke-width="2" fill="#fffdf8"/>
+<rect x="497.864" y="70.6451" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="518.864" y="77.6451" dy=".34em" font-size="13" fill="#992147" font-weight="bold" text-anchor="middle">1,844</text>
+<path d="M133.072 204.336 203.216 202.725 308.432 200.428 518.864 196.339" stroke="#0b7257" stroke-width="2.7" fill="none"/>
+<path d="M133.072 204.344V204.027m-4 0h8M129.072 204.344h8" stroke="#0b7257" stroke-width="1.6" fill="none"/>
+<path d="M129.072 200.336 137.072 200.336 137.072 208.336 129.072 208.336Z" stroke="#0b7257" stroke-width="1.8" fill="#0b7257"/>
+<rect x="112.072" y="215.336" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="133.072" y="222.336" dy=".34em" font-size="13" fill="#0b7257" font-weight="bold" text-anchor="middle">209</text>
+<path d="M203.216 202.98V202.555m-4 0h8M199.216 202.98h8" stroke="#0b7257" stroke-width="1.6" fill="none"/>
+<path d="M199.216 198.725 207.216 198.725 207.216 206.725 199.216 206.725Z" stroke="#0b7257" stroke-width="1.8" fill="#0b7257"/>
+<rect x="182.216" y="213.725" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="203.216" y="220.725" dy=".34em" font-size="13" fill="#0b7257" font-weight="bold" text-anchor="middle">233</text>
+<path d="M308.432 200.509V199.841m-4 0h8M304.432 200.509h8" stroke="#0b7257" stroke-width="1.6" fill="none"/>
+<path d="M304.432 196.428 312.432 196.428 312.432 204.428 304.432 204.428Z" stroke="#0b7257" stroke-width="1.8" fill="#0b7257"/>
+<rect x="287.432" y="211.428" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="308.432" y="218.428" dy=".34em" font-size="13" fill="#0b7257" font-weight="bold" text-anchor="middle">265</text>
+<path d="M518.864 196.436V195.715m-4 0h8M514.864 196.436h8" stroke="#0b7257" stroke-width="1.6" fill="none"/>
+<path d="M514.864 192.339 522.864 192.339 522.864 200.339 514.864 200.339Z" stroke="#0b7257" stroke-width="1.8" fill="#0b7257"/>
+<rect x="497.864" y="207.339" width="42" height="14" rx="0" fill="#fffdf8" stroke="none"/>
+<text x="518.864" y="214.339" dy=".34em" font-size="13" fill="#0b7257" font-weight="bold" text-anchor="middle">324</text>
+<text x="15" y="253" dy=".34em" font-size="14" fill="#596660" font-weight="bold" text-anchor="start">Tokens</text>
+<path d="M15 269H545" stroke="#d9dcd1" stroke-width="1" fill="none"/>
+<text x="15" y="286" dy=".34em" font-size="14" fill="#956512" font-weight="bold" text-anchor="start">Size (MiB)</text>
+<text x="133.072" y="253" dy=".34em" font-size="14" fill="#596660" text-anchor="middle">512</text>
+<text x="133.072" y="286" dy=".34em" font-size="15" fill="#956512" font-weight="bold" text-anchor="middle">178.8</text>
+<text x="203.216" y="253" dy=".34em" font-size="14" fill="#596660" text-anchor="middle">1,536</text>
+<text x="203.216" y="286" dy=".34em" font-size="15" fill="#956512" font-weight="bold" text-anchor="middle">242.8</text>
+<text x="308.432" y="253" dy=".34em" font-size="14" fill="#596660" text-anchor="middle">3,072</text>
+<text x="308.432" y="286" dy=".34em" font-size="15" fill="#956512" font-weight="bold" text-anchor="middle">338.8</text>
+<text x="518.864" y="253" dy=".34em" font-size="14" fill="#596660" text-anchor="middle">6,144</text>
+<text x="518.864" y="286" dy=".34em" font-size="15" fill="#956512" font-weight="bold" text-anchor="middle">530.8</text>
 </g>
 </svg>

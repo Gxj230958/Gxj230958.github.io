@@ -25,7 +25,7 @@ The receiver uses vLLM’s load plan to identify the rank that owns each fragmen
 
 Each pair below compares bounded, in-place full broadcast with rank-local transfer on the same physical cards. Both use eager execution, two 128 MiB receive slots and a fresh worker for each strategy. Pausing, transferring and resuming are all timed.
 
-{{< study-figure "updates-pairs" "All four TP2 pairs and all three TP4 pairs show shorter median pauses under rank-local transfer." >}}**The pause fell in every pair.** Dots show six-update medians after two warmups. The percentage for each TP degree is the median paired reduction. Both panels use the same time scale. [Original PDF](/projects/online-weight-updates/figures/paired-pauses.pdf){{< /study-figure >}}
+{{< study-figure "updates-pairs" "All four TP2 pairs and all three TP4 pairs show shorter median pauses under rank-local transfer." >}}**The pause fell in every pair.** Markers show six-update medians after two warmups. The percentage for each TP degree is the median paired reduction. Both panels use the same time scale. [Original PDF](/projects/online-weight-updates/figures/paired-pauses.pdf){{< /study-figure >}}
 
 ## Cache capacity during a weight update {#kv-cache-capacity-during-weight-updates}
 
