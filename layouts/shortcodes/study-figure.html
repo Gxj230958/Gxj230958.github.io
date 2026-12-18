@@ -1,0 +1,7 @@
+{{- $src := resources.Get (printf "figures/%s.svg" (.Get 0)) | fingerprint -}}
+<figure>
+  <a href="{{ $src.RelPermalink }}" title="Open full-size SVG">
+    <img src="{{ $src.RelPermalink }}" alt="{{ .Get 1 }}">
+  </a>
+  <figcaption>{{ .Inner | markdownify }}</figcaption>
+</figure>

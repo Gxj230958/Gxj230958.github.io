@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 297" width="1120" height="594" role="img" aria-labelledby="title desc">
+<title id="title">Hybrid checkpoint transfer between TP2 replicas</title>
+<desc id="desc">Each rank sends its prefix KV pages and terminal state via shared host memory. The target restores each shard on the matching tensor-parallel rank.</desc>
+<rect width="560" height="297" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="23" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">What crosses the replica boundary?</text>
+<text x="545" y="23" dy=".34em" font-size="14" fill="#465e77" text-anchor="end"></text>
+<text x="15" y="56" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">Attention · all prefix tokens</text>
+<text x="324" y="56" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">Recurrent · final state</text>
+<rect x="46" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="46" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="73" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="73" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="100" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="100" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="127" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="127" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="154" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="154" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="181" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="181" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="208" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="208" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="235" y="77" width="23" height="20" rx="2" fill="#deebff" stroke="#275dc1"/>
+<rect x="235" y="101" width="23" height="20" rx="2" fill="#efe6ff" stroke="#7045b6"/>
+<rect x="262" y="77" width="23" height="20" rx="2" fill="#275dc1" stroke="#275dc1"/>
+<rect x="262" y="101" width="23" height="20" rx="2" fill="#7045b6" stroke="#7045b6"/>
+<text x="17" y="87" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">K</text>
+<text x="17" y="111" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="start">V</text>
+<rect x="324" y="77" width="76" height="44" rx="4" fill="#ffead3" stroke="#bc5712"/>
+<text x="362" y="99" dy=".34em" font-size="15" fill="#bc5712" font-weight="bold" text-anchor="middle">Conv</text>
+<rect x="411" y="77" width="134" height="44" rx="4" fill="#d6f4ea" stroke="#007b6b"/>
+<text x="478" y="99" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="middle">DeltaNet</text>
+<path d="M294 70V132" stroke="#bc5712" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<path d="M15 148H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="83" y="172" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Source</text>
+<text x="280" y="172" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Host memory</text>
+<text x="477" y="172" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Target</text>
+<rect x="15" y="192" width="136" height="40" rx="5" fill="#eff4fa" stroke="#cfdeeb"/>
+<text x="23" y="212" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Rank 0</text>
+<rect x="88" y="201" width="11" height="22" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="102" y="201" width="11" height="22" rx="1" fill="#7045b6" stroke="none"/>
+<rect x="116" y="201" width="11" height="22" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="130" y="201" width="11" height="22" rx="1" fill="#007b6b" stroke="none"/>
+<rect x="409" y="192" width="136" height="40" rx="5" fill="#eff4fa" stroke="#cfdeeb"/>
+<text x="417" y="212" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Rank 0</text>
+<rect x="482" y="201" width="11" height="22" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="496" y="201" width="11" height="22" rx="1" fill="#7045b6" stroke="none"/>
+<rect x="510" y="201" width="11" height="22" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="524" y="201" width="11" height="22" rx="1" fill="#007b6b" stroke="none"/>
+<rect x="218" y="192" width="124" height="40" rx="4" fill="#d6f4ea" stroke="#007b6b"/>
+<text x="280" y="212" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="middle">Shard 0</text>
+<path d="M159 212H205" stroke="#142e49" stroke-width="2.1" fill="none"/>
+<path d="M210 212l-9 -5v10Z" stroke="none" stroke-width="0" fill="#142e49"/>
+<path d="M349 212H396" stroke="#142e49" stroke-width="2.1" fill="none"/>
+<path d="M401 212l-9 -5v10Z" stroke="none" stroke-width="0" fill="#142e49"/>
+<rect x="15" y="243" width="136" height="40" rx="5" fill="#eff4fa" stroke="#cfdeeb"/>
+<text x="23" y="263" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Rank 1</text>
+<rect x="88" y="252" width="11" height="22" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="102" y="252" width="11" height="22" rx="1" fill="#7045b6" stroke="none"/>
+<rect x="116" y="252" width="11" height="22" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="130" y="252" width="11" height="22" rx="1" fill="#007b6b" stroke="none"/>
+<rect x="409" y="243" width="136" height="40" rx="5" fill="#eff4fa" stroke="#cfdeeb"/>
+<text x="417" y="263" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Rank 1</text>
+<rect x="482" y="252" width="11" height="22" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="496" y="252" width="11" height="22" rx="1" fill="#7045b6" stroke="none"/>
+<rect x="510" y="252" width="11" height="22" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="524" y="252" width="11" height="22" rx="1" fill="#007b6b" stroke="none"/>
+<rect x="218" y="243" width="124" height="40" rx="4" fill="#d6f4ea" stroke="#007b6b"/>
+<text x="280" y="263" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="middle">Shard 1</text>
+<path d="M159 263H205" stroke="#142e49" stroke-width="2.1" fill="none"/>
+<path d="M210 263l-9 -5v10Z" stroke="none" stroke-width="0" fill="#142e49"/>
+<path d="M349 263H396" stroke="#142e49" stroke-width="2.1" fill="none"/>
+<path d="M401 263l-9 -5v10Z" stroke="none" stroke-width="0" fill="#142e49"/>
+</g>
+</svg>

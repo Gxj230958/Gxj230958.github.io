@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 228" width="1120" height="456" role="img" aria-labelledby="title desc">
+<title id="title">Cache capacity during a policy switch</title>
+<desc id="desc">An in-place load lowers transient memory. The largest passing workload holds 14,677 more tokens.</desc>
+<rect width="560" height="228" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Extra memory for the update</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">TP1 · MiB</text>
+<text x="15" y="58" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Native load</text>
+<rect x="141" y="49" width="303" height="18" rx="1" fill="#275dc1" stroke="none"/>
+<text x="455" y="58" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">2,435</text>
+<text x="15" y="173" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Native load</text>
+<rect x="141" y="164" width="222.075" height="18" rx="1" fill="#275dc1" stroke="none"/>
+<text x="374.075" y="173" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">40,277</text>
+<text x="15" y="90" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Streaming</text>
+<rect x="141" y="81" width="8.38694" height="18" rx="1" fill="#007b6b" stroke="none"/>
+<text x="160.387" y="90" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">67.4</text>
+<text x="15" y="205" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Streaming</text>
+<rect x="141" y="196" width="303" height="18" rx="1" fill="#007b6b" stroke="none"/>
+<text x="455" y="205" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">54,954</text>
+<path d="M15 115H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="15" y="139" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Largest passing cache</text>
+<text x="545" y="139" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Aggregate tokens</text>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 245" width="1120" height="490" role="img" aria-labelledby="title desc">
+<title id="title">Mooncake serving tradeoffs</title>
+<desc id="desc">Changes from prefix-affinity routing to dynamic placement. Time to first token falls in both windows. Throughput including setup falls in both.</desc>
+<rect width="560" height="245" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Change vs. prefix affinity</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Mean of two paired replays</text>
+<path d="M433 62V225" stroke="#465e77" stroke-width="1.2" fill="none"/>
+<text x="433" y="51" dy=".34em" font-size="12" fill="#465e77" text-anchor="middle">0</text>
+<text x="15" y="55" dy=".34em" font-size="16" fill="#142e49" font-weight="bold" text-anchor="start">Conversation</text>
+<text x="15" y="81" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">P95 first token</text>
+<rect x="212.787" y="75" width="220.213" height="12" rx="0" fill="#007b6b" stroke="none"/>
+<text x="545" y="81" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="end">−27.5%</text>
+<text x="15" y="103" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Tokens/s</text>
+<rect x="407.597" y="97" width="25.4026" height="12" rx="0" fill="#bc5712" stroke="none"/>
+<text x="545" y="103" dy=".34em" font-size="15" fill="#bc5712" font-weight="bold" text-anchor="end">−3.2%</text>
+<text x="15" y="125" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Tokens/s with setup</text>
+<rect x="403.718" y="119" width="29.2819" height="12" rx="0" fill="#bc5712" stroke="none"/>
+<text x="545" y="125" dy=".34em" font-size="15" fill="#bc5712" font-weight="bold" text-anchor="end">−3.7%</text>
+<text x="15" y="154" dy=".34em" font-size="16" fill="#142e49" font-weight="bold" text-anchor="start">Tool &amp; Agent</text>
+<text x="15" y="180" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">P95 first token</text>
+<rect x="370.807" y="174" width="62.1928" height="12" rx="0" fill="#007b6b" stroke="none"/>
+<text x="545" y="180" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="end">−7.8%</text>
+<text x="15" y="202" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Tokens/s</text>
+<rect x="433" y="196" width="12.765" height="12" rx="0" fill="#007b6b" stroke="none"/>
+<text x="545" y="202" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="end">+1.6%</text>
+<text x="15" y="224" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Tokens/s with setup</text>
+<rect x="403.366" y="218" width="29.6341" height="12" rx="0" fill="#bc5712" stroke="none"/>
+<text x="545" y="224" dy=".34em" font-size="15" fill="#bc5712" font-weight="bold" text-anchor="end">−3.7%</text>
+</g>
+</svg>

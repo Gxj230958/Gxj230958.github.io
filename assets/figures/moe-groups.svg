@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 296" width="1120" height="592" role="img" aria-labelledby="title desc">
+<title id="title">One grouped call for two gated experts</title>
+<desc id="desc">A three-row expert and a one-row expert each contribute two products. Gate and up gradients round independently in BF16 before combination.</desc>
+<rect width="560" height="296" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="23" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">One native call · four groups</text>
+<text x="545" y="23" dy=".34em" font-size="14" fill="#465e77" text-anchor="end"></text>
+<text x="72" y="62" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Router</text>
+<text x="216" y="62" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Packed rows</text>
+<text x="361" y="62" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">BF16 writes</text>
+<text x="498" y="62" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Sum to dX</text>
+<rect x="145" y="83" width="283" height="192" rx="9" fill="#f7f9fd" stroke="#97a9c6"/>
+<text x="69" y="134" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Expert 0</text>
+<text x="69" y="158" dy=".34em" font-size="14" fill="#465e77" text-anchor="middle">3 rows</text>
+<path d="M114 147H134V119.0H152M134 147V176.0H152" stroke="#465e77" stroke-width="1.8" fill="none"/>
+<rect x="157" y="93" width="115" height="52" rx="3" fill="#deebff" stroke="none"/>
+<text x="165" y="119" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">Gate</text>
+<rect x="213" y="99" width="50" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="315" y="99" width="90" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="213" y="113" width="50" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="315" y="113" width="90" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="213" y="127" width="50" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="315" y="127" width="90" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<path d="M280 119.0H300" stroke="#275dc1" stroke-width="2.1" fill="none"/>
+<path d="M305 119.0l-9 -5v10Z" stroke="none" stroke-width="0" fill="#275dc1"/>
+<path d="M410 119.0H459V147" stroke="#275dc1" stroke-width="2" fill="none"/>
+<rect x="157" y="150" width="115" height="52" rx="3" fill="#ffead3" stroke="none"/>
+<text x="165" y="176" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="start">Up</text>
+<rect x="213" y="156" width="50" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="315" y="156" width="90" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="213" y="170" width="50" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="315" y="170" width="90" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="213" y="184" width="50" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="315" y="184" width="90" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<path d="M280 176.0H300" stroke="#bc5712" stroke-width="2.1" fill="none"/>
+<path d="M305 176.0l-9 -5v10Z" stroke="none" stroke-width="0" fill="#bc5712"/>
+<path d="M410 176.0H459V147" stroke="#bc5712" stroke-width="2" fill="none"/>
+<circle cx="459" cy="147" r="12" stroke="#7045b6" stroke-width="2" fill="#efe6ff"/>
+<text x="459" y="147" dy=".34em" font-size="18" fill="#7045b6" font-weight="bold" text-anchor="middle">+</text>
+<path d="M474 147H491" stroke="#142e49" stroke-width="2.1" fill="none"/>
+<path d="M496 147l-9 -5v10Z" stroke="none" stroke-width="0" fill="#142e49"/>
+<rect x="500" y="126" width="44" height="12" rx="1" fill="#007b6b" stroke="none"/>
+<rect x="500" y="140" width="44" height="12" rx="1" fill="#007b6b" stroke="none"/>
+<rect x="500" y="154" width="44" height="12" rx="1" fill="#007b6b" stroke="none"/>
+<text x="69" y="224" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Expert 1</text>
+<text x="69" y="248" dy=".34em" font-size="14" fill="#465e77" text-anchor="middle">1 row</text>
+<path d="M114 237H134V223.0H152M134 237V252.0H152" stroke="#465e77" stroke-width="1.8" fill="none"/>
+<rect x="157" y="211" width="115" height="24" rx="3" fill="#deebff" stroke="none"/>
+<text x="165" y="223" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">Gate</text>
+<rect x="213" y="217" width="50" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<rect x="315" y="217" width="90" height="11" rx="1" fill="#275dc1" stroke="none"/>
+<path d="M280 223.0H300" stroke="#275dc1" stroke-width="2.1" fill="none"/>
+<path d="M305 223.0l-9 -5v10Z" stroke="none" stroke-width="0" fill="#275dc1"/>
+<path d="M410 223.0H459V237" stroke="#275dc1" stroke-width="2" fill="none"/>
+<rect x="157" y="240" width="115" height="24" rx="3" fill="#ffead3" stroke="none"/>
+<text x="165" y="252" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="start">Up</text>
+<rect x="213" y="246" width="50" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<rect x="315" y="246" width="90" height="11" rx="1" fill="#bc5712" stroke="none"/>
+<path d="M280 252.0H300" stroke="#bc5712" stroke-width="2.1" fill="none"/>
+<path d="M305 252.0l-9 -5v10Z" stroke="none" stroke-width="0" fill="#bc5712"/>
+<path d="M410 252.0H459V237" stroke="#bc5712" stroke-width="2" fill="none"/>
+<circle cx="459" cy="237" r="12" stroke="#7045b6" stroke-width="2" fill="#efe6ff"/>
+<text x="459" y="237" dy=".34em" font-size="18" fill="#7045b6" font-weight="bold" text-anchor="middle">+</text>
+<path d="M474 237H491" stroke="#142e49" stroke-width="2.1" fill="none"/>
+<path d="M496 237l-9 -5v10Z" stroke="none" stroke-width="0" fill="#142e49"/>
+<rect x="500" y="230" width="44" height="12" rx="1" fill="#007b6b" stroke="none"/>
+</g>
+</svg>

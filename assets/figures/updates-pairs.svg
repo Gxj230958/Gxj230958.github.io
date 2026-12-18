@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 454" width="1120" height="908" role="img" aria-labelledby="title desc">
+<title id="title">Matched policy update pauses</title>
+<desc id="desc">Every session pair favors rank-local transfer on the same cards. Both groups use the same time scale.</desc>
+<rect width="560" height="454" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="21" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Pause per weight update</text>
+<text x="545" y="21" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Qwen3.8-27B</text>
+<circle cx="21" cy="55" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<text x="35" y="55" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">Rank-local segments</text>
+<circle cx="288" cy="55" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="302" y="55" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">Bounded broadcast</text>
+<rect x="15" y="79" width="530" height="28" rx="2" fill="#eff4fa" stroke="none"/>
+<text x="22" y="93" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">TP2</text>
+<text x="537" y="93" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="end">22.6% shorter</text>
+<path d="M104 114v123" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M266.5 114v123" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M429 114v123" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<text x="15" y="128" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair A</text>
+<path d="M287.497 128H394.828" stroke="#cfdeeb" stroke-width="4" fill="none"/>
+<circle cx="287.497" cy="128" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<circle cx="394.828" cy="128" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="275.497" y="128" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.747</text>
+<text x="406.828" y="128" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.242</text>
+<text x="15" y="160" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair B</text>
+<path d="M284.603 160H395.203" stroke="#cfdeeb" stroke-width="4" fill="none"/>
+<circle cx="284.603" cy="160" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<circle cx="395.203" cy="160" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="272.603" y="160" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.734</text>
+<text x="407.203" y="160" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.244</text>
+<text x="15" y="192" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair C</text>
+<path d="M285.532 192H394.965" stroke="#cfdeeb" stroke-width="4" fill="none"/>
+<circle cx="285.532" cy="192" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<circle cx="394.965" cy="192" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="273.532" y="192" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.738</text>
+<text x="406.965" y="192" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.243</text>
+<text x="15" y="224" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair D</text>
+<path d="M284.696 224H397.885" stroke="#cfdeeb" stroke-width="4" fill="none"/>
+<circle cx="284.696" cy="224" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<circle cx="397.885" cy="224" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="272.696" y="224" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.734</text>
+<text x="409.885" y="224" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">2.256</text>
+<text x="104" y="256" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">0.9 s</text>
+<text x="266.5" y="256" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1.65 s</text>
+<text x="429" y="256" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">2.4 s</text>
+<rect x="15" y="287" width="530" height="28" rx="2" fill="#eff4fa" stroke="none"/>
+<text x="22" y="301" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">TP4</text>
+<text x="537" y="301" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="end">34.7% shorter</text>
+<path d="M104 322v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M266.5 322v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<path d="M429 322v91" stroke="#cfdeeb" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+<text x="15" y="336" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair A</text>
+<path d="M127.322 336H241.411" stroke="#cfdeeb" stroke-width="4" fill="none"/>
+<circle cx="127.322" cy="336" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<circle cx="241.411" cy="336" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="115.322" y="336" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.008</text>
+<text x="253.411" y="336" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">1.534</text>
+<text x="15" y="368" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair B</text>
+<path d="M128.28 368H244.57" stroke="#cfdeeb" stroke-width="4" fill="none"/>
+<circle cx="128.28" cy="368" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<circle cx="244.57" cy="368" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="116.28" y="368" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.012</text>
+<text x="256.57" y="368" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">1.549</text>
+<text x="15" y="400" dy=".34em" font-size="14" fill="#465e77" text-anchor="start">Pair C</text>
+<path d="M126.536 400H245.074" stroke="#cfdeeb" stroke-width="4" fill="none"/>
+<circle cx="126.536" cy="400" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<circle cx="245.074" cy="400" r="5" stroke="#275dc1" stroke-width="2" fill="white"/>
+<text x="114.536" y="400" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="end">1.004</text>
+<text x="257.074" y="400" dy=".34em" font-size="14" fill="#275dc1" font-weight="bold" text-anchor="start">1.551</text>
+<text x="104" y="432" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">0.9 s</text>
+<text x="266.5" y="432" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1.65 s</text>
+<text x="429" y="432" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">2.4 s</text>
+</g>
+</svg>

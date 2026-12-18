@@ -7,4 +7,8 @@
   <div class="social-icons">
     <a href="{{ site.Params.github }}" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
   </div>
+  {{ if eq .Layout "study" }}
+  <a class="study-home" href="{{ "/" | relURL }}">← Home</a>
+  {{ .TableOfContents }}
+  {{ end }}
 </header>

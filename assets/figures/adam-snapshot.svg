@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 307" width="1120" height="614" role="img" aria-labelledby="title desc">
+<title id="title">A private snapshot per CPU Adam call</title>
+<desc id="desc">Two calls share a step counter. They take turns copying their own arguments under the lock, then overlap on disjoint parameter buckets.</desc>
+<rect width="560" height="307" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="22" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">One optimizer ID, two independent buckets</text>
+<text x="545" y="22" dy=".34em" font-size="14" fill="#465e77" text-anchor="end"></text>
+<text x="87" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="middle">Shared state</text>
+<text x="275" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="middle">Private snapshot</text>
+<text x="474" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="middle">Native update</text>
+<rect x="15" y="91" width="140" height="54" rx="4" fill="#efe6ff" stroke="#7045b6"/>
+<text x="85" y="118" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="middle">Step counter</text>
+<path d="M155 118H173V89" stroke="#7045b6" stroke-width="2" fill="none"/>
+<path d="M173 89H186" stroke="#7045b6" stroke-width="2.1" fill="none"/>
+<path d="M191 89l-9 -5v10Z" stroke="none" stroke-width="0" fill="#7045b6"/>
+<rect x="195" y="70" width="165" height="38" rx="4" fill="#deebff" stroke="#275dc1"/>
+<text x="277.5" y="89" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="middle">scale = 1</text>
+<path d="M369 89H397" stroke="#275dc1" stroke-width="2.1" fill="none"/>
+<path d="M402 89l-9 -5v10Z" stroke="none" stroke-width="0" fill="#275dc1"/>
+<rect x="411" y="70" width="132" height="38" rx="4" fill="#deebff" stroke="#275dc1"/>
+<text x="477" y="89" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="middle">Bucket A</text>
+<path d="M155 118H173V149" stroke="#7045b6" stroke-width="2" fill="none"/>
+<path d="M173 149H186" stroke="#7045b6" stroke-width="2.1" fill="none"/>
+<path d="M191 149l-9 -5v10Z" stroke="none" stroke-width="0" fill="#7045b6"/>
+<rect x="195" y="130" width="165" height="38" rx="4" fill="#d6f4ea" stroke="#007b6b"/>
+<text x="277.5" y="149" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="middle">scale + BF16 dst</text>
+<path d="M369 149H397" stroke="#007b6b" stroke-width="2.1" fill="none"/>
+<path d="M402 149l-9 -5v10Z" stroke="none" stroke-width="0" fill="#007b6b"/>
+<rect x="411" y="130" width="132" height="38" rx="4" fill="#d6f4ea" stroke="#007b6b"/>
+<text x="477" y="149" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="middle">Bucket B</text>
+<path d="M15 189H545" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="15" y="211" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Overlapping CPU work</text>
+<text x="545" y="211" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Schematic time →</text>
+<text x="15" y="246" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Worker A</text>
+<rect x="138" y="234" width="99" height="25" rx="2" fill="#ffead3" stroke="none"/>
+<text x="187" y="246" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">GIL held</text>
+<rect x="241" y="234" width="199" height="25" rx="2" fill="#275dc1" stroke="none"/>
+<text x="340" y="246" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Adam update</text>
+<text x="15" y="280" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="start">Worker B</text>
+<rect x="242" y="268" width="99" height="25" rx="2" fill="#ffead3" stroke="none"/>
+<text x="291" y="280" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="middle">GIL held</text>
+<rect x="345" y="268" width="199" height="25" rx="2" fill="#007b6b" stroke="none"/>
+<text x="444" y="280" dy=".34em" font-size="14" fill="white" font-weight="bold" text-anchor="middle">Adam update</text>
+</g>
+</svg>

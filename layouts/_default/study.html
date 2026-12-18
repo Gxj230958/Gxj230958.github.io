@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="study">
+  <header>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.contribution }}<p class="credit">{{ . }}</p>{{ end }}
+    <nav aria-label="Project resources">
+      {{ with .Params.code }}<a href="{{ . }}">{{ $.Params.codeLabel | default "Code" }}</a>{{ end }}
+      {{ with .Params.report }}<a href="{{ . }}">Report</a>{{ end }}
+      {{ with .Params.pr }}<a href="{{ . }}">Upstream PR</a>{{ end }}
+    </nav>
+  </header>
+  {{ .Content }}
+  <p class="return"><a href="{{ "/" | relURL }}#{{ .Section }}">← {{ .CurrentSection.Title }}</a></p>
+</article>
+{{ end }}

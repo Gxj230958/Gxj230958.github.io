@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 274" width="1120" height="548" role="img" aria-labelledby="title desc">
+<title id="title">First token after a cache miss</title>
+<desc id="desc">Median time to first token with a source checkpoint already available, compared with recomputing the prefix.</desc>
+<rect width="560" height="274" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="23" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">First token after a cache miss</text>
+<text x="545" y="23" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">Median of 3 trials</text>
+<text x="15" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="start">Tokens</text>
+<text x="504" y="58" dy=".34em" font-size="14" fill="#465e77" font-weight="bold" text-anchor="start">State</text>
+<circle cx="116" cy="58" r="5" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<text x="129" y="58" dy=".34em" font-size="14" fill="#007b6b" font-weight="bold" text-anchor="start">Transfer + resume</text>
+<circle cx="300" cy="58" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
+<text x="313" y="58" dy=".34em" font-size="14" fill="#bc5712" font-weight="bold" text-anchor="start">Recompute</text>
+<path d="M90 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="90" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">0</text>
+<path d="M175 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="175" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">500</text>
+<path d="M260 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="260" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1000</text>
+<path d="M345 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="345" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">1500</text>
+<path d="M430 82V232" stroke="#cfdeeb" stroke-width="1" fill="none"/>
+<text x="430" y="251" dy=".34em" font-size="13" fill="#465e77" text-anchor="middle">2,000 ms</text>
+<text x="15" y="95" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">512</text>
+<path d="M125.612 95H128.805" stroke="#91a8c1" stroke-width="3" fill="none"/>
+<circle cx="128.805" cy="95" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
+<circle cx="125.612" cy="95" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<text x="115.612" y="95" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">209</text>
+<text x="138.805" y="95" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">228</text>
+<text x="545" y="95" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">178.8 MiB</text>
+<text x="15" y="137" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">1,536</text>
+<path d="M129.526 137H187.706" stroke="#91a8c1" stroke-width="3" fill="none"/>
+<circle cx="187.706" cy="137" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
+<circle cx="129.526" cy="137" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<text x="119.526" y="137" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">233</text>
+<text x="197.706" y="137" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">575</text>
+<text x="545" y="137" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">242.8 MiB</text>
+<text x="15" y="179" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">3,072</text>
+<path d="M135.103 179H258.844" stroke="#91a8c1" stroke-width="3" fill="none"/>
+<circle cx="258.844" cy="179" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
+<circle cx="135.103" cy="179" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<text x="125.103" y="179" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">265</text>
+<text x="268.844" y="179" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">993</text>
+<text x="545" y="179" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">338.8 MiB</text>
+<text x="15" y="221" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="start">6,144</text>
+<path d="M145.034 221H403.546" stroke="#91a8c1" stroke-width="3" fill="none"/>
+<circle cx="403.546" cy="221" r="5" stroke="#bc5712" stroke-width="2" fill="white"/>
+<circle cx="145.034" cy="221" r="4" stroke="#007b6b" stroke-width="2" fill="#007b6b"/>
+<text x="135.034" y="221" dy=".34em" font-size="13" fill="#007b6b" font-weight="bold" text-anchor="end">324</text>
+<text x="413.546" y="221" dy=".34em" font-size="13" fill="#bc5712" font-weight="bold" text-anchor="start">1,844</text>
+<text x="545" y="221" dy=".34em" font-size="13" fill="#465e77" text-anchor="end">530.8 MiB</text>
+</g>
+</svg>

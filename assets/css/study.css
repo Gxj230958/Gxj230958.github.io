@@ -1,0 +1,65 @@
+/* Project reading view. The homepage retains its original measure and type. */
+.study-home { display: none; }
+.study-page { --ink: #132f50; --muted: #485e76; --rule: #d1dfeb; --link: #145ea5; }
+.study-page .wrapper { width: min(1024px, 100%); grid-template-columns: 232px minmax(0, 720px); column-gap: 72px; }
+.study-page .wrapper > main, .study-page .wrapper > header { padding-top: 0; margin-top: 38px; }
+.study-page .wrapper > header { max-height: calc(100vh - 48px); overflow: auto; top: 24px; }
+.study-page .image.avatar { width: 122px; height: 122px; }
+.study-page .social-icons { margin: 9px 0; }
+.study-page #TableOfContents { margin: 30px 0 10px; padding: 0 4px; text-align: left; font: 14px/1.4 Arial, sans-serif; }
+.study-page #TableOfContents ul { list-style: none; padding: 0; margin: 0; }
+.study-page #TableOfContents ul ul { display: none; }
+.study-page #TableOfContents a { display: block; border-left: 2px solid var(--rule); padding: 6px 12px; color: var(--muted); }
+.study-page #TableOfContents a:hover { color: var(--link); border-left-color: var(--link); }
+.study { color: #2a3948; font-size: 18px; line-height: 1.51; counter-reset: fig; }
+.study h1 { font-size: clamp(30px, 3vw, 38px); font-weight: 600; margin-bottom: 12px; text-wrap: balance; color: var(--ink); }
+.study h2 { font-size: 1.53em; margin: 1.4em 0 .48em; text-wrap: balance; }
+.study h3 { font-size: 1.15em; margin: 1.05em 0 .35em; }
+.study strong { color: var(--ink); }
+.study a { color: var(--link); text-decoration: underline; text-decoration-color: #b0cce3; text-underline-offset: 3px; }
+.study a:hover { text-decoration-color: currentColor; }
+.study header nav, .study .credit, .study .return { font: 14px/1.5 Arial, sans-serif; color: var(--muted); }
+.study header nav { display: flex; flex-wrap: wrap; gap: 22px; font-weight: bold; margin: 14px 0 22px; }
+.study .return { margin-top: 36px; border-top: 1px solid var(--rule); padding-top: 18px; }
+.study figure { counter-increment: fig; margin: 1.4em 0 1.55em; break-inside: avoid; }
+.study figure > a, .study figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.study figure img { border-block: 1px solid var(--rule); }
+.study figcaption { margin: 10px 0 0; color: var(--muted); font: 15px/1.52 Arial, sans-serif; }
+.study figcaption p { display: inline; }
+.study figcaption::before { content: "Fig. " counter(fig) "  "; font-weight: bold; color: var(--link); margin-right: 4px; }
+.study table { margin: .6em 0 1.45em; color: var(--ink); font: 15px/1.4 Arial, sans-serif; font-variant-numeric: tabular-nums; break-inside: avoid; }
+.study th, .study td { padding: 9px 8px; border-color: var(--rule); vertical-align: baseline; }
+.study th { background: #eff5fb; }
+.study td strong { color: #006d60; }
+.study pre { font-size: 14px; line-height: 1.55; padding: 16px; }
+.study code { overflow-wrap: anywhere; }
+@media(max-width: 1060px) and (min-width: 961px) {
+  .study-page .wrapper { width: 94%; column-gap: 38px; }
+}
+@media(max-width: 960px) {
+  .study-page .wrapper > header { position: static; display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+  .study-page .wrapper > main { margin-top: 22px; }
+  .study-page .wrapper > header :is(br, .email, .social-icons, #TableOfContents) { display: none; }
+  .study-page .image.avatar { width: 38px; height: 38px; margin: 0; }
+  .study-page .wrapper > header h1 { margin: 0; font-size: 20px; }
+}
+@media(max-width: 640px) {
+  .study-page .top-nav { display: none; }
+  .study-home { display: inline; margin-left: auto; font: 14px Arial, sans-serif; color: var(--link); }
+  .study-page .wrapper > header { margin: 0; }
+  .study { font-size: 17px; overflow-wrap: anywhere; }
+  .study h2 { font-size: 1.4em; }
+  .study table { font-size: 13px; width: calc(100% - 20px); }
+  .study th, .study td { padding: 8px 4px; }
+  .study figcaption { font-size: 14px; }
+  .study figure { margin: 1.15em 0; }
+  .study-page { padding-inline: 5px; }
+  .study-page .wrapper > header, .study > :not(figure), .study figcaption { margin-inline: 10px; }
+  .study pre { font-size: clamp(12px, 3.5vw, 14px); padding: 12px 8px; }
+  .study pre code { white-space: pre-wrap; }
+}
+@media print {
+  .study-page .wrapper > header, .study-page .top-nav, .study .return { display: none; }
+  .study-page .wrapper { display: block; }
+  .study header, .study h2, .study h3 { break-after: avoid; }
+}

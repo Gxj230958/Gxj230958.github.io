@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 243" width="1120" height="486" role="img" aria-labelledby="title desc">
+<title id="title">Wan2.1 query features</title>
+<desc id="desc">Ten iterations on each of 27 feature tensors under three seeds. One stripe has the lowest measured peak allocation.</desc>
+<rect width="560" height="243" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" font-variant-numeric="tabular-nums">
+<text x="15" y="24" dy=".34em" font-size="17" fill="#142e49" font-weight="bold" text-anchor="start">Wan2.1 · ten iterations</text>
+<text x="545" y="24" dy=".34em" font-size="14" fill="#465e77" text-anchor="end">27 tensors × 3 seeds</text>
+<text x="262" y="63" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Mean time (ms)</text>
+<text x="458" y="63" dy=".34em" font-size="15" fill="#142e49" font-weight="bold" text-anchor="middle">Peak (MiB)</text>
+<text x="15" y="97" dy=".34em" font-size="15" fill="#275dc1" font-weight="bold" text-anchor="start">PyTorch FP16</text>
+<rect x="163" y="88" width="89.8287" height="18" rx="1" fill="#275dc1" stroke="none"/>
+<text x="344" y="97" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">65.33</text>
+<rect x="364" y="88" width="106.189" height="18" rx="1" fill="#275dc1" stroke="none"/>
+<text x="545" y="97" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">164.11</text>
+<text x="15" y="137" dy=".34em" font-size="15" fill="#7045b6" font-weight="bold" text-anchor="start">PyTorch FP32</text>
+<rect x="163" y="128" width="108.763" height="18" rx="1" fill="#7045b6" stroke="none"/>
+<text x="344" y="137" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">79.10</text>
+<rect x="364" y="128" width="106.189" height="18" rx="1" fill="#7045b6" stroke="none"/>
+<text x="545" y="137" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">164.11</text>
+<text x="15" y="177" dy=".34em" font-size="15" fill="#007b6b" font-weight="bold" text-anchor="start">One stripe</text>
+<rect x="163" y="168" width="49.61" height="18" rx="1" fill="#007b6b" stroke="none"/>
+<text x="344" y="177" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">36.08</text>
+<rect x="364" y="168" width="26.4971" height="18" rx="1" fill="#007b6b" stroke="none"/>
+<text x="545" y="177" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">40.95</text>
+<text x="15" y="217" dy=".34em" font-size="15" fill="#bc5712" font-weight="bold" text-anchor="start">Eight stripes</text>
+<rect x="163" y="208" width="49.7888" height="18" rx="1" fill="#bc5712" stroke="none"/>
+<text x="344" y="217" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">36.21</text>
+<rect x="364" y="208" width="35.0447" height="18" rx="1" fill="#bc5712" stroke="none"/>
+<text x="545" y="217" dy=".34em" font-size="14" fill="#142e49" font-weight="bold" text-anchor="end">54.16</text>
+</g>
+</svg>
