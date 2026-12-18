@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="600" height="400" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">How releasing the GIL enables concurrent CPU Adam calls</title>
+  <desc id="desc">Schematic schedules of four workers. Hatched intervals are waits. Each worker can release the GIL after a private state snapshot and update its own bucket. The measured median full-step speedup on Qwen3-0.6B is 1.151×.</desc>
+  <defs>
+    <pattern id="wait" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#e9eff6"/>
+      <path d="M-1 1 1-1M-1 11 11-1M9 11 11 9" stroke="#96a9bd" stroke-width="3"/>
+    </pattern>
+    <g id="lanes">
+      <g font-size="20" text-anchor="end" fill="#42566d">
+        <text x="64" y="18">W0</text><text x="64" y="46">W1</text>
+        <text x="64" y="74">W2</text><text x="64" y="102">W3</text>
+      </g>
+      <path d="M79 0v105" stroke="#9bafc4" stroke-width="2"/>
+    </g>
+    <g id="lock" fill="currentColor">
+      <rect x="-15" y="-2" width="30" height="21" rx="4"/>
+      <path d="M0 5v7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="bucket">
+      <rect width="117" height="21" rx="3" fill="currentColor"/>
+      <path d="M29 2v17M58 2v17M87 2v17" stroke="white" stroke-opacity=".45" stroke-width="2"/>
+    </g>
+    <g id="snapshot">
+      <rect width="21" height="21" rx="2" fill="#ffbc51" stroke="#a65c0a" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="600" height="400" fill="#fff"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" fill="#172d46">
+    <g transform="translate(42 35)">
+      <path d="M-9 0v-6a9 9 0 0 1 18 0v6" stroke="#be4b36" stroke-width="5" fill="none"/>
+      <use xlink:href="#lock" color="#be4b36"/>
+    </g>
+    <text x="75" y="46" font-size="27">GIL held</text>
+    <rect x="308" y="26" width="38" height="20" fill="url(#wait)"/>
+    <text x="356" y="45" font-size="22">Wait</text>
+    <path d="M447 26h10v20h-10Z" fill="#346ed3"/><path d="M458 26h10v20h-10Z" fill="#0b9885"/>
+    <path d="M469 26h10v20h-10Z" fill="#8659c9"/><path d="M480 26h10v20h-10Z" fill="#df6053"/>
+    <text x="499" y="45" font-size="22">Adam</text>
+    <g transform="translate(0 64)">
+      <use xlink:href="#lanes"/>
+      <path d="M81 28h123v21H81ZM81 56h247v21H81ZM81 84h371v21H81Z" fill="url(#wait)"/>
+      <use xlink:href="#bucket" x="84" color="#346ed3"/>
+      <use xlink:href="#bucket" x="208" y="28" color="#0b9885"/>
+      <use xlink:href="#bucket" x="332" y="56" color="#8659c9"/>
+      <use xlink:href="#bucket" x="456" y="84" color="#df6053"/>
+      <path d="M204 0v49M328 28v49M452 56v49" stroke="#667e96" stroke-width="2" stroke-dasharray="4 4"/>
+    </g>
+
+    <path d="M25 189H575" stroke="#c9d6e3" stroke-width="2"/>
+    <g transform="translate(42 221)">
+      <path d="M-9 0v-6a9 9 0 0 1 18-2" stroke="#087768" stroke-width="5" fill="none"/>
+      <use xlink:href="#lock" color="#087768"/>
+    </g>
+    <text x="75" y="232" font-size="27">GIL released</text>
+    <use xlink:href="#snapshot" x="367" y="212"/>
+    <text x="401" y="231" font-size="22">Snapshot</text>
+    <g transform="translate(0 250)">
+      <use xlink:href="#lanes"/>
+      <path d="M81 28h28v21H81ZM81 56h56v21H81ZM81 84h84v21H81Z" fill="url(#wait)"/>
+      <use xlink:href="#snapshot" x="84"/>
+      <use xlink:href="#snapshot" x="112" y="28"/>
+      <use xlink:href="#snapshot" x="140" y="56"/>
+      <use xlink:href="#snapshot" x="168" y="84"/>
+      <use xlink:href="#bucket" x="110" color="#346ed3"/>
+      <use xlink:href="#bucket" x="138" y="28" color="#0b9885"/>
+      <use xlink:href="#bucket" x="166" y="56" color="#8659c9"/>
+      <use xlink:href="#bucket" x="194" y="84" color="#df6053"/>
+    </g>
+    <path d="M252 375H315" stroke="#435a71" stroke-width="3"/>
+    <path d="M308 368 322 375 308 382Z" fill="#435a71"/>
+    <text x="79" y="381" font-size="18" font-weight="normal" fill="#435a71">Time (schematic)</text>
+    <g text-anchor="middle">
+      <text x="467" y="281" font-size="21" fill="#42566d">Qwen3-0.6B</text>
+      <text x="467" y="331" font-size="49" fill="#087768">1.151×</text>
+      <text x="467" y="365" font-size="22">step speedup</text>
+    </g>
+  </g>
+</svg>

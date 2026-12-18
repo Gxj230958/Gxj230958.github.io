@@ -4,8 +4,8 @@ summary: "A cache-aware router can reuse a local prefix, import attention and re
 weight: 3
 layout: "checkpoint-study"
 aliases: ["/research/cache-aware-llm-scheduling/"]
-cover: "/projects/cache-aware-llm-scheduling/figures/cover.svg"
-coverAlt: "Rank-matched checkpoint transfer between two Qwen3.8-27B replicas. At a 6,144-token prefix, cold execution took 1,844 ms to the first token and copy plus resume took 324 ms."
+cover: "/covers/cache-aware-llm-scheduling.svg"
+coverAlt: "The router chooses local reuse, state transfer or recomputation. For a 6,144-token prefix, transfer and resume took 324 ms to the first token versus 1,844 ms for recomputation."
 code: "https://github.com/Gxj230958/Gxj230958.github.io/tree/main/research-code/cache-aware-llm-scheduling"
 report: "/projects/cache-aware-llm-scheduling/hybrid-checkpoints.pdf"
 ---

@@ -2,8 +2,8 @@
 title: "Concurrent CPU Adam Updates for DeepSpeed Offload"
 summary: "DeepSpeed’s native CPU Adam update held Python’s interpreter lock, stalling other workers. Releasing the lock after copying each call’s optimizer state sped up complete Qwen3-0.6B training steps by 1.151× in a four-worker offload pipeline on one Ascend 910B. Merged in DeepSpeed #9035."
 weight: -1
-cover: "/covers/minjia_zhang.svg"
-coverAlt: "Two CPU workers update buckets in sequence with the GIL held and can overlap after release. The measured median speedup on Qwen3-0.6B is 1.151×."
+cover: "/covers/deepspeed-cpu-adam.svg"
+coverAlt: "Holding the GIL serializes CPU Adam updates. After a short locked snapshot, workers can update independent buckets concurrently. Median training step speedup was 1.151× on Qwen3-0.6B."
 code: "https://github.com/deepspeedai/DeepSpeed/blob/71ee91cf28a58432322eacaadf9c46613237baf8/csrc/adam/cpu_adam_impl.cpp"
 report: "/reports/deepspeed-cpu-adam.pdf"
 pr: "https://github.com/deepspeedai/DeepSpeed/pull/9035"

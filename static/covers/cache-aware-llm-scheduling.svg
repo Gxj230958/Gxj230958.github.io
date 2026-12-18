@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="600" height="400" viewBox="0 0 600 400" role="img" aria-labelledby="title desc">
+  <title id="title">Cache-aware routing and first-token latency</title>
+  <desc id="desc">The router can reuse local state, transfer a checkpoint, or recompute a prefix. On Qwen3.8-27B, transfer and resume take 209, 233, 265 and 324 ms, compared to 228, 575, 993 and 1,844 ms for recomputation at the four prefix lengths.</desc>
+  <defs>
+    <g id="state">
+      <rect width="48" height="36" rx="4" stroke="#117c6d" fill="#e1f8ef" stroke-width="2.5"/>
+      <path d="M6 6h7v24H6Zm10 0h7v24h-7Zm10 0h7v24h-7Z" fill="#10a48a"/>
+      <path d="M36 6h6v24h-6Z" fill="#8257ca"/>
+    </g>
+    <g id="tip"><path d="M0-8 15 0 0 8Z"/></g>
+    <g id="point" fill="#fff" stroke="#c25e18" stroke-width="4"><circle r="7"/></g>
+    <g id="square" fill="#058170" stroke="#fff" stroke-width="2"><rect x="-8" y="-8" width="16" height="16" rx="2"/></g>
+  </defs>
+  <rect width="600" height="400" fill="#fff"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" font-weight="bold" font-size="25" fill="#172d46">
+    <!-- One request, three placement choices. -->
+    <text x="91" y="48" text-anchor="middle">Router</text>
+    <g fill="none" stroke-width="4">
+      <path d="M188 108V52q0-12 12-12h28" stroke="#346ed3"/>
+      <path d="M188 108H228" stroke="#118c7b"/>
+      <path d="M188 108v48q0 12 12 12h28" stroke="#db7625"/>
+    </g>
+    <path d="M164 108h24" stroke="#384866" stroke-width="4"/><circle cx="188" cy="108" r="5.5" fill="#384866"/>
+    <use xlink:href="#tip" x="224" y="40" fill="#346ed3"/>
+    <use xlink:href="#tip" x="224" y="108" fill="#118c7b"/>
+    <use xlink:href="#tip" x="224" y="168" fill="#db7625"/>
+    <g fill="#885ad3">
+      <rect x="23" y="91" width="14" height="34" rx="3" opacity=".4"/>
+      <rect x="42" y="91" width="14" height="34" rx="3" opacity=".7"/>
+      <rect x="61" y="91" width="14" height="34" rx="3"/>
+    </g>
+    <path d="M84 100 96 108 84 116" fill="none" stroke="#6840b2" stroke-width="4"/>
+    <path d="M133 72 164 90V126L133 144 102 126V90Z" fill="#eee6ff" stroke="#6840b2" stroke-width="3"/>
+    <path d="M120 108h26m-20 0 15-15m-15 15 15 15" stroke="#6840b2" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#6840b2">
+      <circle cx="143" cy="92" r="5"/><circle cx="147" cy="108" r="5"/><circle cx="143" cy="124" r="5"/>
+    </g>
+    <text x="89" y="178" text-anchor="middle" font-size="22" fill="#64439e">Prefix</text>
+
+    <g transform="translate(256 22)">
+      <rect width="112" height="36" fill="#e9f2ff" stroke="#295fb6" stroke-width="2.5" rx="4"/>
+      <path d="M7 6h14v24H7Zm19 0h14v24H26Zm19 0h14v24H45Zm19 0h14v24H64Zm19 0h14v24H83Z" fill="#4b83df"/>
+      <circle cx="109" cy="22" r="17" fill="#2458aa" stroke="#fff" stroke-width="2"/>
+      <path d="m101 22 5 6 11-12" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <use xlink:href="#state" x="256" y="90"/>
+    <path d="M311 108h18" stroke="#118c7b" stroke-width="4"/>
+    <use xlink:href="#tip" x="323" y="108" fill="#118c7b"/>
+    <use xlink:href="#state" x="344" y="90"/>
+    <g transform="translate(256 150)">
+      <rect width="77" height="36" rx="4" fill="#fff4e4" stroke="#cf671b" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <path d="M7 6h12v24H7Zm17 0h12v24H24Zm17 0h12v24H41Z" fill="#ef913e"/>
+      <path d="M125 21a16 16 0 1 1-5-15" fill="none" stroke="#cf671b" stroke-width="4"/>
+      <path d="m113 11 14 1-1-15Z" fill="#cf671b"/>
+    </g>
+    <text x="410" y="49" fill="#2257aa">Local hit</text>
+    <text x="410" y="117" fill="#047467">Transfer</text>
+    <text x="410" y="177" fill="#b3520f">Recompute</text>
+
+    <!-- Linear prefix and time axes. The two curves share a zero baseline. -->
+    <path d="M25 209H575" stroke="#c9d6e3" stroke-width="2"/>
+    <text x="25" y="247" font-size="24">Time to first token</text>
+    <path d="M52 269V349M119.6 269V349M221.1 269V349M424 227V349" stroke="#dae2ec" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="M25 349H447" stroke="#8497ad" stroke-width="2"/>
+    <path d="M52 334.4 119.6 312.2 221.1 285.4 424 231" fill="none" stroke="#d9701e" stroke-width="5"/>
+    <circle cx="52" cy="334.4" r="10" stroke="#c25e18" stroke-width="4" fill="white"/><use xlink:href="#point" x="119.6" y="312.2"/>
+    <use xlink:href="#point" x="221.1" y="285.4"/><use xlink:href="#point" x="424" y="231"/>
+    <path d="M52 335.6 119.6 334.1 221.1 332 424 328.3" fill="none" stroke="#058170" stroke-width="5"/>
+    <use xlink:href="#square" x="52" y="335.6"/><use xlink:href="#square" x="119.6" y="334.1"/>
+    <use xlink:href="#square" x="221.1" y="332"/><use xlink:href="#square" x="424" y="328.3"/>
+    <g text-anchor="end">
+      <text x="575" y="240" fill="#b3520f">1,844 ms</text>
+      <text x="575" y="336" fill="#047467">324 ms</text>
+    </g>
+    <g font-size="21" font-weight="normal" text-anchor="middle">
+      <text x="52" y="379">512</text>
+      <text x="119.6" y="379">1,536</text>
+      <text x="221.1" y="379">3,072</text>
+      <text x="424" y="379">6,144</text>
+      <text x="575" y="379" text-anchor="end">tokens</text>
+    </g>
+  </g>
+</svg>

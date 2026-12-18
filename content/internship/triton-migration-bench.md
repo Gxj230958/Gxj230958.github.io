@@ -5,8 +5,8 @@ layout: "migration-study"
 aliases: ["/internship/heterogeneous-triton-benchmark/"]
 summary: "TritonMigrationBench evaluates how well language models and agents port production kernels across accelerators. Its 101 tasks pair GPU Triton kernels from vLLM and SGLang with numerical references and a device evaluation protocol for Ascend 910B."
 contribution: "Xingjian Guo · Digital Infrastructure Group, Shanghai Innovation Institute. Led corpus design, evaluation integrity, numerical grading and the streaming evaluator."
-cover: "/projects/triton-migration-bench/cover.svg"
-coverAlt: "An agent ports a production GPU Triton kernel to 910B. A trusted evaluator checks its output against a reference and measures device latency."
+cover: "/covers/triton-migration-bench.svg"
+coverAlt: "An agent ports GPU Triton kernels to Ascend 910B. Output checks and timing completed on all shapes for 32 of 36 single-op, 24 of 35 fused and 17 of 30 multi-stage tasks."
 code: "https://github.com/Gxj230958/TritonMigrationBench"
 codeLabel: "GitHub"
 ---
